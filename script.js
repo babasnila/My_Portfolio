@@ -38,3 +38,26 @@ contactForm.addEventListener("submit", (event) => {
 });
 
 
+
+// Reveal project cards as they enter the viewport.
+const projectCards = document.querySelectorAll(".project-card");
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+if (reduceMotion || !("IntersectionObserver" in window)) {
+  projectCards.forEach((card) => card.classList.add("is-visible"));
+} else {
+  document.documentElement.classList.add("project-motion");
+  const projectObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  projectCards.forEach((card, index) => {
+    card.style.setProperty("--reveal-delay", `${(index % 2) * 110}ms`);
+    projectObserver.observe(card);
+  });
+}
