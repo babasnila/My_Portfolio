@@ -39,25 +39,28 @@ contactForm.addEventListener("submit", (event) => {
 
 
 
-// Reveal project cards as they enter the viewport.
-const projectCards = document.querySelectorAll(".project-card");
+// Reveal page sections and cards as they enter the viewport.
+const motionItems = document.querySelectorAll(
+  ".hero-copy, .hero-visual, .about-grid > *, .section-title, .service-card, .skills-grid > *, .skill-row, .tool-grid > div, .project-card, .quote-grid blockquote, .contact-grid > *, .footer-inner"
+);
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 if (reduceMotion || !("IntersectionObserver" in window)) {
-  projectCards.forEach((card) => card.classList.add("is-visible"));
+  motionItems.forEach((item) => item.classList.add("motion-item", "is-visible"));
 } else {
   document.documentElement.classList.add("project-motion");
-  const projectObserver = new IntersectionObserver((entries, observer) => {
+  const pageObserver = new IntersectionObserver((entries, observer) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
         entry.target.classList.add("is-visible");
         observer.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.15 });
+  }, { threshold: 0.12 });
 
-  projectCards.forEach((card, index) => {
-    card.style.setProperty("--reveal-delay", `${(index % 2) * 110}ms`);
-    projectObserver.observe(card);
+  motionItems.forEach((item, index) => {
+    item.classList.add("motion-item");
+    item.style.setProperty("--reveal-delay", `${(index % 4) * 75}ms`);
+    pageObserver.observe(item);
   });
 }

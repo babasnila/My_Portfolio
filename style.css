@@ -26,3 +26,23 @@
 .project-motion .project-card{opacity:0;transform:translateY(24px) scale(.985);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1);transition-delay:var(--reveal-delay,0ms)}
 .project-motion .project-card.is-visible{opacity:1;transform:translateY(0) scale(1)}
 @media(prefers-reduced-motion:reduce){.project-card,.project-cover:after,.project-cover strong{transition:none!important;animation:none!important}.project-motion .project-card{opacity:1;transform:none}}
+
+/* Site-wide motion */
+.site-header{animation:header-slide-in .55s ease both}
+@keyframes header-slide-in{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
+.hero-halo{animation:halo-breathe 6s ease-in-out infinite}
+.hero-halo.halo-two{animation-delay:-3s}
+@keyframes halo-breathe{0%,100%{opacity:.55;box-shadow:0 0 28px #ff9b2208,inset 0 0 30px #ff9b2206}50%{opacity:1;box-shadow:0 0 48px #ff9b2219,inset 0 0 42px #ff9b220c}}
+.tech-tag{animation:tag-drift 5s ease-in-out infinite}
+.tag-b{animation-delay:-1.7s}.tag-c{animation-delay:-3.2s}
+@keyframes tag-drift{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.motion-item{transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1);transition-delay:var(--reveal-delay,0ms)}
+.project-motion .motion-item{opacity:0;transform:translateY(22px)}
+.project-motion .motion-item.is-visible{opacity:1;transform:translateY(0)}
+.service-card,.quote-grid blockquote,.stats>div,.info-card,.tool-grid>div{transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.service-card:hover,.quote-grid blockquote:hover,.stats>div:hover,.tool-grid>div:hover{transform:translateY(-4px);border-color:#a86a29;box-shadow:0 10px 24px #0004}
+.social-links a,.button,.nav-cta,.resume-link{transition:transform .22s ease,color .22s ease,border-color .22s ease,background-color .22s ease,box-shadow .22s ease}
+.social-links a:hover,.button:hover,.nav-cta:hover,.resume-link:hover{transform:translateY(-2px)}
+.skill-row i u{transform-origin:left;transition:filter .3s ease}
+.skill-row:hover i u{filter:brightness(1.35)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.site-header,.hero-halo,.tech-tag{animation:none!important}.motion-item,.service-card,.quote-grid blockquote,.stats>div,.info-card,.tool-grid>div,.social-links a,.button,.nav-cta,.resume-link{transition:none!important;animation:none!important}.project-motion .motion-item{opacity:1;transform:none}}
