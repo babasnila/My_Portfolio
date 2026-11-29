@@ -18,3 +18,22 @@ navMenu.querySelectorAll("a").forEach((link) => {
     navMenu.classList.remove("open");
   });
 });
+
+document.querySelectorAll(".photo-slot > img").forEach((image) => {
+  const placeholder = image.parentElement.querySelector(".photo-placeholder");
+  const hidePlaceholder = () => { placeholder.hidden = true; };
+  if (image.complete && image.naturalWidth > 0) hidePlaceholder();
+  else image.addEventListener("load", hidePlaceholder, { once: true });
+});
+
+const contactForm = document.getElementById("contact-form");
+contactForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const data = new FormData(contactForm);
+  const subject = encodeURIComponent("Portfolio inquiry from " + data.get("name"));
+  const body = encodeURIComponent(
+    "Name: " + data.get("name") + "\nEmail: " + data.get("email") + "\n\n" + data.get("message")
+  );
+  window.location.href = "mailto:blanciajhon@sac.edu.ph?subject=" + subject + "&body=" + body;
+});
+
