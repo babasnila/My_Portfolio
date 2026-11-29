@@ -46,3 +46,18 @@
 .skill-row i u{transform-origin:left;transition:filter .3s ease}
 .skill-row:hover i u{filter:brightness(1.35)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.site-header,.hero-halo,.tech-tag{animation:none!important}.motion-item,.service-card,.quote-grid blockquote,.stats>div,.info-card,.tool-grid>div,.social-links a,.button,.nav-cta,.resume-link{transition:none!important;animation:none!important}.project-motion .motion-item{opacity:1;transform:none}}
+
+/* Services and skills interaction */
+.service-card{position:relative;overflow:hidden}
+.service-card:before{content:"";position:absolute;left:0;top:0;width:100%;height:2px;background:linear-gradient(90deg,var(--accent),transparent 75%);transform:scaleX(0);transform-origin:left;transition:transform .4s ease}
+.service-card:hover:before{transform:scaleX(1)}
+.service-icon{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s ease,color .35s ease}
+.service-card:hover .service-icon{transform:translateY(-3px) rotate(-8deg);box-shadow:0 0 22px #ff9b223b;color:#ffd18b}
+.skill-row i{overflow:hidden}
+.skill-row i u{transform:scaleX(1);transform-origin:left;transition:transform .9s cubic-bezier(.2,.7,.2,1),filter .3s ease}
+.project-motion .skill-row:not(.is-visible) i u{transform:scaleX(0)}
+.project-motion .skill-row.is-visible i u{transform:scaleX(1)}
+.tool-grid>div b{transition:transform .3s cubic-bezier(.2,.7,.2,1),text-shadow .3s ease}
+.tool-grid>div:hover b{transform:scale(1.16) rotate(-6deg);text-shadow:0 0 14px #ff9b2266}
+.tool-grid>div:hover span{color:#ffd18b}
+@media(prefers-reduced-motion:reduce){.service-card:before,.service-icon,.skill-row i u,.tool-grid>div b{transition:none!important}.project-motion .skill-row:not(.is-visible) i u{transform:none}}
