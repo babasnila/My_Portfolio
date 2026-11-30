@@ -1001,17 +1001,6 @@
           Public visitors have <strong class="text-textPrimary">Read-Only</strong> access. Enter your owner passkey to unlock photo uploads, project publishing, and gallery management.
         </p>
 
-        <!-- Dismissible Setup Tip (Automatically hidden once owner sets a custom passkey) -->
-        <div id="defaultPasskeyTipBox" class="bg-bgSecondary border border-accentGold/40 rounded-sm p-3.5 text-xs space-y-1.5">
-          <div class="flex items-center justify-between">
-            <span class="font-bold text-accentGold uppercase text-[10px] tracking-wider">First-Time Setup Tip</span>
-            <button type="button" onclick="dismissDefaultPasskeyTip()" class="text-[10px] text-textMuted hover:text-textPrimary underline cursor-pointer">Dismiss</button>
-          </div>
-          <p class="text-textMuted leading-relaxed">
-            Initial owner passkey: <code class="px-1.5 py-0.5 bg-bgPrimary border border-borderColor rounded text-textPrimary font-mono font-semibold">JK@2025!</code> — change it anytime via <strong class="text-textPrimary">Change Passkey</strong> after unlocking.
-          </p>
-        </div>
-
         <!-- Brute-Force Lockout Countdown Banner -->
         <div id="ownerLockoutBanner" class="hidden bg-red-500/15 border border-red-500/50 rounded-sm p-3 text-xs text-red-400 font-medium">
           Too many failed attempts. Security lockout active for <span id="ownerLockoutSeconds" class="font-bold">60</span>s.
@@ -1395,7 +1384,6 @@
     const STORAGE_KEYS = {
       THEME: 'jk_portfolio_theme',
       OWNER_HASH: 'jk_portfolio_owner_hash_v5',
-      OWNER_TIP_DISMISSED: 'jk_portfolio_tip_dismissed_v5',
       OWNER_SESSION: 'jk_portfolio_owner_session_v5',
       FAILED_ATTEMPTS: 'jk_portfolio_failed_attempts_v5',
       LOCKOUT_UNTIL: 'jk_portfolio_lockout_until_v5',
@@ -1706,20 +1694,6 @@
         return;
       }
 
-      const tipBox = document.getElementById('defaultPasskeyTipBox');
-      let tipDismissed = false;
-      try {
-        tipDismissed = localStorage.getItem(STORAGE_KEYS.OWNER_TIP_DISMISSED) === '1';
-      } catch (err) {}
-
-      if (tipBox) {
-        if (hasCustomPasskey || tipDismissed) {
-          tipBox.classList.add('hidden');
-        } else {
-          tipBox.classList.remove('hidden');
-        }
-      }
-
       const input = document.getElementById('ownerPasskeyInput');
       const eyeOpen = document.getElementById('passkeyEyeOpenIcon');
       const eyeClosed = document.getElementById('passkeyEyeClosedIcon');
@@ -1744,14 +1718,6 @@
         clearInterval(lockoutCountdownTimer);
         lockoutCountdownTimer = null;
       }
-    }
-
-    function dismissDefaultPasskeyTip() {
-      const tipBox = document.getElementById('defaultPasskeyTipBox');
-      if (tipBox) tipBox.classList.add('hidden');
-      try {
-        localStorage.setItem(STORAGE_KEYS.OWNER_TIP_DISMISSED, '1');
-      } catch (err) {}
     }
 
     function getLockoutUntil() {
@@ -1886,7 +1852,6 @@
 
       try {
         localStorage.setItem(STORAGE_KEYS.OWNER_HASH, newHashHex);
-        localStorage.setItem(STORAGE_KEYS.OWNER_TIP_DISMISSED, '1');
       } catch (err) {}
 
       closeChangePasskeyModal();
