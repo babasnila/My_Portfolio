@@ -267,6 +267,7 @@
   <!-- Hidden File Inputs -->
   <input type="file" id="profilePhotoInput" accept="image/*" class="hidden" />
   <input type="file" id="certScanInput" accept="image/*" class="hidden" />
+  <input type="file" id="galleryPhotoInput" accept="image/jpeg,image/png,image/webp,image/*" multiple class="hidden" />
 
   <!-- ===================================================================== -->
   <!-- 1. STICKY HEADER NAVIGATION                                           -->
@@ -283,6 +284,7 @@
         <a href="#home" class="hover:text-accentGold transition-colors">Home</a>
         <a href="#services" class="hover:text-accentGold transition-colors">Services</a>
         <a href="#portfolio" class="hover:text-accentGold transition-colors">Portfolio</a>
+        <a href="#gallery" class="hover:text-accentGold transition-colors">Gallery</a>
         <a href="#certificates" class="hover:text-accentGold transition-colors">Certificates</a>
         <a href="#contact" class="hover:text-accentGold transition-colors">Contact</a>
       </nav>
@@ -359,6 +361,7 @@
       <a href="#home" onclick="toggleMobileMenu()" class="block py-1.5 text-textPrimary hover:text-accentGold">Home</a>
       <a href="#services" onclick="toggleMobileMenu()" class="block py-1.5 text-textPrimary hover:text-accentGold">Services</a>
       <a href="#portfolio" onclick="toggleMobileMenu()" class="block py-1.5 text-textPrimary hover:text-accentGold">Portfolio</a>
+      <a href="#gallery" onclick="toggleMobileMenu()" class="block py-1.5 text-textPrimary hover:text-accentGold">Gallery</a>
       <a href="#certificates" onclick="toggleMobileMenu()" class="block py-1.5 text-textPrimary hover:text-accentGold">Certificates</a>
       <a href="#contact" onclick="toggleMobileMenu()" class="block py-1.5 text-textPrimary hover:text-accentGold">Contact</a>
     </div>
@@ -650,9 +653,49 @@
   </section>
 
   <!-- ===================================================================== -->
+  <!-- 4B. PHOTO GALLERY SECTION (#gallery) — "Photo Gallery"                -->
+  <!-- ===================================================================== -->
+  <section id="gallery" class="bg-bgSecondary py-20 sm:py-24 border-t border-borderColor/60">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      <!-- Centered Section Header -->
+      <div class="text-center max-w-xl mx-auto mb-10">
+        <p class="text-[11px] font-semibold uppercase tracking-[2.5px] text-accentGold mb-2">
+          GALLERY
+        </p>
+        <h2 class="text-3xl sm:text-[34px] font-bold text-textPrimary tracking-tight">
+          Photo Gallery
+        </h2>
+        <p class="text-xs sm:text-[13px] text-textSecondary leading-relaxed mt-3">
+          Upload and showcase pictures from your projects, defense milestones, and memories.
+        </p>
+      </div>
+
+      <!-- Action Bar: Photo Counter Badge & '+ Upload Picture' Button -->
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-8 pb-4 border-b border-borderColor">
+        <div class="inline-flex items-center gap-2.5 bg-bgCard border border-borderColor px-4 py-2 rounded-full shadow-softCard">
+          <span class="w-2 h-2 rounded-full bg-accentGold"></span>
+          <span id="galleryCountBadge" class="text-xs font-semibold text-textPrimary">0 Pictures Uploaded</span>
+        </div>
+
+        <button type="button" onclick="triggerGalleryUpload()" class="btn-gold-solid rounded-sm cursor-pointer gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+          </svg>
+          <span>+ Upload Picture</span>
+        </button>
+      </div>
+
+      <!-- Responsive 3-Column Gallery Grid (Dropzone Card + Uploaded Picture Cards) -->
+      <div id="galleryPhotoGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
   <!-- 5. CERTIFICATES SECTION (#certificates) — "My Verified Certificates"  -->
   <!-- ===================================================================== -->
-  <section id="certificates" class="bg-bgSecondary py-20 sm:py-24 border-t border-borderColor/60">
+  <section id="certificates" class="bg-bgPrimary py-20 sm:py-24 border-t border-borderColor/60">
     <div class="max-w-6xl mx-auto px-5 sm:px-8">
       <div class="text-center max-w-xl mx-auto mb-14">
         <p class="text-[11px] font-semibold uppercase tracking-[2.5px] text-accentGold mb-2">
@@ -769,7 +812,7 @@
   <!-- ===================================================================== -->
   <!-- 6. CONTACT SECTION (#contact) & FOOTER                                -->
   <!-- ===================================================================== -->
-  <section id="contact" class="bg-bgPrimary pt-20 sm:pt-24 pb-12 border-t border-borderColor/60">
+  <section id="contact" class="bg-bgSecondary pt-20 sm:pt-24 pb-12 border-t border-borderColor/60">
     <div class="max-w-5xl mx-auto px-5 sm:px-8">
       <div class="text-center max-w-xl mx-auto mb-12">
         <p class="text-[11px] font-semibold uppercase tracking-[2.5px] text-accentGold mb-2">
@@ -853,7 +896,7 @@
   </section>
 
   <!-- Copyright Footer -->
-  <footer class="bg-bgSecondary border-t border-borderColor py-5">
+  <footer class="bg-bgPrimary border-t border-borderColor py-5">
     <div class="max-w-6xl mx-auto px-5 text-center">
       <p class="text-[11px] font-medium text-textSecondary">
         © 2026 Jhon Kennith S. Blancia | All Rights Reserved
@@ -967,6 +1010,50 @@
     </div>
   </div>
 
+  <!-- 4. Full-Screen Photo Gallery Lightbox Modal -->
+  <div id="galleryLightboxModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-bgCard border border-borderColor text-textPrimary rounded-sm max-w-4xl w-full shadow-2xl overflow-hidden my-6">
+      <div class="bg-bgSecondary px-5 sm:px-6 py-3.5 flex items-center justify-between border-b border-borderColor">
+        <span id="galleryLightboxCounter" class="text-xs font-bold text-accentGold uppercase tracking-wider">Picture 1 of 1</span>
+        <div class="flex items-center gap-3">
+          <button type="button" onclick="editActiveLightboxCaption()" class="border border-borderColor hover:border-accentGold text-textPrimary hover:text-accentGold text-[11px] font-semibold px-3 py-1 rounded-sm transition-colors cursor-pointer inline-flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+            </svg>
+            <span>Edit Caption</span>
+          </button>
+          <button type="button" onclick="closeGalleryLightbox()" aria-label="Close gallery lightbox" class="text-textSecondary hover:text-textPrimary cursor-pointer p-1">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="relative bg-black/95 flex items-center justify-center min-h-[280px] sm:min-h-[440px] max-h-[70vh]">
+        <button type="button" onclick="prevGalleryPhoto()" aria-label="Previous picture" class="absolute left-3 sm:left-4 z-10 w-10 h-10 rounded-full bg-bgCard/90 border border-borderColor text-textPrimary hover:bg-accentGold hover:text-white hover:border-accentGold flex items-center justify-center shadow-lg transition-colors cursor-pointer">
+          ←
+        </button>
+
+        <img id="galleryLightboxImg" src="" alt="Gallery Picture" class="max-h-[68vh] w-auto max-w-full object-contain select-none" />
+
+        <button type="button" onclick="nextGalleryPhoto()" aria-label="Next picture" class="absolute right-3 sm:right-4 z-10 w-10 h-10 rounded-full bg-bgCard/90 border border-borderColor text-textPrimary hover:bg-accentGold hover:text-white hover:border-accentGold flex items-center justify-center shadow-lg transition-colors cursor-pointer">
+          →
+        </button>
+      </div>
+
+      <div class="px-5 sm:px-6 py-4 bg-bgCard border-t border-borderColor flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <p id="galleryLightboxCaption" class="text-sm font-semibold text-textPrimary">Project &amp; Defense Memory</p>
+          <p id="galleryLightboxDate" class="text-[11px] text-textSecondary mt-0.5"></p>
+        </div>
+        <button type="button" onclick="deleteActiveLightboxPhoto()" class="text-xs font-semibold text-red-500 hover:underline cursor-pointer">
+          Delete Picture
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- ===================================================================== -->
   <!-- JAVASCRIPT ENGINE                                                     -->
   <!-- ===================================================================== -->
@@ -979,6 +1066,7 @@
       AVATAR: 'jk_portfolio_avatar_v3_clean',
       PROJECTS: 'jk_portfolio_projects_v3',
       CERT_SCANS: 'jk_portfolio_cert_scans_v3',
+      GALLERY: 'jk_portfolio_gallery_v1',
     };
 
     const LEGACY_AVATAR_KEYS = [
@@ -1010,6 +1098,9 @@
     let activeFilter = 'ALL';
     let activeCertModalId = null;
     let customCertScans = {};
+    let galleryPhotos = [];
+    let editingGalleryId = null;
+    let activeGalleryLightboxIdx = -1;
 
     // 3 Hero Introduction Slides
     const heroSlides = [
@@ -1163,11 +1254,19 @@
         if (savedScans) {
           customCertScans = JSON.parse(savedScans) || {};
         }
+
+        const savedGallery = localStorage.getItem(STORAGE_KEYS.GALLERY);
+        if (savedGallery) {
+          const parsedGallery = JSON.parse(savedGallery);
+          galleryPhotos = Array.isArray(parsedGallery) ? parsedGallery : [];
+        }
       } catch (err) {
         projects = [...defaultProjects];
+        galleryPhotos = [];
       }
 
       renderPortfolioGrid();
+      renderGalleryGrid();
       renderCertificateThumbnails();
     });
 
@@ -1809,6 +1908,349 @@
     }
 
     // =========================================================================
+    // 6B. PHOTO GALLERY ENGINE (DRAG-DROP, MULTI-UPLOAD, INLINE CAPTION & LIGHTBOX)
+    // =========================================================================
+    function triggerGalleryUpload() {
+      document.getElementById('galleryPhotoInput').click();
+    }
+
+    document.getElementById('galleryPhotoInput').addEventListener('change', (e) => {
+      if (e.target.files && e.target.files.length > 0) {
+        processGalleryFiles(e.target.files);
+        e.target.value = '';
+      }
+    });
+
+    function handleGalleryDragOver(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      const zone = document.getElementById('galleryDropzoneCard');
+      if (zone) {
+        zone.classList.add('border-accentGold', 'bg-bgPrimary');
+      }
+    }
+
+    function handleGalleryDragLeave(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      const zone = document.getElementById('galleryDropzoneCard');
+      if (zone) {
+        zone.classList.remove('border-accentGold', 'bg-bgPrimary');
+      }
+    }
+
+    function handleGalleryDrop(e) {
+      e.preventDefault();
+      e.stopPropagation();
+      const zone = document.getElementById('galleryDropzoneCard');
+      if (zone) {
+        zone.classList.remove('border-accentGold', 'bg-bgPrimary');
+      }
+      if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+        processGalleryFiles(e.dataTransfer.files);
+      }
+    }
+
+    /**
+     * Compresses uploaded gallery pictures using an offscreen canvas (max 1400px JPEG)
+     * so multiple defense/project memories persist reliably in localStorage.
+     */
+    function compressGalleryImage(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const maxDim = 1400;
+            let width = img.naturalWidth || img.width;
+            let height = img.naturalHeight || img.height;
+
+            if (width > maxDim || height > maxDim) {
+              const scale = maxDim / Math.max(width, height);
+              width = Math.round(width * scale);
+              height = Math.round(height * scale);
+            }
+
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillRect(0, 0, width, height);
+            ctx.drawImage(img, 0, 0, width, height);
+
+            resolve(canvas.toDataURL('image/jpeg', 0.84));
+          };
+          img.onerror = reject;
+          img.src = ev.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function processGalleryFiles(fileList) {
+      const validFiles = Array.from(fileList).filter((f) => f.type.startsWith('image/'));
+      if (validFiles.length === 0) {
+        showToast('Please select valid JPG, PNG, or WEBP image files.');
+        return;
+      }
+
+      let addedCount = 0;
+      const dateStr = new Date().toLocaleDateString('en-US', {
+        month: 'short',
+        day: 'numeric',
+        year: 'numeric',
+      });
+
+      for (const file of validFiles) {
+        try {
+          const compressedDataUrl = await compressGalleryImage(file);
+          const cleanName = file.name.replace(/\.[^/.]+$/, '').replace(/[-_]+/g, ' ').trim();
+          galleryPhotos.unshift({
+            id: 'gal-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7),
+            imageDataUrl: compressedDataUrl,
+            caption: cleanName || 'Defense & Project Memory',
+            uploadedAt: dateStr,
+          });
+          addedCount++;
+        } catch (err) {
+          // Skip unreadable image file
+        }
+      }
+
+      if (addedCount > 0) {
+        persistGalleryPhotos();
+        renderGalleryGrid();
+        showToast(`Uploaded ${addedCount} ${addedCount === 1 ? 'picture' : 'pictures'} to Photo Gallery!`);
+      }
+    }
+
+    function persistGalleryPhotos() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.GALLERY, JSON.stringify(galleryPhotos));
+      } catch (err) {
+        showToast('Storage limit reached — oldest photos may not persist across reloads.');
+      }
+    }
+
+    function renderGalleryGrid() {
+      const grid = document.getElementById('galleryPhotoGrid');
+      const countBadge = document.getElementById('galleryCountBadge');
+      if (!grid) return;
+
+      if (countBadge) {
+        countBadge.textContent = `${galleryPhotos.length} ${galleryPhotos.length === 1 ? 'Picture' : 'Pictures'} Uploaded`;
+      }
+
+      const dropzoneCardHtml = `
+        <div
+          id="galleryDropzoneCard"
+          onclick="triggerGalleryUpload()"
+          ondragover="handleGalleryDragOver(event)"
+          ondragleave="handleGalleryDragLeave(event)"
+          ondrop="handleGalleryDrop(event)"
+          class="bg-bgCard border-2 border-dashed border-borderColor hover:border-accentGold rounded-sm min-h-[290px] p-7 flex flex-col items-center justify-center text-center shadow-softCard hover:shadow-softHover transition-all cursor-pointer group"
+        >
+          <div style="background-color: var(--accent-tint);" class="w-14 h-14 rounded-full flex items-center justify-center text-accentGold group-hover:bg-accentGold group-hover:text-white transition-colors mb-4">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+          </div>
+          <p class="text-sm font-bold text-textPrimary group-hover:text-accentGold transition-colors">
+            Click or drag &amp; drop pictures here to upload
+          </p>
+          <p class="text-xs text-textSecondary mt-1.5 max-w-[240px] leading-relaxed">
+            Supports multiple JPG, PNG &amp; WEBP photos from your project defense and milestones.
+          </p>
+          <span class="mt-4 inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-accentGold">
+            <span>Select Files</span>
+            <span>→</span>
+          </span>
+        </div>
+      `;
+
+      const photoCardsHtml = galleryPhotos
+        .map((item, idx) => {
+          const isEditing = editingGalleryId === item.id;
+          return `
+            <article class="bg-bgCard border border-borderColor hover:border-accentGold/60 rounded-sm overflow-hidden shadow-softCard hover:shadow-softHover transition-all flex flex-col justify-between group">
+              <div onclick="openGalleryLightbox(${idx})" class="relative aspect-[4/3] bg-bgPrimary overflow-hidden cursor-pointer">
+                <img src="${item.imageDataUrl}" alt="${escapeHtml(item.caption)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+
+                <!-- Delete Button (×) -->
+                <button
+                  type="button"
+                  onclick="event.stopPropagation(); deleteGalleryPhoto('${item.id}')"
+                  aria-label="Delete picture"
+                  title="Delete picture"
+                  class="absolute top-3 right-3 z-10 w-8 h-8 rounded-full bg-black/65 hover:bg-red-600 text-white text-sm font-bold flex items-center justify-center opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity cursor-pointer"
+                >
+                  ×
+                </button>
+
+                <!-- Hover View Indicator -->
+                <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent p-3 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none flex items-center justify-between">
+                  <span class="text-[10px] font-semibold uppercase tracking-wider text-white">Click to Enlarge</span>
+                  <span class="text-[10px] text-white/85">${escapeHtml(item.uploadedAt || '')}</span>
+                </div>
+              </div>
+
+              <!-- Inline Caption Footer -->
+              <div class="p-4 bg-bgCard border-t border-borderColor">
+                ${
+                  isEditing
+                    ? `
+                      <div class="flex items-center gap-2">
+                        <input
+                          type="text"
+                          id="galleryCaptionInput-${item.id}"
+                          value="${escapeHtml(item.caption)}"
+                          placeholder="Add a title or memory note..."
+                          onkeydown="handleGalleryCaptionKey(event, '${item.id}')"
+                          class="flex-1 px-2.5 py-1.5 rounded-sm bg-bgPrimary border border-accentGold text-xs text-textPrimary focus:outline-none"
+                        />
+                        <button
+                          type="button"
+                          onclick="saveGalleryCaption('${item.id}')"
+                          class="bg-accentGold hover:bg-accentHover text-white text-[11px] font-semibold px-2.5 py-1.5 rounded-sm cursor-pointer"
+                        >
+                          Save
+                        </button>
+                      </div>
+                    `
+                    : `
+                      <div class="flex items-start justify-between gap-2">
+                        <div class="min-w-0 flex-1">
+                          <p class="text-xs font-semibold text-textPrimary truncate" title="${escapeHtml(item.caption)}">
+                            ${escapeHtml(item.caption)}
+                          </p>
+                          <p class="text-[10px] text-textSecondary mt-0.5">${escapeHtml(item.uploadedAt || '')}</p>
+                        </div>
+                        <button
+                          type="button"
+                          onclick="startEditGalleryCaption('${item.id}')"
+                          aria-label="Edit caption"
+                          title="Edit caption or memory note"
+                          class="p-1.5 rounded-sm text-textSecondary hover:text-accentGold hover:bg-bgSecondary transition-colors shrink-0 cursor-pointer"
+                        >
+                          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+                          </svg>
+                        </button>
+                      </div>
+                    `
+                }
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+
+      grid.innerHTML = dropzoneCardHtml + photoCardsHtml;
+
+      if (editingGalleryId) {
+        const activeInput = document.getElementById(`galleryCaptionInput-${editingGalleryId}`);
+        if (activeInput) {
+          activeInput.focus();
+          activeInput.select();
+        }
+      }
+    }
+
+    function startEditGalleryCaption(id) {
+      editingGalleryId = id;
+      renderGalleryGrid();
+    }
+
+    function saveGalleryCaption(id) {
+      const input = document.getElementById(`galleryCaptionInput-${id}`);
+      const item = galleryPhotos.find((p) => p.id === id);
+      if (item && input) {
+        const trimmed = input.value.trim();
+        item.caption = trimmed || 'Defense & Project Memory';
+        persistGalleryPhotos();
+        showToast('Picture caption updated.');
+      }
+      editingGalleryId = null;
+      renderGalleryGrid();
+    }
+
+    function handleGalleryCaptionKey(e, id) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        saveGalleryCaption(id);
+      } else if (e.key === 'Escape') {
+        e.stopPropagation();
+        editingGalleryId = null;
+        renderGalleryGrid();
+      }
+    }
+
+    function deleteGalleryPhoto(id) {
+      galleryPhotos = galleryPhotos.filter((p) => p.id !== id);
+      if (editingGalleryId === id) {
+        editingGalleryId = null;
+      }
+      persistGalleryPhotos();
+      renderGalleryGrid();
+      showToast('Picture removed from Photo Gallery.');
+    }
+
+    function openGalleryLightbox(idx) {
+      if (idx < 0 || idx >= galleryPhotos.length) return;
+      activeGalleryLightboxIdx = idx;
+      updateGalleryLightboxUI();
+      document.getElementById('galleryLightboxModal').classList.remove('hidden');
+    }
+
+    function updateGalleryLightboxUI() {
+      const item = galleryPhotos[activeGalleryLightboxIdx];
+      if (!item) return;
+
+      document.getElementById('galleryLightboxCounter').textContent = `Picture ${activeGalleryLightboxIdx + 1} of ${galleryPhotos.length}`;
+      document.getElementById('galleryLightboxImg').src = item.imageDataUrl;
+      document.getElementById('galleryLightboxCaption').textContent = item.caption;
+      document.getElementById('galleryLightboxDate').textContent = item.uploadedAt ? `Uploaded ${item.uploadedAt}` : '';
+    }
+
+    function prevGalleryPhoto() {
+      if (galleryPhotos.length === 0) return;
+      activeGalleryLightboxIdx = (activeGalleryLightboxIdx - 1 + galleryPhotos.length) % galleryPhotos.length;
+      updateGalleryLightboxUI();
+    }
+
+    function nextGalleryPhoto() {
+      if (galleryPhotos.length === 0) return;
+      activeGalleryLightboxIdx = (activeGalleryLightboxIdx + 1) % galleryPhotos.length;
+      updateGalleryLightboxUI();
+    }
+
+    function editActiveLightboxCaption() {
+      const item = galleryPhotos[activeGalleryLightboxIdx];
+      if (!item) return;
+      closeGalleryLightbox();
+      startEditGalleryCaption(item.id);
+    }
+
+    function deleteActiveLightboxPhoto() {
+      const item = galleryPhotos[activeGalleryLightboxIdx];
+      if (!item) return;
+      deleteGalleryPhoto(item.id);
+      if (galleryPhotos.length === 0) {
+        closeGalleryLightbox();
+      } else {
+        activeGalleryLightboxIdx = Math.min(activeGalleryLightboxIdx, galleryPhotos.length - 1);
+        updateGalleryLightboxUI();
+      }
+    }
+
+    function closeGalleryLightbox() {
+      document.getElementById('galleryLightboxModal').classList.add('hidden');
+      activeGalleryLightboxIdx = -1;
+    }
+
+    // =========================================================================
     // 7. VERIFIED ST. ANTHONY'S COLLEGE CERTIFICATES RENDERER & MODAL
     // =========================================================================
     function renderCertificateThumbnails() {
@@ -2003,10 +2445,31 @@
     }
 
     window.addEventListener('keydown', (e) => {
+      const galleryModal = document.getElementById('galleryLightboxModal');
+      const isGalleryOpen = galleryModal && !galleryModal.classList.contains('hidden');
+
+      if (isGalleryOpen) {
+        if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          prevGalleryPhoto();
+          return;
+        }
+        if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          nextGalleryPhoto();
+          return;
+        }
+        if (e.key === 'Escape') {
+          closeGalleryLightbox();
+          return;
+        }
+      }
+
       if (e.key === 'Escape') {
         closeUploadProjectModal();
         closeProjectLightbox();
         closeCertModal();
+        closeGalleryLightbox();
       }
     });
   </script>
