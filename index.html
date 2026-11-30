@@ -3,20 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JK. — Jhon Kennith S. Blancia | UI/UX Design & Data Analyst</title>
+  <title>JK. — Jhon Kennith S. Blancia | UI/UX Design &amp; Data Analyst</title>
 
-  <!-- Instant Zero-Flash Theme Restoration -->
+  <!-- Instant Pre-Paint Theme Restoration -->
   <script>
     (function () {
       try {
-        var savedTheme = localStorage.getItem('jk_portfolio_theme_v3');
-        if (savedTheme === 'dark') {
-          document.documentElement.setAttribute('data-theme', 'dark');
-        } else {
+        var savedTheme = localStorage.getItem('jk_portfolio_theme');
+        if (savedTheme === 'light') {
           document.documentElement.setAttribute('data-theme', 'light');
+        } else {
+          document.documentElement.setAttribute('data-theme', 'dark');
         }
       } catch (err) {
-        document.documentElement.setAttribute('data-theme', 'light');
+        document.documentElement.setAttribute('data-theme', 'dark');
       }
     })();
   </script>
@@ -24,7 +24,7 @@
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Google Fonts: Poppins + Certificate Display Fonts -->
+  <!-- Google Fonts: Poppins + Certificate Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -40,7 +40,7 @@
             heroCircle: 'var(--hero-circle)',
             borderColor: 'var(--border-color)',
             textPrimary: 'var(--text-primary)',
-            textSecondary: 'var(--text-secondary)',
+            textMuted: 'var(--text-muted)',
             accentGold: 'var(--accent-gold)',
             accentHover: 'var(--accent-hover)',
           },
@@ -60,9 +60,27 @@
 
   <style>
     /* ===================================================================== */
-    /* DUAL-THEME DESIGN TOKENS (LIGHT MODE DEFAULT & DARK MODE)             */
+    /* DUAL-THEME DESIGN TOKENS (DARK MODE & LIGHT MODE)                     */
     /* ===================================================================== */
     :root,
+    [data-theme="dark"] {
+      --bg-primary: #2E2E30;
+      --bg-secondary: #242426;
+      --bg-card: #343436;
+      --header-bg: rgba(46, 46, 48, 0.92);
+      --hero-circle: #232325;
+      --border-color: #3F3F42;
+      --text-primary: #FFFFFF;
+      --text-muted: #A8A8B0;
+      --accent-gold: #D89B48;
+      --accent-hover: #E5AA58;
+      --accent-tint: rgba(216, 155, 72, 0.14);
+      --overlay-grad: linear-gradient(to top, rgba(36, 36, 38, 0.97) 0%, rgba(36, 36, 38, 0.88) 55%, rgba(36, 36, 38, 0.08) 100%);
+      --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.28);
+      --shadow-hover: 0 16px 38px rgba(0, 0, 0, 0.42);
+      --art-surface: #28282A;
+    }
+
     [data-theme="light"] {
       --bg-primary: #F8F7F4;
       --bg-secondary: #EFECE6;
@@ -71,7 +89,7 @@
       --hero-circle: #E4DFD5;
       --border-color: #E2DDD3;
       --text-primary: #1C1C20;
-      --text-secondary: #5C5C66;
+      --text-muted: #5C5C66;
       --accent-gold: #C88224;
       --accent-hover: #B06E16;
       --accent-tint: rgba(200, 130, 36, 0.12);
@@ -81,22 +99,12 @@
       --art-surface: #F3F0EA;
     }
 
-    [data-theme="dark"] {
-      --bg-primary: #2E2E30;
-      --bg-secondary: #242426;
-      --bg-card: #343436;
-      --header-bg: rgba(46, 46, 48, 0.92);
-      --hero-circle: #232325;
-      --border-color: #3E3E42;
-      --text-primary: #FFFFFF;
-      --text-secondary: #A6A6AC;
-      --accent-gold: #D89B48;
-      --accent-hover: #E5AA58;
-      --accent-tint: rgba(216, 155, 72, 0.14);
-      --overlay-grad: linear-gradient(to top, rgba(36, 36, 38, 0.97) 0%, rgba(36, 36, 38, 0.88) 55%, rgba(36, 36, 38, 0.08) 100%);
-      --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.28);
-      --shadow-hover: 0 16px 38px rgba(0, 0, 0, 0.42);
-      --art-surface: #28282A;
+    /* ===================================================================== */
+    /* STRICT PUBLIC READ-ONLY SECURITY ENFORCEMENT                          */
+    /* Visitors never see upload, edit, caption, reset, or delete controls.  */
+    /* ===================================================================== */
+    body:not(.owner-authenticated) .owner-only {
+      display: none !important;
     }
 
     body {
@@ -126,7 +134,7 @@
       background: transparent !important;
       mix-blend-mode: normal !important;
       opacity: 1 !important;
-      filter: drop-shadow(0 14px 26px rgba(0, 0, 0, 0.18));
+      filter: drop-shadow(0 14px 26px rgba(0, 0, 0, 0.22));
       image-rendering: auto;
     }
 
@@ -170,7 +178,7 @@
       font-size: 11px;
       font-weight: 600;
       letter-spacing: 0.3px;
-      color: var(--text-secondary);
+      color: var(--text-muted);
       min-width: 70px;
       transition: color 0.22s ease;
     }
@@ -197,7 +205,7 @@
     .btn-gold-outline:hover {
       background-color: var(--accent-gold);
       color: #FFFFFF;
-      box-shadow: 0 8px 20px rgba(200, 130, 36, 0.25);
+      box-shadow: 0 8px 20px rgba(216, 155, 72, 0.25);
     }
 
     /* Solid Gold Button */
@@ -218,7 +226,7 @@
     .btn-gold-solid:hover {
       background-color: var(--accent-hover);
       border-color: var(--accent-hover);
-      box-shadow: 0 8px 20px rgba(200, 130, 36, 0.28);
+      box-shadow: 0 8px 20px rgba(216, 155, 72, 0.28);
     }
 
     /* Portfolio Filter Tab */
@@ -229,7 +237,7 @@
       font-weight: 600;
       letter-spacing: 1.3px;
       text-transform: uppercase;
-      color: var(--text-secondary);
+      color: var(--text-muted);
       transition: color 0.2s ease;
     }
     .filter-tab:hover,
@@ -246,7 +254,15 @@
       background-color: var(--accent-gold);
     }
 
-    /* Slide Fade Animation */
+    /* Asymmetric Editorial Masonry Grid (1fr 1.65fr 1fr on Desktop) */
+    @media (min-width: 768px) {
+      .editorial-masonry-grid {
+        display: grid;
+        grid-template-columns: 1fr 1.65fr 1fr;
+        gap: 1.5rem;
+      }
+    }
+
     @keyframes slideReveal {
       from {
         opacity: 0;
@@ -264,15 +280,15 @@
 </head>
 <body class="antialiased selection:bg-accentGold selection:text-white">
 
-  <!-- Hidden File Inputs -->
-  <input type="file" id="profilePhotoInput" accept="image/*" class="hidden" />
-  <input type="file" id="certScanInput" accept="image/*" class="hidden" />
-  <input type="file" id="galleryPhotoInput" accept="image/jpeg,image/png,image/webp,image/*" multiple class="hidden" />
+  <!-- Owner-Only Hidden File Inputs -->
+  <input type="file" id="profilePhotoInput" accept="image/*" class="hidden owner-only" />
+  <input type="file" id="certScanInput" accept="image/*" class="hidden owner-only" />
+  <input type="file" id="galleryPhotoInput" accept="image/jpeg,image/png,image/webp,image/*" multiple class="hidden owner-only" />
 
   <!-- ===================================================================== -->
   <!-- 1. STICKY HEADER NAVIGATION                                           -->
   <!-- ===================================================================== -->
-  <header style="background-color: var(--header-bg); backdrop-filter: blur(12px);" class="sticky top-0 z-50 border-b border-borderColor">
+  <header style="background-color: var(--header-bg); backdrop-filter: blur(12px);" class="sticky top-0 z-40 border-b border-borderColor">
     <div class="max-w-6xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
       <!-- Left: JK. Monogram -->
       <a href="#home" class="text-2xl sm:text-[26px] font-extrabold tracking-tight text-textPrimary">
@@ -289,7 +305,7 @@
         <a href="#contact" class="hover:text-accentGold transition-colors">Contact</a>
       </nav>
 
-      <!-- Right: Animated Light/Dark Switch + Divider + Social Icons -->
+      <!-- Right: Light/Dark Switch + Divider + Social Icons -->
       <div class="hidden md:flex items-center gap-5">
         <button type="button" onclick="toggleTheme()" aria-label="Switch between Light Mode and Dark Mode" class="theme-pill-switch" title="Switch Light / Dark Mode">
           <span class="theme-pill-thumb"></span>
@@ -310,7 +326,7 @@
 
         <span class="h-4 w-[1px] bg-borderColor"></span>
 
-        <div class="flex items-center gap-4 text-textSecondary">
+        <div class="flex items-center gap-4 text-textMuted">
           <a href="#contact" aria-label="Facebook" class="hover:text-accentGold transition-colors">
             <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
               <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z" />
@@ -370,24 +386,24 @@
   <!-- ===================================================================== -->
   <!-- 2. HERO SECTION (#home)                                               -->
   <!-- ===================================================================== -->
-  <section id="home" class="relative bg-bgPrimary pt-7 sm:pt-10 pb-0 overflow-hidden">
+  <section id="home" class="relative bg-bgPrimary pt-8 sm:pt-12 pb-0 overflow-hidden">
     <div class="max-w-6xl mx-auto px-5 sm:px-8">
 
-      <!-- Top-Right Photo Controls (Clean Background Removal + Reset) -->
-      <div class="flex flex-wrap items-center justify-end gap-2.5 mb-4">
+      <!-- OWNER-ONLY Photo Upload & Reset Controls (Hidden for Public Visitors) -->
+      <div class="owner-only flex flex-wrap items-center justify-end gap-2.5 mb-4">
         <button type="button" onclick="triggerProfileUpload()" class="bg-bgCard border border-borderColor hover:border-accentGold text-textPrimary text-[11px] font-medium px-4 py-2 rounded-full shadow-softCard inline-flex items-center gap-2 cursor-pointer">
           <svg class="w-3.5 h-3.5 text-accentGold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
           </svg>
-          <span id="uploadHeroBtnText">Change Profile Photo (Auto Removes White BG)</span>
+          <span>Change Profile Photo (Auto Removes White BG)</span>
         </button>
 
-        <button type="button" id="resetPortraitBtn" onclick="resetProfilePortrait()" class="hidden bg-bgCard border border-borderColor hover:border-red-400 text-textSecondary hover:text-red-500 text-[11px] font-medium px-3.5 py-2 rounded-full shadow-softCard cursor-pointer" title="Restore Default Portrait">
-          Reset
+        <button type="button" id="resetPortraitBtn" onclick="resetProfilePortrait()" class="hidden bg-bgCard border border-borderColor hover:border-red-400 text-textMuted hover:text-red-500 text-[11px] font-medium px-3.5 py-2 rounded-full shadow-softCard cursor-pointer" title="Restore Default Portrait">
+          Reset Photo
         </button>
       </div>
 
-      <!-- 3-Column Asymmetric Hero Layout -->
+      <!-- 3-Column Asymmetric Jekyll-Style Hero Layout -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-4 items-center min-h-[480px] sm:min-h-[530px]">
 
         <!-- Left Column (Cols 1-3): Stacked Name, Divider, Socials, Gold CTA -->
@@ -397,11 +413,11 @@
             <span class="block">Kennith<span class="text-accentGold">.</span></span>
           </h1>
 
-          <!-- Short Gold Divider Line -->
+          <!-- Short Gold Horizontal Accent Rule -->
           <div class="w-8 h-[2px] bg-accentGold my-6"></div>
 
           <!-- Social Links -->
-          <div class="text-[11px] font-medium text-textSecondary leading-relaxed mb-7 flex flex-wrap items-center gap-x-1.5 gap-y-1">
+          <div class="text-[11px] font-medium text-textMuted leading-relaxed mb-7 flex flex-wrap items-center gap-x-1.5 gap-y-1">
             <a href="#contact" class="hover:text-accentGold transition-colors">Facebook</a>
             <span class="text-borderColor">|</span>
             <a href="#contact" class="hover:text-accentGold transition-colors">Instagram</a>
@@ -422,13 +438,13 @@
           <!-- Circular Theme-Aware Backdrop -->
           <div class="w-[300px] h-[300px] sm:w-[375px] sm:h-[375px] rounded-full bg-heroCircle absolute top-4 sm:top-6 left-1/2 -translate-x-1/2 pointer-events-none transition-colors duration-300"></div>
 
-          <!-- Portrait Cutout Container (Anchored cleanly to bottom baseline) -->
-          <div onclick="triggerProfileUpload()" title="Click to upload profile.jpg — outer white background is automatically removed cleanly" class="relative z-10 w-[285px] sm:w-[355px] h-full flex items-end justify-center cursor-pointer group">
+          <!-- Portrait Cutout Container (Clicking only triggers upload when owner-authenticated) -->
+          <div id="heroPortraitSlot" onclick="handlePortraitSlotClick()" class="relative z-10 w-[285px] sm:w-[355px] h-full flex items-end justify-center group">
 
             <!-- Clean Processed PNG Cutout (Strictly mix-blend-mode: normal; background: transparent) -->
             <img id="heroCutoutImg" src="" alt="Jhon Kennith S. Blancia" class="hidden w-full h-full object-contain object-bottom select-none" />
 
-            <!-- Default Tailored-Suit Studio Portrait Vector Placeholder -->
+            <!-- Default Tailored-Suit Studio Portrait Vector Illustration -->
             <svg id="heroPlaceholderSvg" viewBox="0 0 420 530" class="w-full h-full object-contain object-bottom" xmlns="http://www.w3.org/2000/svg">
               <defs>
                 <linearGradient id="suitJacketGrad" x1="0" y1="0" x2="1" y2="1">
@@ -476,9 +492,9 @@
               <polygon points="274,412 308,418 304,426 272,420" fill="#FFFFFF" opacity="0.92" />
             </svg>
 
-            <!-- Hover Prompt Badge -->
-            <div class="bg-bgCard border border-borderColor opacity-0 group-hover:opacity-100 transition-opacity absolute bottom-8 text-textPrimary text-[11px] font-medium px-4 py-2 rounded-full shadow-softHover pointer-events-none whitespace-nowrap">
-              Click to load <span class="text-accentGold font-semibold">profile.jpg</span> (Clean White BG Removal)
+            <!-- Owner-Only Hover Prompt Badge (Never shown to public visitors) -->
+            <div class="owner-only bg-bgCard border border-borderColor opacity-0 group-hover:opacity-100 transition-opacity absolute bottom-8 text-textPrimary text-[11px] font-medium px-4 py-2 rounded-full shadow-softHover pointer-events-none whitespace-nowrap">
+              Click to load <span class="text-accentGold font-semibold">profile.jpg</span> (Auto Removes White BG)
             </div>
           </div>
         </div>
@@ -492,8 +508,8 @@
             <h2 id="heroSlideHeadline" class="text-2xl sm:text-[28px] font-bold leading-[1.28] text-textPrimary">
               UI/UX Design &amp;<br />Data Analyst
             </h2>
-            <p id="heroSlideBio" class="text-[13px] text-textSecondary leading-[1.8]">
-              I’m Jhon Kennith S. Blancia, an Information Technology student specializing in UI/UX Design &amp; Data Analyst work at St. Anthony’s College, San Jose de Buenavista, Antique—turning complex datasets and user needs into clear, intuitive digital experiences.
+            <p id="heroSlideBio" class="text-[13px] text-textMuted leading-[1.8]">
+              I’m Jhon Kennith S. Blancia, an Information Technology student specializing in UI/UX Design &amp; Data Analyst work at St. Anthony’s College, San Jose de Buenavista, Antique, Philippines—turning complex datasets and user needs into clear, intuitive digital experiences.
             </p>
             <div class="pt-2">
               <a href="#services" class="inline-flex items-center gap-1.5 text-xs font-semibold text-accentGold hover:text-accentHover transition-colors">
@@ -505,11 +521,11 @@
 
           <!-- Interactive Slide Controls: ← 1 → -->
           <div class="flex items-center justify-end gap-4 pt-8 lg:pt-12 text-xs font-semibold select-none">
-            <button type="button" onclick="prevHeroSlide()" aria-label="Previous introduction slide" class="text-textSecondary hover:text-accentGold transition-colors p-1.5 cursor-pointer">
+            <button type="button" onclick="prevHeroSlide()" aria-label="Previous introduction slide" class="text-textMuted hover:text-accentGold transition-colors p-1.5 cursor-pointer">
               ←
             </button>
             <span id="heroSlideCounter" class="text-textPrimary font-bold">1</span>
-            <button type="button" onclick="nextHeroSlide()" aria-label="Next introduction slide" class="text-textSecondary hover:text-accentGold transition-colors p-1.5 cursor-pointer">
+            <button type="button" onclick="nextHeroSlide()" aria-label="Next introduction slide" class="text-textMuted hover:text-accentGold transition-colors p-1.5 cursor-pointer">
               →
             </button>
           </div>
@@ -531,8 +547,8 @@
         <h2 class="text-3xl sm:text-[34px] font-bold text-textPrimary tracking-tight">
           What I Am Great At
         </h2>
-        <p class="text-xs sm:text-[13px] text-textSecondary leading-relaxed mt-3">
-          Combining human-centered UI/UX design principles with modern web development, structured research, and visual brand craftsmanship.
+        <p class="text-xs sm:text-[13px] text-textMuted leading-relaxed mt-3">
+          Bridging human-centered UI/UX product design with analytical data modeling, interactive dashboards, and evidence-backed user research.
         </p>
       </div>
 
@@ -549,22 +565,42 @@
             </svg>
           </div>
           <h3 class="text-base font-bold text-textPrimary mb-2">UI/UX Design</h3>
-          <p class="text-xs text-textSecondary leading-relaxed">Wireframing, Prototyping &amp; Interactive Flows</p>
+          <p class="text-xs text-textMuted leading-relaxed">
+            Wireframing, interactive prototyping, design systems, and user-centered web &amp; mobile interfaces
+          </p>
         </div>
 
-        <!-- Card 2: Web Development -->
+        <!-- Card 2: Data Analysis -->
         <div class="bg-bgCard border border-borderColor rounded-sm p-8 text-center shadow-softCard hover:shadow-softHover hover:border-accentGold/60 transition-all group">
           <div style="background-color: var(--accent-tint);" class="w-14 h-14 rounded-full mx-auto mb-5 flex items-center justify-center text-accentGold group-hover:bg-accentGold group-hover:text-white transition-colors">
             <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-              <polyline points="8 6 2 12 8 18" stroke-linecap="round" stroke-linejoin="round" />
-              <polyline points="16 6 22 12 16 18" stroke-linecap="round" stroke-linejoin="round" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 19h16" />
+              <rect x="6" y="10" width="3" height="6" rx="0.5" />
+              <rect x="10.5" y="6" width="3" height="10" rx="0.5" />
+              <rect x="15" y="12" width="3" height="4" rx="0.5" />
             </svg>
           </div>
-          <h3 class="text-base font-bold text-textPrimary mb-2">Web Development</h3>
-          <p class="text-xs text-textSecondary leading-relaxed">Full Stack HTML, CSS, JS &amp; Modern Web Apps</p>
+          <h3 class="text-base font-bold text-textPrimary mb-2">Data Analysis</h3>
+          <p class="text-xs text-textMuted leading-relaxed">
+            Data cleaning, exploratory data analysis, trend discovery, and actionable reporting
+          </p>
         </div>
 
-        <!-- Card 3: Web Research -->
+        <!-- Card 3: Data Visualization -->
+        <div class="bg-bgCard border border-borderColor rounded-sm p-8 text-center shadow-softCard hover:shadow-softHover hover:border-accentGold/60 transition-all group">
+          <div style="background-color: var(--accent-tint);" class="w-14 h-14 rounded-full mx-auto mb-5 flex items-center justify-center text-accentGold group-hover:bg-accentGold group-hover:text-white transition-colors">
+            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 17l5-5 4 4 8-9" />
+              <polyline points="15 7 20 7 20 12" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <h3 class="text-base font-bold text-textPrimary mb-2">Data Visualization</h3>
+          <p class="text-xs text-textMuted leading-relaxed">
+            Interactive KPI dashboards, visual storytelling, and clear executive charts
+          </p>
+        </div>
+
+        <!-- Card 4: User & Data Research -->
         <div class="bg-bgCard border border-borderColor rounded-sm p-8 text-center shadow-softCard hover:shadow-softHover hover:border-accentGold/60 transition-all group">
           <div style="background-color: var(--accent-tint);" class="w-14 h-14 rounded-full mx-auto mb-5 flex items-center justify-center text-accentGold group-hover:bg-accentGold group-hover:text-white transition-colors">
             <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
@@ -572,42 +608,30 @@
               <line x1="20" y1="20" x2="16.2" y2="16.2" stroke-linecap="round" />
             </svg>
           </div>
-          <h3 class="text-base font-bold text-textPrimary mb-2">Web Research</h3>
-          <p class="text-xs text-textSecondary leading-relaxed">Information Architecture &amp; Usability Audits</p>
-        </div>
-
-        <!-- Card 4: Brand & Visual Design -->
-        <div class="bg-bgCard border border-borderColor rounded-sm p-8 text-center shadow-softCard hover:shadow-softHover hover:border-accentGold/60 transition-all group">
-          <div style="background-color: var(--accent-tint);" class="w-14 h-14 rounded-full mx-auto mb-5 flex items-center justify-center text-accentGold group-hover:bg-accentGold group-hover:text-white transition-colors">
-            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
-              <rect x="3" y="3" width="7" height="7" rx="1" />
-              <rect x="14" y="3" width="7" height="7" rx="1" />
-              <rect x="14" y="14" width="7" height="7" rx="1" />
-              <rect x="3" y="14" width="7" height="7" rx="1" />
-            </svg>
-          </div>
-          <h3 class="text-base font-bold text-textPrimary mb-2">Brand &amp; Visual Design</h3>
-          <p class="text-xs text-textSecondary leading-relaxed">Design Systems, Typography &amp; Visual Identity</p>
+          <h3 class="text-base font-bold text-textPrimary mb-2">User &amp; Data Research</h3>
+          <p class="text-xs text-textMuted leading-relaxed">
+            Usability testing, user journey mapping, survey analytics, and requirement validation
+          </p>
         </div>
       </div>
 
-      <!-- 4 Metrics Row -->
+      <!-- 4-Column Metrics Strip -->
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 mt-14 pt-2 text-center">
         <div>
           <p class="text-3xl sm:text-4xl font-bold text-accentGold tracking-tight">3+</p>
-          <p class="text-xs font-medium text-textSecondary mt-2">Years Learning &amp; Building</p>
+          <p class="text-xs font-medium text-textMuted mt-2">Verified ITE Seminars</p>
         </div>
         <div>
-          <p id="portfolioMetricCount" class="text-3xl sm:text-4xl font-bold text-accentGold tracking-tight">15+</p>
-          <p class="text-xs font-medium text-textSecondary mt-2">Academic &amp; Web Projects</p>
-        </div>
-        <div>
-          <p class="text-3xl sm:text-4xl font-bold text-accentGold tracking-tight">3+</p>
-          <p class="text-xs font-medium text-textSecondary mt-2">Verified ITE Seminars</p>
+          <p class="text-3xl sm:text-4xl font-bold text-accentGold tracking-tight">2</p>
+          <p class="text-xs font-medium text-textMuted mt-2">Core Disciplines</p>
         </div>
         <div>
           <p class="text-3xl sm:text-4xl font-bold text-accentGold tracking-tight">100%</p>
-          <p class="text-xs font-medium text-textSecondary mt-2">Responsive &amp; User-Focused</p>
+          <p class="text-xs font-medium text-textMuted mt-2">User &amp; Data Driven</p>
+        </div>
+        <div>
+          <p class="text-3xl sm:text-4xl font-bold text-accentGold tracking-tight">2025</p>
+          <p class="text-xs font-medium text-textMuted mt-2">Active Portfolio</p>
         </div>
       </div>
     </div>
@@ -625,59 +649,58 @@
         <h2 class="text-3xl sm:text-[34px] font-bold text-textPrimary tracking-tight">
           My Masterpiece Collection
         </h2>
-        <p class="text-xs sm:text-[13px] text-textSecondary leading-relaxed mt-3">
-          Filter curated UI/UX, web development, research, and branding showcases—or upload your latest work directly into the collection.
+        <p class="text-xs sm:text-[13px] text-textMuted leading-relaxed mt-3">
+          Explore UI/UX design case studies, data analytics models, interactive KPI dashboards, and usability research reports.
         </p>
       </div>
 
-      <!-- Category Filter Tabs + '+ Upload Recent Project' Button -->
+      <!-- Category Filter Tabs + OWNER-ONLY '+ Upload Recent Project' Button -->
       <div class="flex flex-col md:flex-row items-center justify-center gap-6 mb-12">
         <div id="portfolioFilterTabs" class="flex flex-wrap items-center justify-center gap-6 sm:gap-8">
           <button type="button" onclick="setPortfolioFilter('ALL')" data-filter="ALL" class="filter-tab active cursor-pointer">ALL</button>
-          <button type="button" onclick="setPortfolioFilter('UI / UX')" data-filter="UI / UX" class="filter-tab cursor-pointer">UI / UX</button>
-          <button type="button" onclick="setPortfolioFilter('WEB DEVELOPMENT')" data-filter="WEB DEVELOPMENT" class="filter-tab cursor-pointer">WEB DEVELOPMENT</button>
-          <button type="button" onclick="setPortfolioFilter('WEB RESEARCH')" data-filter="WEB RESEARCH" class="filter-tab cursor-pointer">WEB RESEARCH</button>
-          <button type="button" onclick="setPortfolioFilter('BRANDING')" data-filter="BRANDING" class="filter-tab cursor-pointer">BRANDING</button>
+          <button type="button" onclick="setPortfolioFilter('UI/UX DESIGN')" data-filter="UI/UX DESIGN" class="filter-tab cursor-pointer">UI/UX DESIGN</button>
+          <button type="button" onclick="setPortfolioFilter('DATA ANALYSIS')" data-filter="DATA ANALYSIS" class="filter-tab cursor-pointer">DATA ANALYSIS</button>
+          <button type="button" onclick="setPortfolioFilter('DASHBOARDS')" data-filter="DASHBOARDS" class="filter-tab cursor-pointer">DASHBOARDS</button>
+          <button type="button" onclick="setPortfolioFilter('RESEARCH')" data-filter="RESEARCH" class="filter-tab cursor-pointer">RESEARCH</button>
         </div>
 
-        <button type="button" onclick="openUploadProjectModal()" class="btn-gold-solid rounded-sm cursor-pointer">
+        <button type="button" onclick="openUploadProjectModal()" class="owner-only btn-gold-solid rounded-sm cursor-pointer">
           + Upload Recent Project
         </button>
       </div>
 
-      <!-- 3-Column Asymmetric Masonry Grid -->
-      <div id="portfolioMasonryGrid" class="grid grid-cols-1 md:grid-cols-12 gap-6">
+      <!-- Asymmetric Editorial Masonry Grid (1fr 1.65fr 1fr on desktop) -->
+      <div id="portfolioMasonryGrid" class="editorial-masonry-grid grid grid-cols-1 gap-6">
         <!-- Populated dynamically via JS -->
       </div>
     </div>
   </section>
 
   <!-- ===================================================================== -->
-  <!-- 4B. PHOTO GALLERY SECTION (#gallery) — "Photo Gallery"                -->
+  <!-- 5. PHOTO GALLERY SECTION (#gallery) — "Project & Defense Gallery"     -->
   <!-- ===================================================================== -->
   <section id="gallery" class="bg-bgSecondary py-20 sm:py-24 border-t border-borderColor/60">
     <div class="max-w-6xl mx-auto px-5 sm:px-8">
-      <!-- Centered Section Header -->
       <div class="text-center max-w-xl mx-auto mb-10">
         <p class="text-[11px] font-semibold uppercase tracking-[2.5px] text-accentGold mb-2">
-          GALLERY
+          MEMORIES &amp; MILESTONES
         </p>
         <h2 class="text-3xl sm:text-[34px] font-bold text-textPrimary tracking-tight">
-          Photo Gallery
+          Project &amp; Defense Gallery
         </h2>
-        <p class="text-xs sm:text-[13px] text-textSecondary leading-relaxed mt-3">
-          Upload and showcase pictures from your projects, defense milestones, and memories.
+        <p class="text-xs sm:text-[13px] text-textMuted leading-relaxed mt-3">
+          Highlights from capstone project presentations, defense sessions, and academic milestones at St. Anthony’s College.
         </p>
       </div>
 
-      <!-- Action Bar: Photo Counter Badge & '+ Upload Picture' Button -->
+      <!-- Action Bar: Photo Counter Badge & OWNER-ONLY '+ Upload Picture' Button -->
       <div class="flex flex-wrap items-center justify-between gap-4 mb-8 pb-4 border-b border-borderColor">
         <div class="inline-flex items-center gap-2.5 bg-bgCard border border-borderColor px-4 py-2 rounded-full shadow-softCard">
           <span class="w-2 h-2 rounded-full bg-accentGold"></span>
-          <span id="galleryCountBadge" class="text-xs font-semibold text-textPrimary">0 Pictures Uploaded</span>
+          <span id="galleryCountBadge" class="text-xs font-semibold text-textPrimary">3 Pictures in Gallery</span>
         </div>
 
-        <button type="button" onclick="triggerGalleryUpload()" class="btn-gold-solid rounded-sm cursor-pointer gap-2">
+        <button type="button" onclick="triggerGalleryUpload()" class="owner-only btn-gold-solid rounded-sm cursor-pointer gap-2">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
           </svg>
@@ -685,7 +708,7 @@
         </button>
       </div>
 
-      <!-- Responsive 3-Column Gallery Grid (Dropzone Card + Uploaded Picture Cards) -->
+      <!-- Responsive 3-Column Gallery Grid -->
       <div id="galleryPhotoGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         <!-- Populated dynamically via JS -->
       </div>
@@ -693,7 +716,7 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- 5. CERTIFICATES SECTION (#certificates) — "My Verified Certificates"  -->
+  <!-- 6. CERTIFICATES SECTION (#certificates) — "My Verified Certificates"  -->
   <!-- ===================================================================== -->
   <section id="certificates" class="bg-bgPrimary py-20 sm:py-24 border-t border-borderColor/60">
     <div class="max-w-6xl mx-auto px-5 sm:px-8">
@@ -704,7 +727,7 @@
         <h2 class="text-3xl sm:text-[34px] font-bold text-textPrimary tracking-tight">
           My Verified Certificates
         </h2>
-        <p class="text-xs sm:text-[13px] text-textSecondary leading-relaxed mt-3">
+        <p class="text-xs sm:text-[13px] text-textMuted leading-relaxed mt-3">
           St. Anthony’s College • Information Technology Department • San Jose de Buenavista, Antique
         </p>
       </div>
@@ -723,14 +746,14 @@
             </div>
 
             <div class="p-6">
-              <p class="text-[10px] font-semibold uppercase tracking-widest text-textSecondary mb-1">
+              <p class="text-[10px] font-semibold uppercase tracking-widest text-textMuted mb-1">
                 ITE Seminar • St. Anthony’s College
               </p>
               <h3 class="text-base font-bold text-textPrimary leading-snug group-hover:text-accentGold transition-colors">
                 Design Like a Pro: The Core Principles Behind Great Web Design
               </h3>
-              <p class="text-xs text-textSecondary leading-relaxed mt-3">
-                Issued to <strong class="text-textPrimary">Jhon Kennith Blancia</strong> at St. Anthony’s College Audio Visual Room. Signed by Odette Mae E. Santos, LPT (ITE101 Instructor) &amp; Ana Margarita D. Sitchon, MIT (Dean, Information Technology Department).
+              <p class="text-xs text-textMuted leading-relaxed mt-3">
+                Certificate of Participation issued to <strong class="text-textPrimary">Jhon Kennith S. Blancia</strong> at St. Anthony’s College Audio Visual Room, San Jose, Antique. Signed by Odette Mae E. Santos, LPT (ITE 101 Instructor) &amp; Ana Margarita D. Sitchon, MIT (Dean, Information Technology Department).
               </p>
             </div>
           </div>
@@ -754,14 +777,14 @@
             </div>
 
             <div class="p-6">
-              <p class="text-[10px] font-semibold uppercase tracking-widest text-textSecondary mb-1">
+              <p class="text-[10px] font-semibold uppercase tracking-widest text-textMuted mb-1">
                 ITE Seminar • St. Anthony’s College
               </p>
               <h3 class="text-base font-bold text-textPrimary leading-snug group-hover:text-accentGold transition-colors">
                 Mock Interview Workshop
               </h3>
-              <p class="text-xs text-textSecondary leading-relaxed mt-3">
-                Issued to <strong class="text-textPrimary">JHON KENNITH S. BLANCIA</strong> at St. Anthony’s College Audio Visual Room. Signed by Odette Mae E. Santos, LPT (ITE 101 Instructor) &amp; Ana Margarita D. Sitchon, MIT (Dean, Information Technology Department).
+              <p class="text-xs text-textMuted leading-relaxed mt-3">
+                Certificate of Participation issued to <strong class="text-textPrimary">JHON KENNITH S. BLANCIA</strong> at St. Anthony’s College Audio Visual Room, San Jose, Antique. Signed by Odette Mae E. Santos, LPT (ITE 101 Instructor) &amp; Ana Margarita D. Sitchon, MIT (Dean, Information Technology Department).
               </p>
             </div>
           </div>
@@ -785,14 +808,14 @@
             </div>
 
             <div class="p-6">
-              <p class="text-[10px] font-semibold uppercase tracking-widest text-textSecondary mb-1">
+              <p class="text-[10px] font-semibold uppercase tracking-widest text-textMuted mb-1">
                 ITE Seminar • St. Anthony’s College
               </p>
               <h3 class="text-base font-bold text-textPrimary leading-snug group-hover:text-accentGold transition-colors">
                 Capstone Project Presentation Techniques &amp; Documentation Standards
               </h3>
-              <p class="text-xs text-textSecondary leading-relaxed mt-3">
-                Issued to <strong class="text-textPrimary">JHON KENNITH S. BLANCIA</strong> at St. Anthony’s College Audio Visual Room. Signed by Odette Mae E. Santos, LPT (ITE 101 Instructor) &amp; Ana Margarita D. Sitchon, MIT (Dean, Information Technology Department).
+              <p class="text-xs text-textMuted leading-relaxed mt-3">
+                Certificate of Participation issued to <strong class="text-textPrimary">JHON KENNITH S. BLANCIA</strong> at St. Anthony’s College Audio Visual Room, San Jose, Antique. Signed by Odette Mae E. Santos, LPT (ITE 101 Instructor) &amp; Ana Margarita D. Sitchon, MIT (Dean, Information Technology Department).
               </p>
             </div>
           </div>
@@ -810,7 +833,7 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- 6. CONTACT SECTION (#contact) & FOOTER                                -->
+  <!-- 7. CONTACT SECTION (#contact) & FOOTER                                -->
   <!-- ===================================================================== -->
   <section id="contact" class="bg-bgSecondary pt-20 sm:pt-24 pb-12 border-t border-borderColor/60">
     <div class="max-w-5xl mx-auto px-5 sm:px-8">
@@ -821,30 +844,21 @@
         <h2 class="text-3xl sm:text-[34px] font-bold text-textPrimary tracking-tight">
           Ways To Contact Me
         </h2>
-        <p class="text-xs sm:text-[13px] text-textSecondary leading-relaxed mt-3">
-          Feel free to reach out for UI/UX design collaborations, full-stack web projects, or academic inquiries. Click any card below to copy directly to your clipboard.
+        <p class="text-xs sm:text-[13px] text-textMuted leading-relaxed mt-3">
+          Feel free to reach out for UI/UX design collaborations, data analytics projects, or academic inquiries. Click any card below to copy directly to your clipboard, or send a direct message.
         </p>
       </div>
 
       <!-- Click-to-Copy Contact Cards -->
       <div class="space-y-4 max-w-3xl mx-auto">
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <button type="button" onclick="copyContactValue('jhonkennith.blancia@email.com', 'Email address')" class="bg-bgCard border border-borderColor hover:border-accentGold rounded-sm px-5 py-4 shadow-softCard hover:shadow-softHover flex items-center justify-center gap-3 transition-all group cursor-pointer">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <button type="button" onclick="copyContactValue('jhonkennith.blancia@sac.edu.ph', 'Email address')" class="bg-bgCard border border-borderColor hover:border-accentGold rounded-sm px-5 py-4 shadow-softCard hover:shadow-softHover flex items-center justify-center gap-3 transition-all group cursor-pointer">
             <svg class="w-4 h-4 text-accentGold shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
               <rect x="3" y="5" width="18" height="14" rx="2" />
               <polyline points="3 7 12 13 21 7" />
             </svg>
             <span class="text-xs font-medium text-textPrimary group-hover:text-accentGold transition-colors truncate">
-              jhonkennith.blancia@email.com
-            </span>
-          </button>
-
-          <button type="button" onclick="copyContactValue('+63 912 345 6789', 'Phone number')" class="bg-bgCard border border-borderColor hover:border-accentGold rounded-sm px-5 py-4 shadow-softCard hover:shadow-softHover flex items-center justify-center gap-3 transition-all group cursor-pointer">
-            <svg class="w-4 h-4 text-accentGold shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
-            </svg>
-            <span class="text-xs font-medium text-textPrimary group-hover:text-accentGold transition-colors truncate">
-              +63 912 345 6789
+              jhonkennith.blancia@sac.edu.ph
             </span>
           </button>
 
@@ -859,30 +873,41 @@
           </button>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-lg mx-auto">
-          <button type="button" onclick="copyContactValue('@jhonkennith', 'LinkedIn handle')" class="bg-bgCard border border-borderColor hover:border-accentGold rounded-sm px-5 py-4 shadow-softCard hover:shadow-softHover flex items-center justify-center gap-3 transition-all group cursor-pointer">
-            <svg class="w-4 h-4 text-accentGold shrink-0 fill-current" viewBox="0 0 24 24">
-              <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <button type="button" onclick="copyContactValue('St. Anthony\'s College — IT Dept.', 'Institution')" class="bg-bgCard border border-borderColor hover:border-accentGold rounded-sm px-5 py-4 shadow-softCard hover:shadow-softHover flex items-center justify-center gap-3 transition-all group cursor-pointer">
+            <svg class="w-4 h-4 text-accentGold shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
             </svg>
-            <span class="text-xs font-medium text-textPrimary group-hover:text-accentGold transition-colors">
-              @jhonkennith (LinkedIn)
+            <span class="text-xs font-medium text-textPrimary group-hover:text-accentGold transition-colors truncate">
+              St. Anthony’s College — IT Dept.
             </span>
           </button>
 
-          <button type="button" onclick="copyContactValue('@jkblancia', 'GitHub handle')" class="bg-bgCard border border-borderColor hover:border-accentGold rounded-sm px-5 py-4 shadow-softCard hover:shadow-softHover flex items-center justify-center gap-3 transition-all group cursor-pointer">
+          <button type="button" onclick="copyContactValue('@jhonkennith', 'Social handle')" class="bg-bgCard border border-borderColor hover:border-accentGold rounded-sm px-5 py-4 shadow-softCard hover:shadow-softHover flex items-center justify-center gap-3 transition-all group cursor-pointer">
             <svg class="w-4 h-4 text-accentGold shrink-0 fill-current" viewBox="0 0 24 24">
-              <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+              <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
             </svg>
-            <span class="text-xs font-medium text-textPrimary group-hover:text-accentGold transition-colors">
-              @jkblancia (GitHub)
+            <span class="text-xs font-medium text-textPrimary group-hover:text-accentGold transition-colors truncate">
+              @jhonkennith
             </span>
+          </button>
+        </div>
+
+        <!-- Direct Send Message CTA -->
+        <div class="pt-4 text-center">
+          <button type="button" onclick="openSendMessageModal()" class="btn-gold-outline cursor-pointer gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+            <span>Send Direct Message</span>
           </button>
         </div>
       </div>
 
       <!-- Footer Domain & Scroll-to-Top Square Button -->
       <div class="relative mt-16 flex items-center justify-center">
-        <p class="text-base sm:text-lg font-semibold text-textSecondary tracking-wide">
+        <p class="text-base sm:text-lg font-semibold text-textMuted tracking-wide">
           jhonkennith.dev
         </p>
 
@@ -895,31 +920,166 @@
     </div>
   </section>
 
-  <!-- Copyright Footer -->
+  <!-- Copyright Footer with Subtle Owner Access Lock Button -->
   <footer class="bg-bgPrimary border-t border-borderColor py-5">
-    <div class="max-w-6xl mx-auto px-5 text-center">
-      <p class="text-[11px] font-medium text-textSecondary">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <p class="text-[11px] font-medium text-textMuted">
         © 2026 Jhon Kennith S. Blancia | All Rights Reserved
       </p>
+
+      <!-- Subtle Owner Access Lock Button (Opens SHA-256 Security Verification Modal) -->
+      <button type="button" id="footerOwnerAccessBtn" onclick="openOwnerAuthModal()" title="Owner Authentication (Ctrl+Shift+K)" class="inline-flex items-center gap-1.5 text-[11px] font-medium text-textMuted/80 hover:text-accentGold transition-colors cursor-pointer">
+        <svg id="footerLockIcon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <rect x="5" y="11" width="14" height="10" rx="2" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8 11V7a4 4 0 018 0v4" />
+        </svg>
+        <span id="footerOwnerAccessLabel">Owner Access</span>
+      </button>
     </div>
   </footer>
+
+  <!-- ===================================================================== -->
+  <!-- FLOATING OWNER CONTROL BAR (VISIBLE ONLY WHEN OWNER-AUTHENTICATED)    -->
+  <!-- ===================================================================== -->
+  <div id="ownerFloatingBar" class="owner-only fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[95%] max-w-3xl bg-bgCard/95 backdrop-blur-md border-2 border-accentGold rounded-sm shadow-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+    <div class="flex items-center gap-2.5">
+      <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+      <div>
+        <p class="text-xs font-bold text-textPrimary leading-tight">Owner Mode Active</p>
+        <p class="text-[10px] text-textMuted leading-tight">Auto-locks after 30m inactivity</p>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2">
+      <button type="button" onclick="openChangePasskeyModal()" class="bg-bgSecondary hover:border-accentGold border border-borderColor text-textPrimary text-[11px] font-semibold px-3 py-1.5 rounded-sm cursor-pointer">
+        Change Passkey
+      </button>
+
+      <button type="button" onclick="publishExportSecuredHtml()" class="btn-gold-solid !py-1.5 !px-3.5 !text-[11px] rounded-sm cursor-pointer gap-1.5" title="Download self-contained index.html with your uploads baked in and locked to Read-Only for visitors">
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+        </svg>
+        <span>Publish / Export Secured HTML</span>
+      </button>
+
+      <button type="button" onclick="lockPortfolioOwnerMode(true)" class="bg-red-600/15 hover:bg-red-600 text-red-500 hover:text-white border border-red-500/40 text-[11px] font-semibold px-3 py-1.5 rounded-sm cursor-pointer">
+        Lock / Exit
+      </button>
+    </div>
+  </div>
 
   <!-- ===================================================================== -->
   <!-- MODALS & TOAST NOTIFICATIONS                                          -->
   <!-- ===================================================================== -->
 
   <!-- Toast Banner -->
-  <div id="toastBanner" class="bg-bgCard border border-accentGold/60 fixed bottom-6 right-6 z-50 hidden text-textPrimary px-5 py-3.5 rounded-sm shadow-softHover flex items-center gap-3 max-w-sm">
+  <div id="toastBanner" class="bg-bgCard border border-accentGold/60 fixed top-24 right-6 z-50 hidden text-textPrimary px-5 py-3.5 rounded-sm shadow-softHover flex items-center gap-3 max-w-sm">
     <span class="w-2.5 h-2.5 rounded-full bg-accentGold shrink-0"></span>
     <p id="toastText" class="text-xs font-medium leading-snug"></p>
   </div>
 
-  <!-- 1. Upload Recent Project Modal -->
-  <div id="uploadProjectModal" class="fixed inset-0 z-50 hidden bg-black/55 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+  <!-- 1. OWNER SECURITY VERIFICATION MODAL (SHA-256 + 60s Brute-Force Lockout) -->
+  <div id="ownerAuthModal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-bgCard border border-borderColor text-textPrimary rounded-sm max-w-md w-full shadow-2xl overflow-hidden">
+      <div class="bg-bgSecondary px-6 py-4 flex items-center justify-between border-b border-borderColor">
+        <div class="flex items-center gap-2">
+          <svg class="w-4 h-4 text-accentGold" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <rect x="5" y="11" width="14" height="10" rx="2" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 11V7a4 4 0 018 0v4" />
+          </svg>
+          <span class="text-xs font-bold text-accentGold uppercase tracking-wider">Owner Security Verification</span>
+        </div>
+        <button type="button" onclick="closeOwnerAuthModal()" class="text-textMuted hover:text-textPrimary cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form onsubmit="handleOwnerLoginSubmit(event)" class="p-6 space-y-4">
+        <p class="text-xs text-textMuted leading-relaxed">
+          Public visitors have <strong class="text-textPrimary">Read-Only</strong> access. Enter your owner passkey to unlock photo uploads, project publishing, and gallery management.
+        </p>
+
+        <!-- Dismissible Setup Tip (Automatically hidden once owner sets a custom passkey) -->
+        <div id="defaultPasskeyTipBox" class="bg-bgSecondary border border-accentGold/40 rounded-sm p-3.5 text-xs space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-accentGold uppercase text-[10px] tracking-wider">First-Time Setup Tip</span>
+            <button type="button" onclick="dismissDefaultPasskeyTip()" class="text-[10px] text-textMuted hover:text-textPrimary underline cursor-pointer">Dismiss</button>
+          </div>
+          <p class="text-textMuted leading-relaxed">
+            Initial owner passkey: <code class="px-1.5 py-0.5 bg-bgPrimary border border-borderColor rounded text-textPrimary font-mono font-semibold">JK@2025!</code> — change it anytime via <strong class="text-textPrimary">Change Passkey</strong> after unlocking.
+          </p>
+        </div>
+
+        <!-- Brute-Force Lockout Countdown Banner -->
+        <div id="ownerLockoutBanner" class="hidden bg-red-500/15 border border-red-500/50 rounded-sm p-3 text-xs text-red-400 font-medium">
+          Too many failed attempts. Security lockout active for <span id="ownerLockoutSeconds" class="font-bold">60</span>s.
+        </div>
+
+        <div>
+          <label for="ownerPasskeyInput" class="block text-xs font-semibold text-textPrimary mb-1.5">Owner Passkey *</label>
+          <input type="password" id="ownerPasskeyInput" required autocomplete="current-password" placeholder="Enter your private owner passkey" class="w-full px-3.5 py-2.5 rounded-sm bg-bgPrimary border border-borderColor text-xs text-textPrimary focus:outline-none focus:border-accentGold" />
+          <p id="ownerAuthErrorMsg" class="hidden text-[11px] text-red-400 mt-1.5 font-medium"></p>
+        </div>
+
+        <div class="pt-2 flex items-center justify-end gap-3">
+          <button type="button" onclick="closeOwnerAuthModal()" class="px-4 py-2 text-xs font-medium text-textMuted hover:text-textPrimary cursor-pointer">
+            Cancel
+          </button>
+          <button type="submit" id="ownerUnlockSubmitBtn" class="btn-gold-solid rounded-sm cursor-pointer">
+            Verify &amp; Unlock
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 2. CHANGE OWNER PASSKEY MODAL -->
+  <div id="changePasskeyModal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-bgCard border border-borderColor text-textPrimary rounded-sm max-w-md w-full shadow-2xl overflow-hidden">
+      <div class="bg-bgSecondary px-6 py-4 flex items-center justify-between border-b border-borderColor">
+        <span class="text-xs font-bold text-accentGold uppercase tracking-wider">Change Owner Passkey (SHA-256)</span>
+        <button type="button" onclick="closeChangePasskeyModal()" class="text-textMuted hover:text-textPrimary cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form onsubmit="handleChangePasskeySubmit(event)" class="p-6 space-y-4">
+        <p class="text-xs text-textMuted leading-relaxed">
+          Your new passkey is hashed client-side using <strong class="text-textPrimary">Salted SHA-256</strong>. Click <strong class="text-textPrimary">Publish / Export Secured HTML</strong> afterward so your new passkey hash is embedded in your deployed file.
+        </p>
+
+        <div>
+          <label for="newOwnerPasskeyInput" class="block text-xs font-semibold text-textPrimary mb-1.5">New Owner Passkey (min. 6 characters) *</label>
+          <input type="password" id="newOwnerPasskeyInput" required minlength="6" placeholder="Enter new strong passkey" class="w-full px-3.5 py-2.5 rounded-sm bg-bgPrimary border border-borderColor text-xs text-textPrimary focus:outline-none focus:border-accentGold" />
+        </div>
+
+        <div>
+          <label for="confirmOwnerPasskeyInput" class="block text-xs font-semibold text-textPrimary mb-1.5">Confirm New Passkey *</label>
+          <input type="password" id="confirmOwnerPasskeyInput" required minlength="6" placeholder="Re-enter new passkey" class="w-full px-3.5 py-2.5 rounded-sm bg-bgPrimary border border-borderColor text-xs text-textPrimary focus:outline-none focus:border-accentGold" />
+        </div>
+
+        <div class="pt-2 flex items-center justify-end gap-3">
+          <button type="button" onclick="closeChangePasskeyModal()" class="px-4 py-2 text-xs font-medium text-textMuted hover:text-textPrimary cursor-pointer">
+            Cancel
+          </button>
+          <button type="submit" class="btn-gold-solid rounded-sm cursor-pointer">
+            Update SHA-256 Passkey
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 3. OWNER-ONLY: Upload Recent Project Modal -->
+  <div id="uploadProjectModal" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
     <div class="bg-bgCard border border-borderColor text-textPrimary rounded-sm max-w-lg w-full shadow-2xl overflow-hidden">
       <div class="bg-bgSecondary px-6 py-4 flex items-center justify-between border-b border-borderColor">
         <span class="text-xs font-bold text-accentGold uppercase tracking-wider">+ Upload Recent Project</span>
-        <button type="button" onclick="closeUploadProjectModal()" class="text-textSecondary hover:text-textPrimary cursor-pointer">
+        <button type="button" onclick="closeUploadProjectModal()" class="text-textMuted hover:text-textPrimary cursor-pointer">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
@@ -928,38 +1088,43 @@
 
       <form onsubmit="handleAddProject(event)" class="p-6 space-y-4">
         <div>
-          <label class="block text-xs font-semibold text-textPrimary mb-1.5">Project Screenshot / UI Mockup</label>
-          <input type="file" id="newProjectImageInput" accept="image/*" class="w-full text-xs text-textSecondary file:mr-3 file:py-2 file:px-4 file:rounded-sm file:border file:border-accentGold file:text-xs file:font-semibold file:bg-bgPrimary file:text-accentGold hover:file:bg-accentGold hover:file:text-white cursor-pointer" />
+          <label class="block text-xs font-semibold text-textPrimary mb-1.5">Project Screenshot / Dashboard Preview</label>
+          <input type="file" id="newProjectImageInput" accept="image/*" class="w-full text-xs text-textMuted file:mr-3 file:py-2 file:px-4 file:rounded-sm file:border file:border-accentGold file:text-xs file:font-semibold file:bg-bgPrimary file:text-accentGold hover:file:bg-accentGold hover:file:text-white cursor-pointer" />
         </div>
 
         <div>
           <label class="block text-xs font-semibold text-textPrimary mb-1.5">Project Title *</label>
-          <input type="text" id="newProjectTitle" required placeholder="e.g. St. Anthony's College Student Portal UI" class="w-full px-3.5 py-2.5 rounded-sm bg-bgPrimary border border-borderColor text-xs text-textPrimary focus:outline-none focus:border-accentGold" />
+          <input type="text" id="newProjectTitle" required placeholder="e.g. St. Anthony's College Enrollment Analytics Dashboard" class="w-full px-3.5 py-2.5 rounded-sm bg-bgPrimary border border-borderColor text-xs text-textPrimary focus:outline-none focus:border-accentGold" />
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label class="block text-xs font-semibold text-textPrimary mb-1.5">Category *</label>
             <select id="newProjectCategory" class="w-full px-3.5 py-2.5 rounded-sm bg-bgPrimary border border-borderColor text-xs text-textPrimary focus:outline-none focus:border-accentGold">
-              <option value="UI / UX">UI / UX</option>
-              <option value="WEB DEVELOPMENT">WEB DEVELOPMENT</option>
-              <option value="WEB RESEARCH">WEB RESEARCH</option>
-              <option value="BRANDING">BRANDING</option>
+              <option value="UI/UX DESIGN">UI/UX DESIGN</option>
+              <option value="DATA ANALYSIS">DATA ANALYSIS</option>
+              <option value="DASHBOARDS">DASHBOARDS</option>
+              <option value="RESEARCH">RESEARCH</option>
             </select>
           </div>
           <div>
-            <label class="block text-xs font-semibold text-textPrimary mb-1.5">Project URL (Optional)</label>
-            <input type="url" id="newProjectLink" placeholder="https://github.com/..." class="w-full px-3.5 py-2.5 rounded-sm bg-bgPrimary border border-borderColor text-xs text-textPrimary focus:outline-none focus:border-accentGold" />
+            <label class="block text-xs font-semibold text-textPrimary mb-1.5">Tools Used *</label>
+            <input type="text" id="newProjectTools" required placeholder="e.g. Figma, Python, Power BI, SQL" class="w-full px-3.5 py-2.5 rounded-sm bg-bgPrimary border border-borderColor text-xs text-textPrimary focus:outline-none focus:border-accentGold" />
           </div>
         </div>
 
         <div>
+          <label class="block text-xs font-semibold text-textPrimary mb-1.5">Project URL (Optional)</label>
+          <input type="url" id="newProjectLink" placeholder="https://github.com/..." class="w-full px-3.5 py-2.5 rounded-sm bg-bgPrimary border border-borderColor text-xs text-textPrimary focus:outline-none focus:border-accentGold" />
+        </div>
+
+        <div>
           <label class="block text-xs font-semibold text-textPrimary mb-1.5">Description *</label>
-          <textarea id="newProjectDesc" rows="3" required placeholder="Describe your design system, features, and technologies used..." class="w-full px-3.5 py-2.5 rounded-sm bg-bgPrimary border border-borderColor text-xs text-textPrimary focus:outline-none focus:border-accentGold resize-none"></textarea>
+          <textarea id="newProjectDesc" rows="3" required placeholder="Describe your UI/UX methodology, dataset findings, or dashboard KPIs..." class="w-full px-3.5 py-2.5 rounded-sm bg-bgPrimary border border-borderColor text-xs text-textPrimary focus:outline-none focus:border-accentGold resize-none"></textarea>
         </div>
 
         <div class="pt-2 flex items-center justify-end gap-3">
-          <button type="button" onclick="closeUploadProjectModal()" class="px-4 py-2 text-xs font-medium text-textSecondary hover:text-textPrimary cursor-pointer">
+          <button type="button" onclick="closeUploadProjectModal()" class="px-4 py-2 text-xs font-medium text-textMuted hover:text-textPrimary cursor-pointer">
             Cancel
           </button>
           <button type="submit" class="btn-gold-solid rounded-sm cursor-pointer">
@@ -970,12 +1135,12 @@
     </div>
   </div>
 
-  <!-- 2. Portfolio Project Preview Modal -->
-  <div id="projectLightboxModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+  <!-- 4. Portfolio Project Preview Modal (Public Viewable) -->
+  <div id="projectLightboxModal" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
     <div class="bg-bgCard border border-borderColor text-textPrimary rounded-sm max-w-2xl w-full shadow-2xl overflow-hidden">
       <div class="bg-bgSecondary px-6 py-4 flex items-center justify-between border-b border-borderColor">
-        <span id="lightboxProjCategory" class="text-xs font-bold text-accentGold uppercase tracking-wider">UI / UX</span>
-        <button type="button" onclick="closeProjectLightbox()" class="text-textSecondary hover:text-textPrimary cursor-pointer">
+        <span id="lightboxProjCategory" class="text-xs font-bold text-accentGold uppercase tracking-wider">UI/UX DESIGN</span>
+        <button type="button" onclick="closeProjectLightbox()" class="text-textMuted hover:text-textPrimary cursor-pointer">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
@@ -987,16 +1152,16 @@
     </div>
   </div>
 
-  <!-- 3. Full-Screen Certificate Inspection Modal -->
-  <div id="certFullModal" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+  <!-- 5. Full-Screen Certificate Inspection Modal (Public Viewable; Scan Upload Owner-Only) -->
+  <div id="certFullModal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
     <div class="bg-bgCard border border-borderColor text-textPrimary rounded-sm max-w-3xl w-full shadow-2xl overflow-hidden my-6">
       <div class="bg-bgSecondary px-6 py-4 flex flex-wrap items-center justify-between gap-3 border-b border-borderColor">
         <span class="text-xs font-bold text-accentGold uppercase tracking-wider">Verified Credential — St. Anthony’s College</span>
         <div class="flex items-center gap-3">
-          <button type="button" onclick="triggerCertScanUpload()" class="border border-accentGold text-accentGold hover:bg-accentGold hover:text-white text-[11px] font-semibold px-3 py-1.5 rounded-sm transition-colors cursor-pointer">
+          <button type="button" onclick="triggerCertScanUpload()" class="owner-only border border-accentGold text-accentGold hover:bg-accentGold hover:text-white text-[11px] font-semibold px-3 py-1.5 rounded-sm transition-colors cursor-pointer">
             Attach Original JPG/PNG Scan
           </button>
-          <button type="button" onclick="closeCertModal()" class="text-textSecondary hover:text-textPrimary cursor-pointer">
+          <button type="button" onclick="closeCertModal()" class="text-textMuted hover:text-textPrimary cursor-pointer">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
             </svg>
@@ -1010,19 +1175,19 @@
     </div>
   </div>
 
-  <!-- 4. Full-Screen Photo Gallery Lightbox Modal -->
-  <div id="galleryLightboxModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+  <!-- 6. Full-Screen Photo Gallery Lightbox Modal (Public Viewable; Edit/Delete Owner-Only) -->
+  <div id="galleryLightboxModal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
     <div class="bg-bgCard border border-borderColor text-textPrimary rounded-sm max-w-4xl w-full shadow-2xl overflow-hidden my-6">
       <div class="bg-bgSecondary px-5 sm:px-6 py-3.5 flex items-center justify-between border-b border-borderColor">
         <span id="galleryLightboxCounter" class="text-xs font-bold text-accentGold uppercase tracking-wider">Picture 1 of 1</span>
         <div class="flex items-center gap-3">
-          <button type="button" onclick="editActiveLightboxCaption()" class="border border-borderColor hover:border-accentGold text-textPrimary hover:text-accentGold text-[11px] font-semibold px-3 py-1 rounded-sm transition-colors cursor-pointer inline-flex items-center gap-1.5">
+          <button type="button" onclick="editActiveLightboxCaption()" class="owner-only border border-borderColor hover:border-accentGold text-textPrimary hover:text-accentGold text-[11px] font-semibold px-3 py-1 rounded-sm transition-colors cursor-pointer inline-flex items-center gap-1.5">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
             </svg>
             <span>Edit Caption</span>
           </button>
-          <button type="button" onclick="closeGalleryLightbox()" aria-label="Close gallery lightbox" class="text-textSecondary hover:text-textPrimary cursor-pointer p-1">
+          <button type="button" onclick="closeGalleryLightbox()" aria-label="Close gallery lightbox" class="text-textMuted hover:text-textPrimary cursor-pointer p-1">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
             </svg>
@@ -1035,7 +1200,9 @@
           ←
         </button>
 
-        <img id="galleryLightboxImg" src="" alt="Gallery Picture" class="max-h-[68vh] w-auto max-w-full object-contain select-none" />
+        <div id="galleryLightboxMediaWrap" class="w-full flex items-center justify-center">
+          <!-- Image or vector milestone frame injected here -->
+        </div>
 
         <button type="button" onclick="nextGalleryPhoto()" aria-label="Next picture" class="absolute right-3 sm:right-4 z-10 w-10 h-10 rounded-full bg-bgCard/90 border border-borderColor text-textPrimary hover:bg-accentGold hover:text-white hover:border-accentGold flex items-center justify-center shadow-lg transition-colors cursor-pointer">
           →
@@ -1045,28 +1212,90 @@
       <div class="px-5 sm:px-6 py-4 bg-bgCard border-t border-borderColor flex flex-wrap items-center justify-between gap-3">
         <div>
           <p id="galleryLightboxCaption" class="text-sm font-semibold text-textPrimary">Project &amp; Defense Memory</p>
-          <p id="galleryLightboxDate" class="text-[11px] text-textSecondary mt-0.5"></p>
+          <p id="galleryLightboxDate" class="text-[11px] text-textMuted mt-0.5"></p>
         </div>
-        <button type="button" onclick="deleteActiveLightboxPhoto()" class="text-xs font-semibold text-red-500 hover:underline cursor-pointer">
+        <button type="button" onclick="deleteActiveLightboxPhoto()" class="owner-only text-xs font-semibold text-red-500 hover:underline cursor-pointer">
           Delete Picture
         </button>
       </div>
     </div>
   </div>
 
+  <!-- 7. Send Direct Message Modal (Public Visitor Feature) -->
+  <div id="sendMessageModal" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-bgCard border border-borderColor text-textPrimary rounded-sm max-w-md w-full shadow-2xl overflow-hidden">
+      <div class="bg-bgSecondary px-6 py-4 flex items-center justify-between border-b border-borderColor">
+        <span class="text-xs font-bold text-accentGold uppercase tracking-wider">Send Message to Jhon Kennith</span>
+        <button type="button" onclick="closeSendMessageModal()" class="text-textMuted hover:text-textPrimary cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form onsubmit="handleSendMessageSubmit(event)" class="p-6 space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-textPrimary mb-1.5">Your Name *</label>
+          <input type="text" id="visitorNameInput" required placeholder="e.g. Maria Clara" class="w-full px-3.5 py-2.5 rounded-sm bg-bgPrimary border border-borderColor text-xs text-textPrimary focus:outline-none focus:border-accentGold" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-textPrimary mb-1.5">Your Email *</label>
+          <input type="email" id="visitorEmailInput" required placeholder="e.g. maria@company.com" class="w-full px-3.5 py-2.5 rounded-sm bg-bgPrimary border border-borderColor text-xs text-textPrimary focus:outline-none focus:border-accentGold" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-textPrimary mb-1.5">Message *</label>
+          <textarea id="visitorMsgInput" rows="3" required placeholder="Tell me about your UI/UX or Data Analytics project..." class="w-full px-3.5 py-2.5 rounded-sm bg-bgPrimary border border-borderColor text-xs text-textPrimary focus:outline-none focus:border-accentGold resize-none"></textarea>
+        </div>
+        <div class="pt-2 flex items-center justify-end gap-3">
+          <button type="button" onclick="closeSendMessageModal()" class="px-4 py-2 text-xs font-medium text-textMuted hover:text-textPrimary cursor-pointer">
+            Cancel
+          </button>
+          <button type="submit" class="btn-gold-solid rounded-sm cursor-pointer">
+            Send Message
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- BAKED-IN PUBLISHED STATE (UPDATED AUTOMATICALLY ON EXPORT FOR VERCEL) -->
+  <!-- ===================================================================== -->
+  <script id="bakedPortfolioState" type="application/json">
+    {
+      "ownerHashHex": "254be61c63c9e470c71553f1c8f9fd39702b0637838a5e78c8b683eb0011c8a3",
+      "isDefaultPasskey": true,
+      "avatarDataUrl": null,
+      "projects": null,
+      "galleryPhotos": null,
+      "certScans": null
+    }
+  </script>
+
   <!-- ===================================================================== -->
   <!-- JAVASCRIPT ENGINE                                                     -->
   <!-- ===================================================================== -->
   <script>
     // =========================================================================
-    // 1. VERSIONED STORAGE KEYS & LEGACY CORRUPTION PURGE
+    // 1. SECURITY CONSTANTS & STORAGE KEYS
     // =========================================================================
+    const SECURITY_SALT = 'JK_SEC_2026_SALT::';
+    const DEFAULT_OWNER_HASH_HEX = '254be61c63c9e470c71553f1c8f9fd39702b0637838a5e78c8b683eb0011c8a3';
+    const INACTIVITY_TIMEOUT_MS = 30 * 60 * 1000; // 30 minutes
+    const MAX_FAILED_ATTEMPTS = 5;
+    const LOCKOUT_DURATION_MS = 60 * 1000; // 60 seconds
+
     const STORAGE_KEYS = {
-      THEME: 'jk_portfolio_theme_v3',
+      THEME: 'jk_portfolio_theme',
+      OWNER_HASH: 'jk_portfolio_owner_hash_v4',
+      OWNER_TIP_DISMISSED: 'jk_portfolio_tip_dismissed_v4',
+      OWNER_SESSION: 'jk_portfolio_owner_session_v4',
+      FAILED_ATTEMPTS: 'jk_portfolio_failed_attempts_v4',
+      LOCKOUT_UNTIL: 'jk_portfolio_lockout_until_v4',
       AVATAR: 'jk_portfolio_avatar_v3_clean',
-      PROJECTS: 'jk_portfolio_projects_v3',
-      CERT_SCANS: 'jk_portfolio_cert_scans_v3',
-      GALLERY: 'jk_portfolio_gallery_v1',
+      PROJECTS: 'jk_portfolio_projects_v4',
+      CERT_SCANS: 'jk_portfolio_cert_scans_v4',
+      GALLERY: 'jk_portfolio_gallery_v4',
     };
 
     const LEGACY_AVATAR_KEYS = [
@@ -1086,13 +1315,11 @@
             localStorage.removeItem(legacyKey);
           }
         });
-      } catch (err) {
-        // Ignore storage errors in restricted contexts
-      }
+      } catch (err) {}
     }
 
     // =========================================================================
-    // 2. APPLICATION DATA & STATE
+    // 2. APPLICATION STATE & STARTER CONTENT
     // =========================================================================
     let currentHeroSlide = 0;
     let activeFilter = 'ALL';
@@ -1101,82 +1328,104 @@
     let galleryPhotos = [];
     let editingGalleryId = null;
     let activeGalleryLightboxIdx = -1;
+    let inactivityTimer = null;
+    let lockoutCountdownTimer = null;
+    let activeOwnerHashHex = DEFAULT_OWNER_HASH_HEX;
+    let hasCustomPasskey = false;
 
     // 3 Hero Introduction Slides
     const heroSlides = [
       {
         eyebrow: 'INTRODUCTION',
         headline: 'UI/UX Design &amp;<br />Data Analyst',
-        bio: 'I’m Jhon Kennith S. Blancia, an Information Technology student specializing in UI/UX Design & Data Analyst work at St. Anthony’s College, San Jose de Buenavista, Antique—turning complex datasets and user needs into clear, intuitive digital experiences.',
+        bio: 'I’m Jhon Kennith S. Blancia, an Information Technology student specializing in UI/UX Design & Data Analyst work at St. Anthony’s College, San Jose de Buenavista, Antique, Philippines—turning complex datasets and user needs into clear, intuitive digital experiences.',
       },
       {
         eyebrow: 'UI/UX DESIGN',
         headline: 'User-Centered<br />Interface Design',
-        bio: 'Crafting intuitive wireframes, interactive prototypes, and accessible design systems with clean visual hierarchy and responsive layouts.',
+        bio: 'Designing clean wireframes, interactive Figma prototypes, and accessible component systems backed by structured usability testing and visual hierarchy.',
       },
       {
-        eyebrow: 'DATA ANALYSIS',
+        eyebrow: 'DATA ANALYTICS',
         headline: 'Insight-Driven<br />Data Analytics',
-        bio: 'Transforming raw datasets into structured reports, clear visual dashboards, and actionable insights to guide informed decision-making.',
+        bio: 'Transforming raw datasets into accurate statistical summaries, executive KPI dashboards, and actionable visual stories that empower confident decisions.',
       },
     ];
 
-    // 5 Default Masonry Projects
+    // 4 Curated Starter UI/UX & Data Analyst Case Studies
     const defaultProjects = [
       {
         id: 'proj-default-1',
-        title: 'SAC Academic Dashboard UI System',
-        category: 'UI / UX',
+        title: 'SAC Academic & Enrollment Analytics Dashboard',
+        category: 'DASHBOARDS',
+        tools: 'Figma, Power BI, SQL',
         slotType: 'left-top',
         isSample: true,
         link: '',
-        description: 'Clean dual-theme student dashboard interface featuring modular course cards, grade analytics, and responsive navigation wireframes.',
+        description: 'Interactive executive KPI dashboard tracking student enrollment trends, retention cohorts, and department performance metrics with clean visual hierarchy.',
         visualTheme: 'dashboard',
         imageDataUrl: null,
       },
       {
         id: 'proj-default-2',
-        title: 'Antique Local Heritage & Tourism Portal',
-        category: 'WEB DEVELOPMENT',
+        title: 'Antique Regional Socio-Economic & Tourism Insights',
+        category: 'DATA ANALYSIS',
+        tools: 'Python, Pandas, Tableau',
         slotType: 'center-tall',
         isSample: true,
         link: '',
-        description: 'Full-stack responsive web application showcasing cultural landmarks and local destinations across San Jose de Buenavista, Antique.',
+        description: 'End-to-end exploratory data analysis and predictive trend modeling on municipal visitor arrivals and local commerce across San Jose de Buenavista, Antique.',
         visualTheme: 'centerpiece',
         imageDataUrl: null,
       },
       {
         id: 'proj-default-3',
-        title: 'User Journey & Information Architecture Study',
-        category: 'WEB RESEARCH',
+        title: 'Student Portal Usability & Task-Flow Audit',
+        category: 'RESEARCH',
+        tools: 'Maze, User Interviews, Heuristic Audit',
         slotType: 'right-top',
         isSample: true,
         link: '',
-        description: 'Comprehensive UX audit, persona mapping, and sitemap restructuring aimed at reducing task completion time for student portals.',
+        description: 'Quantitative time-on-task benchmarking and qualitative heuristic evaluation that reduced navigation friction across academic self-service workflows.',
         visualTheme: 'research',
         imageDataUrl: null,
       },
       {
         id: 'proj-default-4',
-        title: 'E-Commerce Mobile Checkout Flow',
-        category: 'UI / UX',
+        title: 'FinTech & Personal Expense Mobile UI Kit',
+        category: 'UI/UX DESIGN',
+        tools: 'Figma, Auto-Layout, Design Tokens',
         slotType: 'left-bottom',
         isSample: true,
         link: '',
-        description: 'Streamlined 3-step mobile checkout prototype emphasizing legible microcopy, clear form validation, and warm amber CTAs.',
+        description: 'Accessible mobile budgeting interface combining intuitive micro-interactions with clear spending breakdown charts and WCAG-compliant contrast.',
         visualTheme: 'mobile',
         imageDataUrl: null,
       },
+    ];
+
+    // 3 Starter Milestone Frames in Project & Defense Gallery
+    const defaultGalleryPhotos = [
       {
-        id: 'proj-default-5',
-        title: 'JK. Personal Brand & Visual Identity Kit',
-        category: 'BRANDING',
-        slotType: 'right-bottom',
-        isSample: true,
-        link: '',
-        description: 'Cohesive monogram identity, warm alabaster & slate-charcoal color system, and typography hierarchy crafted for digital portfolios.',
-        visualTheme: 'branding',
+        id: 'gal-starter-1',
         imageDataUrl: null,
+        starterTheme: 'proposal-defense',
+        caption: 'Capstone Proposal Defense',
+        uploadedAt: 'St. Anthony’s College • IT Department',
+      },
+      {
+        id: 'gal-starter-2',
+        imageDataUrl: null,
+        starterTheme: 'prototype-walkthrough',
+        caption: 'System Prototype Walkthrough',
+        uploadedAt: 'St. Anthony’s College • Audio Visual Room',
+      },
+      {
+        id: 'gal-starter-3',
+        imageDataUrl: null,
+        starterTheme: 'final-panel',
+        caption: 'Final Panel Presentation',
+        uploadedAt: 'St. Anthony’s College • San Jose, Antique',
       },
     ];
 
@@ -1189,12 +1438,12 @@
         dateBadge: 'September 30, 2025',
         fullDate: '30th Day of September 2025',
         title: 'Design Like a Pro: The Core Principles Behind Great Web Design',
-        recipient: 'Jhon Kennith Blancia',
+        recipient: 'Jhon Kennith S. Blancia',
         venue: 'St. Anthony’s College Audio Visual Room',
-        location: 'San Jose de Buenavista, Antique',
+        location: 'San Jose, Antique',
         style: 'geometric-blue',
         signatories: [
-          { name: 'ODETTE MAE E. SANTOS, LPT', role: 'ITE101 Instructor' },
+          { name: 'ODETTE MAE E. SANTOS, LPT', role: 'ITE 101 Instructor' },
           { name: 'ANA MARGARITA D. SITCHON, MIT', role: 'Dean, Information Technology Department' },
         ],
       },
@@ -1205,7 +1454,7 @@
         title: 'Mock Interview Workshop',
         recipient: 'JHON KENNITH S. BLANCIA',
         venue: 'St. Anthony’s College Audio Visual Room',
-        location: 'San Jose de Buenavista, Antique',
+        location: 'San Jose, Antique',
         style: 'crimson-gold',
         signatories: [
           { name: 'ODETTE MAE E. SANTOS, LPT', role: 'ITE 101 Instructor' },
@@ -1219,7 +1468,7 @@
         title: 'Capstone Project Presentation Techniques & Documentation Standards',
         recipient: 'JHON KENNITH S. BLANCIA',
         venue: 'St. Anthony’s College Audio Visual Room',
-        location: 'San Jose de Buenavista, Antique',
+        location: 'San Jose, Antique',
         style: 'wave-blue',
         signatories: [
           { name: 'ODETTE MAE E. SANTOS, LPT', role: 'ITE 101 Instructor' },
@@ -1229,55 +1478,441 @@
     };
 
     // =========================================================================
-    // 3. INITIALIZATION
+    // 3. OWNER AUTHENTICATION ENGINE (SALTED SHA-256 + BRUTE-FORCE LOCKOUT)
     // =========================================================================
-    window.addEventListener('DOMContentLoaded', () => {
-      // 1. Purge any legacy corrupted avatar keys immediately
-      purgeLegacyAvatarStorage();
+    function isOwnerAuthenticated() {
+      return document.body.classList.contains('owner-authenticated');
+    }
 
-      // 2. Restore clean v3 avatar if present
-      try {
-        const cleanAvatar = localStorage.getItem(STORAGE_KEYS.AVATAR);
-        if (cleanAvatar && cleanAvatar.startsWith('data:image/png;base64,')) {
-          applyHeroCutout(cleanAvatar);
-        }
+    async function computeSaltedSha256Hex(plainText) {
+      const encoder = new TextEncoder();
+      const data = encoder.encode(SECURITY_SALT + plainText);
+      const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+      const hashArray = Array.from(new Uint8Array(hashBuffer));
+      return hashArray.map((b) => b.toString(16).padStart(2, '0')).join('');
+    }
 
-        const savedProjects = localStorage.getItem(STORAGE_KEYS.PROJECTS);
-        if (savedProjects) {
-          const parsed = JSON.parse(savedProjects);
-          projects = Array.isArray(parsed) && parsed.length > 0 ? parsed : [...defaultProjects];
-        } else {
-          projects = [...defaultProjects];
-        }
+    function setOwnerAuthenticatedState(authenticated) {
+      const footerBtn = document.getElementById('footerOwnerAccessBtn');
+      const footerLabel = document.getElementById('footerOwnerAccessLabel');
+      const footerLockIcon = document.getElementById('footerLockIcon');
+      const portraitSlot = document.getElementById('heroPortraitSlot');
 
-        const savedScans = localStorage.getItem(STORAGE_KEYS.CERT_SCANS);
-        if (savedScans) {
-          customCertScans = JSON.parse(savedScans) || {};
-        }
+      if (authenticated) {
+        document.body.classList.add('owner-authenticated');
+        try {
+          sessionStorage.setItem(STORAGE_KEYS.OWNER_SESSION, '1');
+        } catch (err) {}
 
-        const savedGallery = localStorage.getItem(STORAGE_KEYS.GALLERY);
-        if (savedGallery) {
-          const parsedGallery = JSON.parse(savedGallery);
-          galleryPhotos = Array.isArray(parsedGallery) ? parsedGallery : [];
+        if (footerBtn) footerBtn.classList.add('text-accentGold');
+        if (footerLabel) footerLabel.textContent = 'Owner Unlocked';
+        if (footerLockIcon) {
+          footerLockIcon.innerHTML = '<rect x="5" y="11" width="14" height="10" rx="2" /><path stroke-linecap="round" stroke-linejoin="round" d="M8 11V7a4 4 0 017.5-1.9" />';
         }
-      } catch (err) {
-        projects = [...defaultProjects];
-        galleryPhotos = [];
+        if (portraitSlot) {
+          portraitSlot.classList.add('cursor-pointer');
+          portraitSlot.setAttribute('title', 'Owner Mode: Click to upload profile.jpg (auto removes white background)');
+        }
+        resetInactivityTimer();
+      } else {
+        document.body.classList.remove('owner-authenticated');
+        try {
+          sessionStorage.removeItem(STORAGE_KEYS.OWNER_SESSION);
+        } catch (err) {}
+
+        if (footerBtn) footerBtn.classList.remove('text-accentGold');
+        if (footerLabel) footerLabel.textContent = 'Owner Access';
+        if (footerLockIcon) {
+          footerLockIcon.innerHTML = '<rect x="5" y="11" width="14" height="10" rx="2" /><path stroke-linecap="round" stroke-linejoin="round" d="M8 11V7a4 4 0 018 0v4" />';
+        }
+        if (portraitSlot) {
+          portraitSlot.classList.remove('cursor-pointer');
+          portraitSlot.removeAttribute('title');
+        }
+        if (inactivityTimer) {
+          clearTimeout(inactivityTimer);
+          inactivityTimer = null;
+        }
       }
 
       renderPortfolioGrid();
       renderGalleryGrid();
+    }
+
+    function lockPortfolioOwnerMode(notifyUser) {
+      editingGalleryId = null;
+      closeUploadProjectModal();
+      closeChangePasskeyModal();
+      setOwnerAuthenticatedState(false);
+      if (notifyUser) {
+        showToast('Portfolio locked to Public Read-Only Mode.');
+      }
+    }
+
+    function resetInactivityTimer() {
+      if (!isOwnerAuthenticated()) return;
+      if (inactivityTimer) clearTimeout(inactivityTimer);
+      inactivityTimer = setTimeout(() => {
+        if (isOwnerAuthenticated()) {
+          lockPortfolioOwnerMode(false);
+          showToast('Owner session auto-locked after 30 minutes of inactivity.');
+        }
+      }, INACTIVITY_TIMEOUT_MS);
+    }
+
+    ['click', 'keydown', 'mousemove', 'touchstart'].forEach((evtName) => {
+      window.addEventListener(evtName, () => {
+        if (isOwnerAuthenticated()) {
+          resetInactivityTimer();
+        }
+      }, { passive: true });
+    });
+
+    function openOwnerAuthModal() {
+      if (isOwnerAuthenticated()) {
+        showToast('Owner Mode is already unlocked.');
+        return;
+      }
+
+      const tipBox = document.getElementById('defaultPasskeyTipBox');
+      let tipDismissed = false;
+      try {
+        tipDismissed = localStorage.getItem(STORAGE_KEYS.OWNER_TIP_DISMISSED) === '1';
+      } catch (err) {}
+
+      if (tipBox) {
+        if (hasCustomPasskey || tipDismissed) {
+          tipBox.classList.add('hidden');
+        } else {
+          tipBox.classList.remove('hidden');
+        }
+      }
+
+      document.getElementById('ownerAuthErrorMsg').classList.add('hidden');
+      document.getElementById('ownerPasskeyInput').value = '';
+      document.getElementById('ownerAuthModal').classList.remove('hidden');
+      checkLockoutState();
+      setTimeout(() => {
+        const input = document.getElementById('ownerPasskeyInput');
+        if (input && !input.disabled) input.focus();
+      }, 60);
+    }
+
+    function closeOwnerAuthModal() {
+      document.getElementById('ownerAuthModal').classList.add('hidden');
+      if (lockoutCountdownTimer) {
+        clearInterval(lockoutCountdownTimer);
+        lockoutCountdownTimer = null;
+      }
+    }
+
+    function dismissDefaultPasskeyTip() {
+      const tipBox = document.getElementById('defaultPasskeyTipBox');
+      if (tipBox) tipBox.classList.add('hidden');
+      try {
+        localStorage.setItem(STORAGE_KEYS.OWNER_TIP_DISMISSED, '1');
+      } catch (err) {}
+    }
+
+    function getLockoutUntil() {
+      try {
+        return parseInt(localStorage.getItem(STORAGE_KEYS.LOCKOUT_UNTIL) || '0', 10);
+      } catch (err) {
+        return 0;
+      }
+    }
+
+    function checkLockoutState() {
+      const banner = document.getElementById('ownerLockoutBanner');
+      const secSpan = document.getElementById('ownerLockoutSeconds');
+      const input = document.getElementById('ownerPasskeyInput');
+      const submitBtn = document.getElementById('ownerUnlockSubmitBtn');
+
+      if (lockoutCountdownTimer) {
+        clearInterval(lockoutCountdownTimer);
+        lockoutCountdownTimer = null;
+      }
+
+      const updateTick = () => {
+        const now = Date.now();
+        const until = getLockoutUntil();
+        if (until > now) {
+          const remaining = Math.ceil((until - now) / 1000);
+          banner.classList.remove('hidden');
+          secSpan.textContent = remaining;
+          input.disabled = true;
+          submitBtn.disabled = true;
+          submitBtn.classList.add('opacity-50', 'pointer-events-none');
+        } else {
+          banner.classList.add('hidden');
+          input.disabled = false;
+          submitBtn.disabled = false;
+          submitBtn.classList.remove('opacity-50', 'pointer-events-none');
+          if (lockoutCountdownTimer) {
+            clearInterval(lockoutCountdownTimer);
+            lockoutCountdownTimer = null;
+          }
+        }
+      };
+
+      updateTick();
+      if (getLockoutUntil() > Date.now()) {
+        lockoutCountdownTimer = setInterval(updateTick, 500);
+      }
+    }
+
+    async function handleOwnerLoginSubmit(e) {
+      e.preventDefault();
+      if (getLockoutUntil() > Date.now()) {
+        checkLockoutState();
+        return;
+      }
+
+      const input = document.getElementById('ownerPasskeyInput');
+      const errMsg = document.getElementById('ownerAuthErrorMsg');
+      const candidate = input.value;
+
+      if (!candidate) return;
+
+      const candidateHash = await computeSaltedSha256Hex(candidate);
+
+      if (candidateHash === activeOwnerHashHex) {
+        try {
+          localStorage.removeItem(STORAGE_KEYS.FAILED_ATTEMPTS);
+          localStorage.removeItem(STORAGE_KEYS.LOCKOUT_UNTIL);
+        } catch (err) {}
+
+        errMsg.classList.add('hidden');
+        input.value = '';
+        closeOwnerAuthModal();
+        setOwnerAuthenticatedState(true);
+        showToast('Owner Mode unlocked! Upload and edit controls are now active.');
+      } else {
+        let attempts = 0;
+        try {
+          attempts = parseInt(localStorage.getItem(STORAGE_KEYS.FAILED_ATTEMPTS) || '0', 10) + 1;
+          localStorage.setItem(STORAGE_KEYS.FAILED_ATTEMPTS, String(attempts));
+        } catch (err) {
+          attempts = 1;
+        }
+
+        input.value = '';
+        if (attempts >= MAX_FAILED_ATTEMPTS) {
+          try {
+            localStorage.setItem(STORAGE_KEYS.LOCKOUT_UNTIL, String(Date.now() + LOCKOUT_DURATION_MS));
+            localStorage.setItem(STORAGE_KEYS.FAILED_ATTEMPTS, '0');
+          } catch (err) {}
+          errMsg.classList.add('hidden');
+          checkLockoutState();
+        } else {
+          const left = MAX_FAILED_ATTEMPTS - attempts;
+          errMsg.textContent = `Invalid passkey. ${left} ${left === 1 ? 'attempt' : 'attempts'} remaining before 60s lockout.`;
+          errMsg.classList.remove('hidden');
+        }
+      }
+    }
+
+    function openChangePasskeyModal() {
+      if (!isOwnerAuthenticated()) return;
+      document.getElementById('newOwnerPasskeyInput').value = '';
+      document.getElementById('confirmOwnerPasskeyInput').value = '';
+      document.getElementById('changePasskeyModal').classList.remove('hidden');
+    }
+
+    function closeChangePasskeyModal() {
+      document.getElementById('changePasskeyModal').classList.add('hidden');
+    }
+
+    async function handleChangePasskeySubmit(e) {
+      e.preventDefault();
+      if (!isOwnerAuthenticated()) return;
+
+      const newPass = document.getElementById('newOwnerPasskeyInput').value;
+      const confirmPass = document.getElementById('confirmOwnerPasskeyInput').value;
+
+      if (newPass.length < 6) {
+        showToast('Passkey must be at least 6 characters.');
+        return;
+      }
+      if (newPass !== confirmPass) {
+        showToast('Passkeys do not match. Please try again.');
+        return;
+      }
+
+      const newHashHex = await computeSaltedSha256Hex(newPass);
+      activeOwnerHashHex = newHashHex;
+      hasCustomPasskey = true;
+
+      try {
+        localStorage.setItem(STORAGE_KEYS.OWNER_HASH, newHashHex);
+        localStorage.setItem(STORAGE_KEYS.OWNER_TIP_DISMISSED, '1');
+      } catch (err) {}
+
+      closeChangePasskeyModal();
+      showToast('Owner passkey updated (SHA-256)! Click "Publish / Export Secured HTML" to save to file.');
+    }
+
+    /**
+     * Generates a clean, self-contained index.html with the owner's uploaded transparent
+     * portrait, projects, gallery photos, and custom SHA-256 passkey hash baked directly
+     * into the file—and locked in Public Read-Only Mode for Vercel/GitHub deployment.
+     */
+    function publishExportSecuredHtml() {
+      if (!isOwnerAuthenticated()) return;
+
+      const cutoutImg = document.getElementById('heroCutoutImg');
+      const currentAvatar = !cutoutImg.classList.contains('hidden') && cutoutImg.src
+        ? cutoutImg.src
+        : null;
+
+      const bakedPayload = {
+        ownerHashHex: activeOwnerHashHex,
+        isDefaultPasskey: !hasCustomPasskey && activeOwnerHashHex === DEFAULT_OWNER_HASH_HEX,
+        avatarDataUrl: currentAvatar,
+        projects: projects,
+        galleryPhotos: galleryPhotos,
+        certScans: customCertScans,
+      };
+
+      const clonedDoc = document.documentElement.cloneNode(true);
+      const clonedBody = clonedDoc.querySelector('body');
+      if (clonedBody) {
+        clonedBody.classList.remove('owner-authenticated');
+      }
+
+      ['ownerAuthModal', 'changePasskeyModal', 'uploadProjectModal', 'projectLightboxModal', 'certFullModal', 'galleryLightboxModal', 'sendMessageModal', 'toastBanner'].forEach((id) => {
+        const el = clonedDoc.querySelector('#' + id);
+        if (el) el.classList.add('hidden');
+      });
+
+      const bakedScript = clonedDoc.querySelector('#bakedPortfolioState');
+      if (bakedScript) {
+        bakedScript.textContent = '\n' + JSON.stringify(bakedPayload, null, 2) + '\n  ';
+      }
+
+      const finalHtml = '<!DOCTYPE html>\n' + clonedDoc.outerHTML;
+      const blob = new Blob([finalHtml], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'index.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+
+      showToast('Exported secured index.html! Push to GitHub/Vercel to publish updates.');
+    }
+
+    // =========================================================================
+    // 4. INITIALIZATION
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      purgeLegacyAvatarStorage();
+
+      let bakedState = {};
+      try {
+        const bakedEl = document.getElementById('bakedPortfolioState');
+        if (bakedEl && bakedEl.textContent) {
+          bakedState = JSON.parse(bakedEl.textContent) || {};
+        }
+      } catch (err) {}
+
+      // 1. Resolve Owner SHA-256 Hash
+      try {
+        const storedHash = localStorage.getItem(STORAGE_KEYS.OWNER_HASH);
+        if (storedHash && /^[a-f0-9]{64}$/.test(storedHash)) {
+          activeOwnerHashHex = storedHash;
+          hasCustomPasskey = storedHash !== DEFAULT_OWNER_HASH_HEX;
+        } else if (bakedState.ownerHashHex && /^[a-f0-9]{64}$/.test(bakedState.ownerHashHex)) {
+          activeOwnerHashHex = bakedState.ownerHashHex;
+          hasCustomPasskey = bakedState.ownerHashHex !== DEFAULT_OWNER_HASH_HEX;
+        }
+      } catch (err) {}
+
+      // 2. Restore Clean Transparent Avatar
+      try {
+        const savedAvatar = localStorage.getItem(STORAGE_KEYS.AVATAR);
+        const resolvedAvatar = (savedAvatar && savedAvatar.startsWith('data:image/png;base64,'))
+          ? savedAvatar
+          : (bakedState.avatarDataUrl && bakedState.avatarDataUrl.startsWith('data:image/png;base64,'))
+          ? bakedState.avatarDataUrl
+          : null;
+
+        if (resolvedAvatar) {
+          applyHeroCutout(resolvedAvatar);
+        }
+      } catch (err) {}
+
+      // 3. Restore Projects
+      try {
+        const savedProjects = localStorage.getItem(STORAGE_KEYS.PROJECTS);
+        if (savedProjects) {
+          const parsed = JSON.parse(savedProjects);
+          projects = Array.isArray(parsed) && parsed.length > 0 ? parsed : [...defaultProjects];
+        } else if (Array.isArray(bakedState.projects) && bakedState.projects.length > 0) {
+          projects = bakedState.projects;
+        } else {
+          projects = [...defaultProjects];
+        }
+      } catch (err) {
+        projects = [...defaultProjects];
+      }
+
+      // 4. Restore Gallery Photos
+      try {
+        const savedGallery = localStorage.getItem(STORAGE_KEYS.GALLERY);
+        if (savedGallery) {
+          const parsedGal = JSON.parse(savedGallery);
+          galleryPhotos = Array.isArray(parsedGal) ? parsedGal : [...defaultGalleryPhotos];
+        } else if (Array.isArray(bakedState.galleryPhotos)) {
+          galleryPhotos = bakedState.galleryPhotos;
+        } else {
+          galleryPhotos = [...defaultGalleryPhotos];
+        }
+      } catch (err) {
+        galleryPhotos = [...defaultGalleryPhotos];
+      }
+
+      // 5. Restore Certificate Scans
+      try {
+        const savedScans = localStorage.getItem(STORAGE_KEYS.CERT_SCANS);
+        if (savedScans) {
+          customCertScans = JSON.parse(savedScans) || {};
+        } else if (bakedState.certScans && typeof bakedState.certScans === 'object') {
+          customCertScans = bakedState.certScans;
+        }
+      } catch (err) {}
+
+      // 6. Restore Active Tab Owner Session ONLY if sessionStorage has valid flag
+      let hasActiveSession = false;
+      try {
+        hasActiveSession = sessionStorage.getItem(STORAGE_KEYS.OWNER_SESSION) === '1';
+      } catch (err) {}
+
+      setOwnerAuthenticatedState(hasActiveSession);
       renderCertificateThumbnails();
     });
 
     // =========================================================================
-    // 4. CORRUPTION-FREE PERIMETER-SEEDED BFS WHITE BACKGROUND REMOVAL ENGINE
+    // 5. CORRUPTION-FREE PERIMETER-SEEDED BFS WHITE BACKGROUND REMOVAL ENGINE
     // =========================================================================
+    function handlePortraitSlotClick() {
+      if (!isOwnerAuthenticated()) return;
+      triggerProfileUpload();
+    }
+
     function triggerProfileUpload() {
+      if (!isOwnerAuthenticated()) return;
       document.getElementById('profilePhotoInput').click();
     }
 
     document.getElementById('profilePhotoInput').addEventListener('change', (e) => {
+      if (!isOwnerAuthenticated()) {
+        e.target.value = '';
+        return;
+      }
       const file = e.target.files[0];
       if (!file) return;
 
@@ -1290,9 +1925,7 @@
             applyHeroCutout(cleanPngDataUrl);
             try {
               localStorage.setItem(STORAGE_KEYS.AVATAR, cleanPngDataUrl);
-            } catch (quotaErr) {
-              // Still works in-memory even if localStorage quota is full
-            }
+            } catch (quotaErr) {}
             showToast('White background removed cleanly! Suit and collar preserved.');
           } catch (procErr) {
             showToast('Could not process image. Please try a standard JPG or PNG.');
@@ -1306,14 +1939,10 @@
 
     /**
      * Perimeter-Seeded Breadth-First Search (BFS) White Background Removal:
-     * - Samples corner background color (bgR, bgG, bgB) from top-left and top-right corners.
-     * - Seeds BFS ONLY from top (y = 0), left (x = 0), and right (x = width - 1) borders—never bottom (y = height - 1).
-     * - Classifies a pixel as removable white background ONLY if ALL THREE conditions hold:
-     *   (a) High brightness floor: r >= 205 && g >= 205 && b >= 205 (protects dark suit & gray folds 100%)
-     *   (b) Low saturation: (max - min) <= 28
-     *   (c) Close Euclidean color distance to sampled corner white: Math.hypot(r - bgR, g - bgG, b - bgB) <= 55
-     * - Applies 1.5px anti-aliased edge feathering and white-halo decontamination ONLY on foreground
-     *   pixels directly adjacent (8-neighbor) to removed background pixels.
+     * - Seeds ONLY from top (y = 0), left (x = 0), and right (x = width - 1) outer borders.
+     * - Enforces strict brightness floor (r>=205 && g>=205 && b>=205), low saturation (<=28),
+     *   and corner white Euclidean distance (<=55), keeping dark suit fabric & enclosed white collar intact.
+     * - Applies 1.5px anti-aliased edge feathering & white-halo decontamination only to boundary pixels.
      */
     function removeWhiteBackgroundClean(img) {
       const maxDim = 900;
@@ -1336,19 +1965,16 @@
       const data = imageData.data;
       const totalPixels = width * height;
 
-      // 1. Sample top-left and top-right corner patches to estimate background white (bgR, bgG, bgB)
       let sumR = 0, sumG = 0, sumB = 0, count = 0;
       const cornerSize = Math.min(8, Math.floor(width / 10), Math.floor(height / 10));
       for (let y = 0; y < cornerSize; y++) {
         for (let x = 0; x < cornerSize; x++) {
-          // Top-left corner
           const idxTL = (y * width + x) * 4;
           sumR += data[idxTL];
           sumG += data[idxTL + 1];
           sumB += data[idxTL + 2];
           count++;
 
-          // Top-right corner
           const rx = width - 1 - x;
           const idxTR = (y * width + rx) * 4;
           sumR += data[idxTR];
@@ -1362,38 +1988,29 @@
       const bgG = count > 0 ? sumG / count : 250;
       const bgB = count > 0 ? sumB / count : 250;
 
-      // Strict 3-condition background pixel predicate
       function isRemovableWhiteBg(pixelIndex) {
         const p = pixelIndex * 4;
         const r = data[p];
         const g = data[p + 1];
         const b = data[p + 2];
 
-        // (a) High brightness floor: guarantees dark suit, hair, and skin can NEVER be matched
-        if (r < 205 || g < 205 || b < 205) {
-          return false;
-        }
+        if (r < 205 || g < 205 || b < 205) return false;
 
-        // (b) Low saturation / near-neutral white
         const maxCh = Math.max(r, g, b);
         const minCh = Math.min(r, g, b);
-        if ((maxCh - minCh) > 28) {
-          return false;
-        }
+        if ((maxCh - minCh) > 28) return false;
 
-        // (c) Close Euclidean color distance to sampled corner white
         const dist = Math.hypot(r - bgR, g - bgG, b - bgB);
         return dist <= 55;
       }
 
-      // 2. Perimeter-Seeded BFS (ONLY top y=0, left x=0, right x=width-1; NEVER bottom y=height-1)
       const visited = new Uint8Array(totalPixels);
       const isBg = new Uint8Array(totalPixels);
       const queue = new Int32Array(totalPixels);
       let head = 0;
       let tail = 0;
 
-      // Seed top border (y = 0)
+      // Top border (y = 0)
       for (let x = 0; x < width; x++) {
         const idx = x;
         if (!visited[idx] && isRemovableWhiteBg(idx)) {
@@ -1403,7 +2020,7 @@
         }
       }
 
-      // Seed left (x = 0) and right (x = width - 1) borders
+      // Left (x = 0) and Right (x = width - 1) borders only
       for (let y = 1; y < height; y++) {
         const leftIdx = y * width;
         if (!visited[leftIdx] && isRemovableWhiteBg(leftIdx)) {
@@ -1420,7 +2037,6 @@
         }
       }
 
-      // 4-connected BFS traversal across exterior connected white pixels
       while (head < tail) {
         const curr = queue[head++];
         const cx = curr % width;
@@ -1460,8 +2076,7 @@
         }
       }
 
-      // 3. Apply transparency to exterior background & gentle 1.5px anti-aliased edge feathering
-      //    + white-halo decontamination ONLY on foreground pixels directly touching removed bg
+      // Gentle 1.5px anti-aliased edge feathering & white-halo decontamination
       for (let y = 0; y < height; y++) {
         for (let x = 0; x < width; x++) {
           const idx = y * width + x;
@@ -1472,7 +2087,6 @@
             continue;
           }
 
-          // Check 8-neighborhood for removed background pixels
           let bgNeighbors = 0;
           let sumFgR = 0, sumFgG = 0, sumFgB = 0, fgCount = 0;
 
@@ -1496,13 +2110,10 @@
             }
           }
 
-          // Only touch boundary pixels directly adjacent to exterior background
           if (bgNeighbors > 0) {
-            // Subtle 1.5px alpha feathering proportional to background neighbor coverage
             const alphaScale = Math.max(0.28, 1 - (bgNeighbors / 8) * 0.72);
             data[p + 3] = Math.round(data[p + 3] * alphaScale);
 
-            // White-halo decontamination: blend edge pixel color toward inner foreground neighbors
             if (fgCount > 0) {
               const innerR = sumFgR / fgCount;
               const innerG = sumFgG / fgCount;
@@ -1534,6 +2145,8 @@
     }
 
     function resetProfilePortrait() {
+      if (!isOwnerAuthenticated()) return;
+
       const cutoutImg = document.getElementById('heroCutoutImg');
       const placeholderSvg = document.getElementById('heroPlaceholderSvg');
       const resetBtn = document.getElementById('resetPortraitBtn');
@@ -1553,7 +2166,7 @@
     }
 
     // =========================================================================
-    // 5. HERO SLIDER & THEME TOGGLE
+    // 6. HERO SLIDER & THEME TOGGLE
     // =========================================================================
     function updateHeroSlideUI() {
       const slide = heroSlides[currentHeroSlide];
@@ -1580,7 +2193,7 @@
 
     function toggleTheme() {
       const root = document.documentElement;
-      const current = root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+      const current = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
       const next = current === 'dark' ? 'light' : 'dark';
       root.setAttribute('data-theme', next);
       try {
@@ -1594,7 +2207,7 @@
     }
 
     // =========================================================================
-    // 6. PORTFOLIO MASONRY GRID & PROJECT UPLOADER
+    // 7. PORTFOLIO MASONRY GRID & OWNER-ONLY PROJECT UPLOADER
     // =========================================================================
     function setPortfolioFilter(category) {
       activeFilter = category;
@@ -1610,11 +2223,7 @@
 
     function renderPortfolioGrid() {
       const grid = document.getElementById('portfolioMasonryGrid');
-      const customCount = projects.filter((p) => !p.isSample).length;
-      const metricEl = document.getElementById('portfolioMetricCount');
-      if (metricEl) {
-        metricEl.textContent = `${15 + customCount}+`;
-      }
+      if (!grid) return;
 
       const filtered = activeFilter === 'ALL'
         ? projects
@@ -1622,50 +2231,63 @@
 
       if (filtered.length === 0) {
         grid.innerHTML = `
-          <div class="col-span-12 bg-bgCard border border-borderColor rounded-sm p-12 text-center shadow-softCard">
-            <p class="text-sm font-medium text-textSecondary mb-4">No projects in "${escapeHtml(activeFilter)}" yet.</p>
-            <button type="button" onclick="openUploadProjectModal()" class="btn-gold-outline cursor-pointer">+ Upload Project to ${escapeHtml(activeFilter)}</button>
+          <div class="col-span-full bg-bgCard border border-borderColor rounded-sm p-12 text-center shadow-softCard">
+            <p class="text-sm font-medium text-textMuted mb-4">No projects in "${escapeHtml(activeFilter)}" yet.</p>
+            <button type="button" onclick="openUploadProjectModal()" class="owner-only btn-gold-outline cursor-pointer">+ Upload Project to ${escapeHtml(activeFilter)}</button>
           </div>
         `;
         return;
       }
 
-      if (activeFilter === 'ALL' && filtered.length >= 5) {
+      if (activeFilter === 'ALL' && filtered.length >= 4) {
         const leftTop = filtered.find((p) => p.slotType === 'left-top') || filtered[0];
         const centerTall = filtered.find((p) => p.slotType === 'center-tall') || filtered[1];
         const rightTop = filtered.find((p) => p.slotType === 'right-top') || filtered[2];
         const leftBottom = filtered.find((p) => p.slotType === 'left-bottom') || filtered[3];
-        const rightBottom = filtered.find((p) => p.slotType === 'right-bottom') || filtered[4];
 
-        const coreIds = new Set([leftTop.id, centerTall.id, rightTop.id, leftBottom.id, rightBottom.id]);
-        const extraProjects = filtered.filter((p) => !coreIds.has(p.id));
+        const coreIds = new Set([leftTop.id, centerTall.id, rightTop.id, leftBottom.id]);
+        const remaining = filtered.filter((p) => !coreIds.has(p.id));
+
+        const rightColBottomHtml = remaining.length > 0
+          ? renderPortfolioCardHtml(remaining[0], 'h-[250px]')
+          : `
+            <div onclick="openUploadProjectModal()" class="owner-only bg-bgCard border-2 border-dashed border-borderColor hover:border-accentGold h-[250px] rounded-sm p-6 flex flex-col items-center justify-center text-center shadow-softCard transition-all cursor-pointer group">
+              <div style="background-color: var(--accent-tint);" class="w-11 h-11 rounded-full flex items-center justify-center text-accentGold group-hover:bg-accentGold group-hover:text-white transition-colors mb-3">
+                <span class="text-xl font-bold">+</span>
+              </div>
+              <p class="text-xs font-bold text-textPrimary group-hover:text-accentGold">Add Next Case Study</p>
+              <p class="text-[11px] text-textMuted mt-1">Upload UI/UX or Data Analytics project</p>
+            </div>
+          `;
+
+        const extraItems = remaining.length > 1 ? remaining.slice(1) : [];
 
         let html = `
-          <div class="md:col-span-4 flex flex-col gap-6">
+          <div class="flex flex-col gap-6">
             ${renderPortfolioCardHtml(leftTop, 'h-[250px]')}
             ${renderPortfolioCardHtml(leftBottom, 'h-[250px]')}
           </div>
 
-          <div class="md:col-span-4">
+          <div>
             ${renderPortfolioCardHtml(centerTall, 'h-[340px] md:h-[524px]')}
           </div>
 
-          <div class="md:col-span-4 flex flex-col gap-6">
+          <div class="flex flex-col gap-6">
             ${renderPortfolioCardHtml(rightTop, 'h-[250px]')}
-            ${renderPortfolioCardHtml(rightBottom, 'h-[250px]')}
+            ${rightColBottomHtml}
           </div>
         `;
 
-        if (extraProjects.length > 0) {
-          html += extraProjects
-            .map((proj) => `<div class="md:col-span-4">${renderPortfolioCardHtml(proj, 'h-[260px]')}</div>`)
+        if (extraItems.length > 0) {
+          html += extraItems
+            .map((proj) => `<div>${renderPortfolioCardHtml(proj, 'h-[260px]')}</div>`)
             .join('');
         }
 
         grid.innerHTML = html;
       } else {
         grid.innerHTML = filtered
-          .map((proj) => `<div class="md:col-span-4">${renderPortfolioCardHtml(proj, 'h-[270px]')}</div>`)
+          .map((proj) => `<div>${renderPortfolioCardHtml(proj, 'h-[270px]')}</div>`)
           .join('');
       }
     }
@@ -1676,7 +2298,14 @@
           ${
             proj.imageDataUrl
               ? `<img src="${proj.imageDataUrl}" alt="${escapeHtml(proj.title)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />`
-              : getProjectShowcaseArt(proj.visualTheme, proj.title)
+              : getProjectShowcaseArt(proj.visualTheme, proj.title, proj.tools)
+          }
+
+          <!-- Owner-Only Delete ('×') Button -->
+          ${
+            !proj.isSample
+              ? `<button type="button" onclick="event.stopPropagation(); deleteProject('${proj.id}')" aria-label="Delete project" title="Delete project" class="owner-only absolute top-3 right-3 z-20 w-8 h-8 rounded-full bg-black/75 hover:bg-red-600 text-white text-sm font-bold flex items-center justify-center opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity cursor-pointer">×</button>`
+              : ''
           }
 
           <div style="background: var(--overlay-grad);" class="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-5 flex flex-col justify-end">
@@ -1687,19 +2316,15 @@
               ${escapeHtml(proj.title)}
             </h3>
             <div class="flex items-center justify-between mt-3 pt-2.5 border-t border-borderColor">
-              <span class="text-[11px] text-accentGold font-semibold">Inspect Project →</span>
-              ${
-                !proj.isSample
-                  ? `<button type="button" onclick="event.stopPropagation(); deleteProject('${proj.id}')" class="text-[11px] font-medium text-red-500 hover:underline">Remove</button>`
-                  : `<span class="text-[10px] font-medium text-textSecondary">Sample Preview</span>`
-              }
+              <span class="text-[11px] text-accentGold font-semibold">Inspect Case Study →</span>
+              <span class="text-[10px] font-medium text-textMuted">${escapeHtml(proj.tools || 'Case Study')}</span>
             </div>
           </div>
         </div>
       `;
     }
 
-    function getProjectShowcaseArt(theme, title) {
+    function getProjectShowcaseArt(theme, title, tools) {
       if (theme === 'centerpiece') {
         return `
           <div class="w-full h-full bg-bgSecondary relative flex flex-col items-center justify-center p-7 text-center overflow-hidden">
@@ -1707,13 +2332,13 @@
             <div class="w-16 h-16 rounded-full bg-bgCard border border-borderColor shadow-softCard flex items-center justify-center mb-4">
               <span class="text-accentGold font-extrabold text-lg">JK<span class="text-textPrimary">.</span></span>
             </div>
-            <span class="text-[10px] font-semibold uppercase tracking-[2.5px] text-accentGold mb-2">FEATURED SHOWCASE</span>
-            <p class="text-lg sm:text-xl font-extrabold tracking-tight text-textPrimary leading-snug max-w-[240px]">
+            <span class="text-[10px] font-semibold uppercase tracking-[2.5px] text-accentGold mb-2">FEATURED CASE STUDY</span>
+            <p class="text-lg sm:text-xl font-extrabold tracking-tight text-textPrimary leading-snug max-w-[260px]">
               ${escapeHtml(title)}
             </p>
             <div class="w-10 h-[2px] bg-accentGold my-4"></div>
-            <p class="text-[11px] text-textSecondary max-w-[220px]">
-              Responsive Full Stack Architecture &amp; Editorial Visual System
+            <p class="text-[11px] text-textMuted max-w-[230px]">
+              ${escapeHtml(tools || 'Python • Pandas • Tableau')}
             </p>
           </div>
         `;
@@ -1727,7 +2352,7 @@
                 <span class="w-2.5 h-2.5 rounded-full bg-borderColor"></span>
                 <span class="w-2.5 h-2.5 rounded-full bg-borderColor"></span>
               </div>
-              <span class="text-[9px] font-bold uppercase tracking-widest text-accentGold bg-bgCard px-2.5 py-1 rounded-sm border border-borderColor">UI / UX SYSTEM</span>
+              <span class="text-[9px] font-bold uppercase tracking-widest text-accentGold bg-bgCard px-2.5 py-1 rounded-sm border border-borderColor">KPI DASHBOARD</span>
             </div>
             <div class="grid grid-cols-3 gap-2.5 my-3">
               <div class="bg-bgCard border border-borderColor p-3 rounded-sm shadow-xs">
@@ -1751,51 +2376,32 @@
         return `
           <div style="background-color: var(--art-surface);" class="w-full h-full relative p-6 flex flex-col justify-between overflow-hidden">
             <div class="flex justify-between items-center">
-              <span class="text-[9px] font-bold uppercase tracking-widest text-textSecondary">UX ARCHITECTURE</span>
+              <span class="text-[9px] font-bold uppercase tracking-widest text-textMuted">USABILITY RESEARCH</span>
               <span class="w-6 h-6 rounded-full bg-bgCard border border-borderColor flex items-center justify-center text-accentGold text-xs font-bold">01</span>
             </div>
             <div class="flex items-center justify-center gap-3 my-2">
-              <div class="px-3 py-2 bg-bgCard border border-borderColor rounded-sm text-[10px] font-semibold text-textPrimary shadow-xs">Persona</div>
+              <div class="px-3 py-2 bg-bgCard border border-borderColor rounded-sm text-[10px] font-semibold text-textPrimary shadow-xs">Audit</div>
               <span class="text-accentGold font-bold">→</span>
-              <div class="px-3 py-2 bg-bgCard border border-accentGold/60 rounded-sm text-[10px] font-semibold text-accentGold shadow-xs">User Flow</div>
+              <div class="px-3 py-2 bg-bgCard border border-accentGold/60 rounded-sm text-[10px] font-semibold text-accentGold shadow-xs">Metrics</div>
               <span class="text-accentGold font-bold">→</span>
-              <div class="px-3 py-2 bg-bgCard border border-borderColor rounded-sm text-[10px] font-semibold text-textPrimary shadow-xs">Wireframe</div>
-            </div>
-            <p class="text-xs font-bold text-textPrimary truncate">${escapeHtml(title)}</p>
-          </div>
-        `;
-      }
-      if (theme === 'mobile') {
-        return `
-          <div class="w-full h-full bg-bgSecondary relative p-6 flex flex-col justify-between overflow-hidden">
-            <div class="flex justify-between items-center">
-              <span class="text-[9px] font-bold uppercase tracking-widest text-accentGold">PROTOTYPE</span>
-              <span class="text-[10px] font-medium text-textSecondary">3-Step Flow</span>
-            </div>
-            <div class="mx-auto w-36 bg-bgCard border border-borderColor rounded-t-md p-3 shadow-softCard">
-              <div class="w-8 h-1 bg-borderColor rounded-full mx-auto mb-2.5"></div>
-              <div class="space-y-1.5">
-                <div class="h-2 w-3/4 bg-bgSecondary rounded"></div>
-                <div class="h-2 w-1/2 bg-bgSecondary rounded"></div>
-                <div class="h-5 w-full bg-accentGold/20 border border-accentGold/40 rounded-xs mt-2"></div>
-              </div>
+              <div class="px-3 py-2 bg-bgCard border border-borderColor rounded-sm text-[10px] font-semibold text-textPrimary shadow-xs">Redesign</div>
             </div>
             <p class="text-xs font-bold text-textPrimary truncate">${escapeHtml(title)}</p>
           </div>
         `;
       }
       return `
-        <div style="background-color: var(--art-surface);" class="w-full h-full relative p-6 flex flex-col justify-between overflow-hidden">
+        <div class="w-full h-full bg-bgSecondary relative p-6 flex flex-col justify-between overflow-hidden">
           <div class="flex justify-between items-center">
-            <span class="text-[9px] font-bold uppercase tracking-widest text-accentGold">BRAND IDENTITY</span>
-            <span class="text-[10px] font-semibold text-textSecondary">Design Kit</span>
+            <span class="text-[9px] font-bold uppercase tracking-widest text-accentGold">UI/UX PROTOTYPE</span>
+            <span class="text-[10px] font-medium text-textMuted">Figma System</span>
           </div>
-          <div class="bg-bgCard border border-borderColor p-4 rounded-sm shadow-xs flex items-center justify-between">
-            <span class="text-xl font-extrabold text-textPrimary">JK<span class="text-accentGold">.</span></span>
-            <div class="flex items-center gap-1.5">
-              <span class="w-4 h-4 rounded-full bg-accentGold"></span>
-              <span class="w-4 h-4 rounded-full bg-textPrimary"></span>
-              <span class="w-4 h-4 rounded-full bg-bgSecondary border border-borderColor"></span>
+          <div class="mx-auto w-36 bg-bgCard border border-borderColor rounded-t-md p-3 shadow-softCard">
+            <div class="w-8 h-1 bg-borderColor rounded-full mx-auto mb-2.5"></div>
+            <div class="space-y-1.5">
+              <div class="h-2 w-3/4 bg-bgSecondary rounded"></div>
+              <div class="h-2 w-1/2 bg-bgSecondary rounded"></div>
+              <div class="h-5 w-full bg-accentGold/20 border border-accentGold/40 rounded-xs mt-2"></div>
             </div>
           </div>
           <p class="text-xs font-bold text-textPrimary truncate">${escapeHtml(title)}</p>
@@ -1804,6 +2410,7 @@
     }
 
     function openUploadProjectModal() {
+      if (!isOwnerAuthenticated()) return;
       document.getElementById('uploadProjectModal').classList.remove('hidden');
     }
 
@@ -1811,57 +2418,96 @@
       document.getElementById('uploadProjectModal').classList.add('hidden');
     }
 
-    function handleAddProject(e) {
+    function compressProjectImage(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const maxDim = 1400;
+            let width = img.naturalWidth || img.width;
+            let height = img.naturalHeight || img.height;
+
+            if (width > maxDim || height > maxDim) {
+              const scale = maxDim / Math.max(width, height);
+              width = Math.round(width * scale);
+              height = Math.round(height * scale);
+            }
+
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillRect(0, 0, width, height);
+            ctx.drawImage(img, 0, 0, width, height);
+
+            resolve(canvas.toDataURL('image/jpeg', 0.85));
+          };
+          img.onerror = reject;
+          img.src = ev.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleAddProject(e) {
       e.preventDefault();
+      if (!isOwnerAuthenticated()) return;
+
       const title = document.getElementById('newProjectTitle').value.trim();
       const category = document.getElementById('newProjectCategory').value;
+      const tools = document.getElementById('newProjectTools').value.trim();
       const link = document.getElementById('newProjectLink').value.trim();
       const description = document.getElementById('newProjectDesc').value.trim();
       const fileInput = document.getElementById('newProjectImageInput');
 
       if (!title || !description) return;
 
-      const saveAndRender = (imageDataUrl) => {
-        const newProj = {
-          id: 'proj-' + Date.now(),
-          title,
-          category,
-          slotType: null,
-          isSample: false,
-          link,
-          description,
-          visualTheme: 'centerpiece',
-          imageDataUrl: imageDataUrl || null,
-        };
-
-        const sampleIndex = projects.findIndex((p) => p.isSample);
-        if (sampleIndex !== -1) {
-          newProj.slotType = projects[sampleIndex].slotType;
-          projects[sampleIndex] = newProj;
-        } else {
-          projects.unshift(newProj);
-        }
-
+      let compressedImg = null;
+      if (fileInput.files && fileInput.files[0]) {
         try {
-          localStorage.setItem(STORAGE_KEYS.PROJECTS, JSON.stringify(projects));
+          compressedImg = await compressProjectImage(fileInput.files[0]);
         } catch (err) {}
+      }
 
-        e.target.reset();
-        closeUploadProjectModal();
-        renderPortfolioGrid();
-        showToast(`Added "${title}" to My Masterpiece Collection!`);
+      const newProj = {
+        id: 'proj-' + Date.now(),
+        title,
+        category,
+        tools: tools || 'UI/UX & Analytics',
+        slotType: null,
+        isSample: false,
+        link,
+        description,
+        visualTheme: 'centerpiece',
+        imageDataUrl: compressedImg,
       };
 
-      if (fileInput.files && fileInput.files[0]) {
-        const reader = new FileReader();
-        reader.onload = (ev) => saveAndRender(ev.target.result);
-        reader.readAsDataURL(fileInput.files[0]);
+      const sampleIndex = projects.findIndex((p) => p.isSample);
+      if (sampleIndex !== -1) {
+        newProj.slotType = projects[sampleIndex].slotType;
+        projects[sampleIndex] = newProj;
       } else {
-        saveAndRender(null);
+        projects.unshift(newProj);
       }
+
+      try {
+        localStorage.setItem(STORAGE_KEYS.PROJECTS, JSON.stringify(projects));
+      } catch (err) {
+        showToast('Browser storage full — click "Publish / Export Secured HTML" to save permanently.');
+      }
+
+      e.target.reset();
+      closeUploadProjectModal();
+      renderPortfolioGrid();
+      showToast(`Added "${title}" to My Masterpiece Collection!`);
     }
 
     function deleteProject(id) {
+      if (!isOwnerAuthenticated()) return;
+
       projects = projects.filter((p) => p.id !== id);
       if (projects.length === 0) {
         projects = [...defaultProjects];
@@ -1883,20 +2529,23 @@
           ${
             proj.imageDataUrl
               ? `<img src="${proj.imageDataUrl}" alt="${escapeHtml(proj.title)}" class="w-full h-full object-contain" />`
-              : getProjectShowcaseArt(proj.visualTheme, proj.title)
+              : getProjectShowcaseArt(proj.visualTheme, proj.title, proj.tools)
           }
         </div>
         <div>
-          <h3 class="text-xl font-bold text-textPrimary">${escapeHtml(proj.title)}</h3>
-          <p class="text-xs sm:text-sm text-textSecondary leading-relaxed mt-2">${escapeHtml(proj.description)}</p>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-xl font-bold text-textPrimary">${escapeHtml(proj.title)}</h3>
+            ${proj.tools ? `<span class="text-[11px] font-semibold text-accentGold bg-bgSecondary px-2.5 py-1 rounded-sm border border-borderColor">${escapeHtml(proj.tools)}</span>` : ''}
+          </div>
+          <p class="text-xs sm:text-sm text-textMuted leading-relaxed mt-2.5">${escapeHtml(proj.description)}</p>
         </div>
         <div class="pt-3 flex flex-wrap items-center justify-between gap-3 border-t border-borderColor">
           ${
             proj.link
               ? `<a href="${escapeHtml(proj.link)}" target="_blank" rel="noopener noreferrer" class="btn-gold-outline !py-2 !px-4">Open Project URL ↗</a>`
-              : `<button type="button" onclick="closeProjectLightbox(); openUploadProjectModal();" class="text-xs font-semibold text-accentGold hover:underline cursor-pointer">+ Upload your own project screenshot</button>`
+              : `<span class="text-[11px] text-textMuted">Jhon Kennith S. Blancia — Portfolio Case Study</span>`
           }
-          <button type="button" onclick="closeProjectLightbox()" class="text-xs font-medium text-textSecondary hover:text-textPrimary cursor-pointer">Close</button>
+          <button type="button" onclick="closeProjectLightbox()" class="text-xs font-medium text-textMuted hover:text-textPrimary cursor-pointer">Close</button>
         </div>
       `;
 
@@ -1908,13 +2557,18 @@
     }
 
     // =========================================================================
-    // 6B. PHOTO GALLERY ENGINE (DRAG-DROP, MULTI-UPLOAD, INLINE CAPTION & LIGHTBOX)
+    // 8. PHOTO GALLERY ENGINE (OWNER-ONLY UPLOAD/EDIT/DELETE, PUBLIC LIGHTBOX)
     // =========================================================================
     function triggerGalleryUpload() {
+      if (!isOwnerAuthenticated()) return;
       document.getElementById('galleryPhotoInput').click();
     }
 
     document.getElementById('galleryPhotoInput').addEventListener('change', (e) => {
+      if (!isOwnerAuthenticated()) {
+        e.target.value = '';
+        return;
+      }
       if (e.target.files && e.target.files.length > 0) {
         processGalleryFiles(e.target.files);
         e.target.value = '';
@@ -1922,39 +2576,32 @@
     });
 
     function handleGalleryDragOver(e) {
+      if (!isOwnerAuthenticated()) return;
       e.preventDefault();
       e.stopPropagation();
       const zone = document.getElementById('galleryDropzoneCard');
-      if (zone) {
-        zone.classList.add('border-accentGold', 'bg-bgPrimary');
-      }
+      if (zone) zone.classList.add('border-accentGold', 'bg-bgPrimary');
     }
 
     function handleGalleryDragLeave(e) {
+      if (!isOwnerAuthenticated()) return;
       e.preventDefault();
       e.stopPropagation();
       const zone = document.getElementById('galleryDropzoneCard');
-      if (zone) {
-        zone.classList.remove('border-accentGold', 'bg-bgPrimary');
-      }
+      if (zone) zone.classList.remove('border-accentGold', 'bg-bgPrimary');
     }
 
     function handleGalleryDrop(e) {
+      if (!isOwnerAuthenticated()) return;
       e.preventDefault();
       e.stopPropagation();
       const zone = document.getElementById('galleryDropzoneCard');
-      if (zone) {
-        zone.classList.remove('border-accentGold', 'bg-bgPrimary');
-      }
+      if (zone) zone.classList.remove('border-accentGold', 'bg-bgPrimary');
       if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length > 0) {
         processGalleryFiles(e.dataTransfer.files);
       }
     }
 
-    /**
-     * Compresses uploaded gallery pictures using an offscreen canvas (max 1400px JPEG)
-     * so multiple defense/project memories persist reliably in localStorage.
-     */
     function compressGalleryImage(file) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -1990,6 +2637,8 @@
     }
 
     async function processGalleryFiles(fileList) {
+      if (!isOwnerAuthenticated()) return;
+
       const validFiles = Array.from(fileList).filter((f) => f.type.startsWith('image/'));
       if (validFiles.length === 0) {
         showToast('Please select valid JPG, PNG, or WEBP image files.');
@@ -2014,15 +2663,13 @@
             uploadedAt: dateStr,
           });
           addedCount++;
-        } catch (err) {
-          // Skip unreadable image file
-        }
+        } catch (err) {}
       }
 
       if (addedCount > 0) {
         persistGalleryPhotos();
         renderGalleryGrid();
-        showToast(`Uploaded ${addedCount} ${addedCount === 1 ? 'picture' : 'pictures'} to Photo Gallery!`);
+        showToast(`Uploaded ${addedCount} ${addedCount === 1 ? 'picture' : 'pictures'} to Project & Defense Gallery!`);
       }
     }
 
@@ -2030,8 +2677,35 @@
       try {
         localStorage.setItem(STORAGE_KEYS.GALLERY, JSON.stringify(galleryPhotos));
       } catch (err) {
-        showToast('Storage limit reached — oldest photos may not persist across reloads.');
+        showToast('Browser storage full — click "Publish / Export Secured HTML" to save permanently.');
       }
+    }
+
+    function getGalleryStarterArtwork(theme, caption) {
+      const badgeText = theme === 'proposal-defense'
+        ? 'PROPOSAL DEFENSE'
+        : theme === 'prototype-walkthrough'
+        ? 'PROTOTYPE DEMO'
+        : 'FINAL PRESENTATION';
+
+      return `
+        <div style="background-color: var(--art-surface);" class="w-full h-full relative p-6 flex flex-col justify-between items-center text-center overflow-hidden">
+          <div class="w-full flex items-center justify-between">
+            <span class="text-[9px] font-bold uppercase tracking-widest text-accentGold bg-bgCard px-2.5 py-1 rounded-sm border border-borderColor">${badgeText}</span>
+            <span class="text-xs font-extrabold text-textPrimary">JK<span class="text-accentGold">.</span></span>
+          </div>
+          <div class="my-auto flex flex-col items-center">
+            <div style="background-color: var(--accent-tint);" class="w-12 h-12 rounded-full flex items-center justify-center text-accentGold mb-3">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
+                <circle cx="12" cy="13" r="3" />
+              </svg>
+            </div>
+            <p class="text-xs font-bold text-textPrimary max-w-[230px] leading-snug">${escapeHtml(caption)}</p>
+          </div>
+          <span class="text-[10px] text-textMuted">St. Anthony’s College • San Jose, Antique</span>
+        </div>
+      `;
     }
 
     function renderGalleryGrid() {
@@ -2040,7 +2714,7 @@
       if (!grid) return;
 
       if (countBadge) {
-        countBadge.textContent = `${galleryPhotos.length} ${galleryPhotos.length === 1 ? 'Picture' : 'Pictures'} Uploaded`;
+        countBadge.textContent = `${galleryPhotos.length} ${galleryPhotos.length === 1 ? 'Picture' : 'Pictures'} in Gallery`;
       }
 
       const dropzoneCardHtml = `
@@ -2050,7 +2724,7 @@
           ondragover="handleGalleryDragOver(event)"
           ondragleave="handleGalleryDragLeave(event)"
           ondrop="handleGalleryDrop(event)"
-          class="bg-bgCard border-2 border-dashed border-borderColor hover:border-accentGold rounded-sm min-h-[290px] p-7 flex flex-col items-center justify-center text-center shadow-softCard hover:shadow-softHover transition-all cursor-pointer group"
+          class="owner-only bg-bgCard border-2 border-dashed border-borderColor hover:border-accentGold rounded-sm min-h-[290px] p-7 flex flex-col items-center justify-center text-center shadow-softCard hover:shadow-softHover transition-all cursor-pointer group"
         >
           <div style="background-color: var(--accent-tint);" class="w-14 h-14 rounded-full flex items-center justify-center text-accentGold group-hover:bg-accentGold group-hover:text-white transition-colors mb-4">
             <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
@@ -2060,8 +2734,8 @@
           <p class="text-sm font-bold text-textPrimary group-hover:text-accentGold transition-colors">
             Click or drag &amp; drop pictures here to upload
           </p>
-          <p class="text-xs text-textSecondary mt-1.5 max-w-[240px] leading-relaxed">
-            Supports multiple JPG, PNG &amp; WEBP photos from your project defense and milestones.
+          <p class="text-xs text-textMuted mt-1.5 max-w-[240px] leading-relaxed">
+            Owner Mode: Upload multiple JPG, PNG &amp; WEBP photos from your project defense and milestones.
           </p>
           <span class="mt-4 inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-accentGold">
             <span>Select Files</span>
@@ -2072,31 +2746,35 @@
 
       const photoCardsHtml = galleryPhotos
         .map((item, idx) => {
-          const isEditing = editingGalleryId === item.id;
+          const isEditing = isOwnerAuthenticated() && editingGalleryId === item.id;
           return `
             <article class="bg-bgCard border border-borderColor hover:border-accentGold/60 rounded-sm overflow-hidden shadow-softCard hover:shadow-softHover transition-all flex flex-col justify-between group">
               <div onclick="openGalleryLightbox(${idx})" class="relative aspect-[4/3] bg-bgPrimary overflow-hidden cursor-pointer">
-                <img src="${item.imageDataUrl}" alt="${escapeHtml(item.caption)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                ${
+                  item.imageDataUrl
+                    ? `<img src="${item.imageDataUrl}" alt="${escapeHtml(item.caption)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />`
+                    : getGalleryStarterArtwork(item.starterTheme, item.caption)
+                }
 
-                <!-- Delete Button (×) -->
+                <!-- OWNER-ONLY Delete Button (×) -->
                 <button
                   type="button"
                   onclick="event.stopPropagation(); deleteGalleryPhoto('${item.id}')"
                   aria-label="Delete picture"
                   title="Delete picture"
-                  class="absolute top-3 right-3 z-10 w-8 h-8 rounded-full bg-black/65 hover:bg-red-600 text-white text-sm font-bold flex items-center justify-center opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity cursor-pointer"
+                  class="owner-only absolute top-3 right-3 z-10 w-8 h-8 rounded-full bg-black/70 hover:bg-red-600 text-white text-sm font-bold flex items-center justify-center opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity cursor-pointer"
                 >
                   ×
                 </button>
 
-                <!-- Hover View Indicator -->
-                <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent p-3 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none flex items-center justify-between">
+                <!-- Public Hover View Indicator -->
+                <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent p-3 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none flex items-center justify-between">
                   <span class="text-[10px] font-semibold uppercase tracking-wider text-white">Click to Enlarge</span>
                   <span class="text-[10px] text-white/85">${escapeHtml(item.uploadedAt || '')}</span>
                 </div>
               </div>
 
-              <!-- Inline Caption Footer -->
+              <!-- Caption Footer (Editable ONLY in Owner Mode) -->
               <div class="p-4 bg-bgCard border-t border-borderColor">
                 ${
                   isEditing
@@ -2125,14 +2803,14 @@
                           <p class="text-xs font-semibold text-textPrimary truncate" title="${escapeHtml(item.caption)}">
                             ${escapeHtml(item.caption)}
                           </p>
-                          <p class="text-[10px] text-textSecondary mt-0.5">${escapeHtml(item.uploadedAt || '')}</p>
+                          <p class="text-[10px] text-textMuted mt-0.5">${escapeHtml(item.uploadedAt || '')}</p>
                         </div>
                         <button
                           type="button"
                           onclick="startEditGalleryCaption('${item.id}')"
                           aria-label="Edit caption"
                           title="Edit caption or memory note"
-                          class="p-1.5 rounded-sm text-textSecondary hover:text-accentGold hover:bg-bgSecondary transition-colors shrink-0 cursor-pointer"
+                          class="owner-only p-1.5 rounded-sm text-textMuted hover:text-accentGold hover:bg-bgSecondary transition-colors shrink-0 cursor-pointer"
                         >
                           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
@@ -2149,7 +2827,7 @@
 
       grid.innerHTML = dropzoneCardHtml + photoCardsHtml;
 
-      if (editingGalleryId) {
+      if (isOwnerAuthenticated() && editingGalleryId) {
         const activeInput = document.getElementById(`galleryCaptionInput-${editingGalleryId}`);
         if (activeInput) {
           activeInput.focus();
@@ -2159,11 +2837,13 @@
     }
 
     function startEditGalleryCaption(id) {
+      if (!isOwnerAuthenticated()) return;
       editingGalleryId = id;
       renderGalleryGrid();
     }
 
     function saveGalleryCaption(id) {
+      if (!isOwnerAuthenticated()) return;
       const input = document.getElementById(`galleryCaptionInput-${id}`);
       const item = galleryPhotos.find((p) => p.id === id);
       if (item && input) {
@@ -2177,6 +2857,7 @@
     }
 
     function handleGalleryCaptionKey(e, id) {
+      if (!isOwnerAuthenticated()) return;
       if (e.key === 'Enter') {
         e.preventDefault();
         saveGalleryCaption(id);
@@ -2188,13 +2869,14 @@
     }
 
     function deleteGalleryPhoto(id) {
+      if (!isOwnerAuthenticated()) return;
       galleryPhotos = galleryPhotos.filter((p) => p.id !== id);
       if (editingGalleryId === id) {
         editingGalleryId = null;
       }
       persistGalleryPhotos();
       renderGalleryGrid();
-      showToast('Picture removed from Photo Gallery.');
+      showToast('Picture removed from Gallery.');
     }
 
     function openGalleryLightbox(idx) {
@@ -2209,9 +2891,14 @@
       if (!item) return;
 
       document.getElementById('galleryLightboxCounter').textContent = `Picture ${activeGalleryLightboxIdx + 1} of ${galleryPhotos.length}`;
-      document.getElementById('galleryLightboxImg').src = item.imageDataUrl;
+      const wrap = document.getElementById('galleryLightboxMediaWrap');
+      if (item.imageDataUrl) {
+        wrap.innerHTML = `<img src="${item.imageDataUrl}" alt="${escapeHtml(item.caption)}" class="max-h-[68vh] w-auto max-w-full object-contain select-none" />`;
+      } else {
+        wrap.innerHTML = `<div class="w-full max-w-xl aspect-[16/10]">${getGalleryStarterArtwork(item.starterTheme, item.caption)}</div>`;
+      }
       document.getElementById('galleryLightboxCaption').textContent = item.caption;
-      document.getElementById('galleryLightboxDate').textContent = item.uploadedAt ? `Uploaded ${item.uploadedAt}` : '';
+      document.getElementById('galleryLightboxDate').textContent = item.uploadedAt || '';
     }
 
     function prevGalleryPhoto() {
@@ -2227,6 +2914,7 @@
     }
 
     function editActiveLightboxCaption() {
+      if (!isOwnerAuthenticated()) return;
       const item = galleryPhotos[activeGalleryLightboxIdx];
       if (!item) return;
       closeGalleryLightbox();
@@ -2234,6 +2922,7 @@
     }
 
     function deleteActiveLightboxPhoto() {
+      if (!isOwnerAuthenticated()) return;
       const item = galleryPhotos[activeGalleryLightboxIdx];
       if (!item) return;
       deleteGalleryPhoto(item.id);
@@ -2251,7 +2940,7 @@
     }
 
     // =========================================================================
-    // 7. VERIFIED ST. ANTHONY'S COLLEGE CERTIFICATES RENDERER & MODAL
+    // 9. VERIFIED ST. ANTHONY'S COLLEGE CERTIFICATES RENDERER & MODAL
     // =========================================================================
     function renderCertificateThumbnails() {
       Object.keys(certificatesData).forEach((certId) => {
@@ -2290,7 +2979,6 @@
         <div class="relative w-full h-full bg-white text-[#1E293B] flex flex-col justify-between items-center text-center select-none overflow-hidden ${paddingClass}">
           ${cornerDecor}
 
-          <!-- College Header & Seals -->
           <div class="relative z-10 flex flex-col items-center">
             <div class="flex items-center gap-1.5 mb-1">
               <span class="${isCompact ? 'w-4 h-4 text-[6px]' : 'w-8 h-8 text-[10px]'} rounded-full bg-[#F59E0B]/20 border border-[#B45309] text-[#92400E] font-bold flex items-center justify-center">SAC</span>
@@ -2300,11 +2988,10 @@
               St. Anthony’s College
             </p>
             <p class="${isCompact ? 'text-[5.5px]' : 'text-[10px] sm:text-xs'} font-semibold tracking-wider text-[#475569] uppercase">
-              Information Technology Department • ${escapeHtml(cert.location)}
+              Information Technology Department • San Jose de Buenavista, Antique
             </p>
           </div>
 
-          <!-- Certificate Title & Recipient -->
           <div class="relative z-10 my-auto py-1">
             <p class="${titleClass} font-extrabold tracking-wider uppercase leading-none" style="color: ${themeAccentColor};">
               CERTIFICATE
@@ -2321,13 +3008,12 @@
             <div class="w-3/4 h-[1px] mx-auto mt-1" style="background-color: ${themeAccentColor}; opacity: 0.45;"></div>
           </div>
 
-          <!-- Seminar Topic & Signatories -->
           <div class="relative z-10 w-full space-y-1">
             <p class="${isCompact ? 'text-[6px] leading-tight px-2' : 'text-xs sm:text-sm leading-relaxed max-w-lg mx-auto'} text-[#334155]">
               For actively participating during the ITE Seminar on
               <strong class="block text-[#0F172A]">“${escapeHtml(cert.title)}”</strong>
               <span class="${isCompact ? 'hidden' : 'block text-xs text-[#64748B] mt-1'}">
-                held at ${escapeHtml(cert.venue)} • Given this ${escapeHtml(cert.fullDate)}
+                held at ${escapeHtml(cert.venue)} • Given this ${escapeHtml(cert.fullDate)} at St. Anthony’s College, ${escapeHtml(cert.location)}
               </span>
             </p>
 
@@ -2382,11 +3068,15 @@
     }
 
     function triggerCertScanUpload() {
-      if (!activeCertModalId) return;
+      if (!isOwnerAuthenticated() || !activeCertModalId) return;
       document.getElementById('certScanInput').click();
     }
 
     document.getElementById('certScanInput').addEventListener('change', (e) => {
+      if (!isOwnerAuthenticated()) {
+        e.target.value = '';
+        return;
+      }
       const file = e.target.files[0];
       if (!file || !activeCertModalId) return;
 
@@ -2405,8 +3095,25 @@
     });
 
     // =========================================================================
-    // 8. CLIPBOARD COPY, TOAST FEEDBACK & UTILITIES
+    // 10. SEND MESSAGE MODAL, CLIPBOARD COPY & UTILITIES
     // =========================================================================
+    function openSendMessageModal() {
+      document.getElementById('sendMessageModal').classList.remove('hidden');
+    }
+
+    function closeSendMessageModal() {
+      document.getElementById('sendMessageModal').classList.add('hidden');
+    }
+
+    function handleSendMessageSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('visitorNameInput').value.trim();
+      if (!name) return;
+      e.target.reset();
+      closeSendMessageModal();
+      showToast(`Thank you, ${name}! Your message has been sent to Jhon Kennith.`);
+    }
+
     function copyContactValue(value, label) {
       try {
         const tempInput = document.createElement('input');
@@ -2431,7 +3138,7 @@
       if (toastTimer) clearTimeout(toastTimer);
       toastTimer = setTimeout(() => {
         banner.classList.add('hidden');
-      }, 3600);
+      }, 3800);
     }
 
     function escapeHtml(str) {
@@ -2444,7 +3151,14 @@
         .replace(/'/g, '&#039;');
     }
 
+    // Keyboard shortcuts: Ctrl+Shift+K / Cmd+Shift+K for Owner Access; Arrows & Escape for modals
     window.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && (e.key === 'K' || e.key === 'k')) {
+        e.preventDefault();
+        openOwnerAuthModal();
+        return;
+      }
+
       const galleryModal = document.getElementById('galleryLightboxModal');
       const isGalleryOpen = galleryModal && !galleryModal.classList.contains('hidden');
 
@@ -2466,10 +3180,13 @@
       }
 
       if (e.key === 'Escape') {
+        closeOwnerAuthModal();
+        closeChangePasskeyModal();
         closeUploadProjectModal();
         closeProjectLightbox();
         closeCertModal();
         closeGalleryLightbox();
+        closeSendMessageModal();
       }
     });
   </script>
