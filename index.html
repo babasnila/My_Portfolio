@@ -4,30 +4,54 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>JK. — Jhon Kennith S. Blancia | UI/UX Designer & Full Stack Web Developer</title>
+
+  <!-- Pre-Paint Theme Restoration (Zero Flash) -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('jk_portfolio_theme');
+        if (saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        } else {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts: Poppins & Playfair Display (for certificate seals/signatures) -->
+  <!-- Google Fonts: Poppins & Playfair Display / Great Vibes for authentic certificate typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <script>
     tailwind.config = {
       theme: {
         extend: {
           colors: {
-            slateDark: '#2E2E30',
-            charcoalDeep: '#242426',
-            cardSurface: '#343436',
-            heroCircle: '#252527',
-            goldAccent: '#D89B48',
-            goldHover: '#E5AA58',
-            mutedText: '#A5A5A8',
-            subtleBorder: '#3F3F42',
+            alabaster: 'var(--bg-primary)',
+            warmStone: 'var(--bg-secondary)',
+            cardWhite: 'var(--bg-card)',
+            heroCircle: 'var(--hero-circle)',
+            borderBeige: 'var(--border-color)',
+            inkPrimary: 'var(--text-primary)',
+            bodySecondary: 'var(--text-secondary)',
+            metaMuted: 'var(--text-muted)',
+            amberGold: 'var(--accent-gold)',
+            amberHover: 'var(--accent-hover)',
           },
           fontFamily: {
             sans: ['"Poppins"', 'sans-serif'],
             serifCert: ['"Playfair Display"', 'serif'],
+            scriptCert: ['"Great Vibes"', 'cursive'],
+          },
+          boxShadow: {
+            softCard: 'var(--shadow-card)',
+            softHover: 'var(--shadow-hover)',
           },
         },
       },
@@ -35,20 +59,126 @@
   </script>
 
   <style>
-    body {
-      background-color: #2E2E30;
-      color: #FFFFFF;
-      font-family: 'Poppins', sans-serif;
-      overflow-x: hidden;
+    /* ===================================================================== */
+    /* DUAL-THEME CSS CUSTOM PROPERTIES (LIGHT MODE & DARK MODE)             */
+    /* ===================================================================== */
+    :root,
+    [data-theme="light"] {
+      --bg-primary: #F8F7F4;
+      --bg-secondary: #EFECE6;
+      --bg-card: #FFFFFF;
+      --header-bg: rgba(248, 247, 244, 0.92);
+      --hero-circle: #E4DFD5;
+      --border-color: #E4DFD5;
+      --text-primary: #1C1C20;
+      --text-secondary: #5C5B63;
+      --text-muted: #85858F;
+      --accent-gold: #C88224;
+      --accent-hover: #B06F18;
+      --accent-tint: rgba(200, 130, 36, 0.12);
+      --overlay-grad: linear-gradient(to top, rgba(248, 247, 244, 0.97) 0%, rgba(248, 247, 244, 0.86) 55%, rgba(248, 247, 244, 0.1) 100%);
+      --shadow-card: 0 10px 30px rgba(28, 28, 32, 0.05);
+      --shadow-hover: 0 16px 38px rgba(28, 28, 32, 0.09);
+      --art-panel: #F3F0EA;
+      --art-inner: #FFFFFF;
     }
 
-    /* Gold outlined button matching template */
+    [data-theme="dark"] {
+      --bg-primary: #2E2E30;
+      --bg-secondary: #242426;
+      --bg-card: #343436;
+      --header-bg: rgba(46, 46, 48, 0.92);
+      --hero-circle: #232325;
+      --border-color: #424245;
+      --text-primary: #FFFFFF;
+      --text-secondary: #B8B8BE;
+      --text-muted: #A5A5AA;
+      --accent-gold: #D89B48;
+      --accent-hover: #E3AA5B;
+      --accent-tint: rgba(216, 155, 72, 0.14);
+      --overlay-grad: linear-gradient(to top, rgba(36, 36, 38, 0.97) 0%, rgba(36, 36, 38, 0.86) 55%, rgba(36, 36, 38, 0.1) 100%);
+      --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.25);
+      --shadow-hover: 0 16px 38px rgba(0, 0, 0, 0.38);
+      --art-panel: #29292B;
+      --art-inner: #343436;
+    }
+
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: 'Poppins', sans-serif;
+      overflow-x: hidden;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    header,
+    section,
+    footer,
+    article,
+    button,
+    input,
+    select,
+    textarea {
+      transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    /* Prominent Light / Dark Mode Sliding Pill Switch */
+    .theme-switch-pill {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 9999px;
+      padding: 3px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .theme-switch-pill:hover {
+      border-color: var(--accent-gold);
+    }
+    .theme-switch-thumb {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: calc(50% - 3px);
+      height: calc(100% - 6px);
+      background-color: var(--accent-gold);
+      border-radius: 9999px;
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+      z-index: 0;
+    }
+    [data-theme="dark"] .theme-switch-thumb {
+      transform: translateX(100%);
+    }
+    .theme-switch-option {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 5px 11px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      color: var(--text-secondary);
+      transition: color 0.25s ease;
+      min-width: 72px;
+    }
+    [data-theme="light"] .theme-switch-option[data-mode="light"],
+    [data-theme="dark"] .theme-switch-option[data-mode="dark"] {
+      color: #FFFFFF;
+    }
+
+    /* Gold outlined uppercase CTA button */
     .btn-gold-outline {
-      border: 1.5px solid #D89B48;
-      color: #D89B48;
+      border: 1.5px solid var(--accent-gold);
+      color: var(--accent-gold);
+      background-color: transparent;
       padding: 12px 28px;
       font-size: 12px;
-      font-weight: 500;
+      font-weight: 600;
       letter-spacing: 1.5px;
       text-transform: uppercase;
       transition: all 0.25s ease;
@@ -57,24 +187,46 @@
       justify-content: center;
     }
     .btn-gold-outline:hover {
-      background-color: #D89B48;
-      color: #242426;
+      background-color: var(--accent-gold);
+      color: #FFFFFF;
+      box-shadow: 0 8px 20px rgba(200, 130, 36, 0.26);
     }
 
-    /* Portfolio filter tab active underline */
+    /* Solid gold button */
+    .btn-gold-solid {
+      background-color: var(--accent-gold);
+      color: #FFFFFF;
+      border: 1.5px solid var(--accent-gold);
+      padding: 10px 22px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: all 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn-gold-solid:hover {
+      background-color: var(--accent-hover);
+      border-color: var(--accent-hover);
+      box-shadow: 0 8px 20px rgba(200, 130, 36, 0.28);
+    }
+
+    /* Portfolio filter tab with active gold underline */
     .filter-tab {
       position: relative;
       padding-bottom: 8px;
       font-size: 11px;
-      font-weight: 500;
-      letter-spacing: 1.2px;
+      font-weight: 600;
+      letter-spacing: 1.3px;
       text-transform: uppercase;
-      color: #A5A5A8;
+      color: var(--text-muted);
       transition: color 0.2s ease;
     }
     .filter-tab:hover,
     .filter-tab.active {
-      color: #D89B48;
+      color: var(--accent-gold);
     }
     .filter-tab.active::after {
       content: '';
@@ -83,7 +235,7 @@
       right: 0;
       bottom: 0;
       height: 2px;
-      background-color: #D89B48;
+      background-color: var(--accent-gold);
     }
 
     /* Subtle fade transition for hero slides */
@@ -102,87 +254,128 @@
     }
   </style>
 </head>
-<body class="antialiased selection:bg-goldAccent selection:text-charcoalDeep">
+<body class="antialiased selection:bg-amberGold selection:text-white">
 
-  <!-- Hidden file input for automatic white background removal on profile photo -->
+  <!-- Hidden file inputs for profile photo BG removal & certificate scan attachment -->
   <input type="file" id="profilePhotoInput" accept="image/*" class="hidden" />
-  <!-- Hidden file input for attaching original JPG/PNG certificate scans -->
   <input type="file" id="certScanInput" accept="image/*" class="hidden" />
 
   <!-- ===================================================================== -->
-  <!-- 1. STICKY TOP NAVIGATION BAR (#2E2E30)                                -->
+  <!-- 1. STICKY FROSTED HEADER NAVIGATION WITH LIGHT/DARK SWITCH            -->
   <!-- ===================================================================== -->
-  <header class="sticky top-0 z-50 bg-slateDark/95 backdrop-blur-md border-b border-white/[0.05]">
+  <header style="background-color: var(--header-bg); backdrop-filter: blur(12px);" class="sticky top-0 z-50 border-b border-borderBeige">
     <div class="max-w-6xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
-      <!-- Left Monogram Logo: JK. -->
-      <a href="#home" class="text-2xl font-bold tracking-tight text-white">
-        JK<span class="text-goldAccent">.</span>
+      <!-- Left Monogram Brand Logo: JK. -->
+      <a href="#home" class="text-2xl sm:text-[26px] font-extrabold tracking-tight text-inkPrimary">
+        JK<span class="text-amberGold">.</span>
       </a>
 
-      <!-- Right Navigation Links + Vertical Divider + Social Icons -->
-      <div class="hidden md:flex items-center gap-7">
-        <nav class="flex items-center gap-7 text-[13px] font-medium text-white/90">
-          <a href="#home" class="hover:text-goldAccent transition-colors">Home</a>
-          <a href="#services" class="hover:text-goldAccent transition-colors">Services</a>
-          <a href="#portfolio" class="hover:text-goldAccent transition-colors">Portfolio</a>
-          <a href="#certificates" class="hover:text-goldAccent transition-colors">Certificates</a>
-          <a href="#contact" class="hover:text-goldAccent transition-colors">Contact</a>
+      <!-- Right Desktop Navigation + Theme Switch + Vertical Divider + Social Icons -->
+      <div class="hidden md:flex items-center gap-6">
+        <nav class="flex items-center gap-6 text-[13px] font-medium text-inkPrimary">
+          <a href="#home" class="hover:text-amberGold transition-colors">Home</a>
+          <a href="#services" class="hover:text-amberGold transition-colors">Services</a>
+          <a href="#portfolio" class="hover:text-amberGold transition-colors">Portfolio</a>
+          <a href="#certificates" class="hover:text-amberGold transition-colors">Certificates</a>
+          <a href="#contact" class="hover:text-amberGold transition-colors">Contact</a>
         </nav>
 
-        <!-- Vertical Divider -->
-        <span class="h-4 w-[1px] bg-white/20"></span>
+        <!-- Prominent Light / Dark Mode Switch Button -->
+        <button type="button" onclick="toggleTheme()" aria-label="Switch between Light Mode and Dark Mode" class="theme-switch-pill" title="Switch Light / Dark Mode">
+          <span class="theme-switch-thumb"></span>
+          <span class="theme-switch-option" data-mode="light">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="4" />
+              <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41" />
+            </svg>
+            <span>Light</span>
+          </span>
+          <span class="theme-switch-option" data-mode="dark">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+            </svg>
+            <span>Dark</span>
+          </span>
+        </button>
 
-        <!-- Minimalist Social Icons (GitHub, LinkedIn, Facebook) -->
-        <div class="flex items-center gap-3.5 text-white/80">
-          <!-- GitHub -->
-          <a href="#contact" aria-label="GitHub" class="hover:text-goldAccent transition-colors">
-            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
-              <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
-            </svg>
-          </a>
-          <!-- LinkedIn -->
-          <a href="#contact" aria-label="LinkedIn" class="hover:text-goldAccent transition-colors">
-            <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
-              <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
-            </svg>
-          </a>
-          <!-- Facebook -->
-          <a href="#contact" aria-label="Facebook" class="hover:text-goldAccent transition-colors">
+        <!-- Thin Vertical Divider -->
+        <span class="h-4 w-[1px] bg-borderBeige"></span>
+
+        <!-- Clean Social Icons (Facebook, Instagram, LinkedIn) -->
+        <div class="flex items-center gap-4 text-bodySecondary">
+          <a href="#contact" aria-label="Facebook" class="hover:text-amberGold transition-colors">
             <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
               <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z" />
+            </svg>
+          </a>
+          <a href="#contact" aria-label="Instagram" class="hover:text-amberGold transition-colors">
+            <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+            </svg>
+          </a>
+          <a href="#contact" aria-label="LinkedIn" class="hover:text-amberGold transition-colors">
+            <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
+              <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
             </svg>
           </a>
         </div>
       </div>
 
-      <!-- Mobile Hamburger Button -->
-      <button onclick="toggleMobileMenu()" aria-label="Toggle Menu" class="md:hidden p-2 rounded bg-cardSurface text-white hover:text-goldAccent">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-        </svg>
-      </button>
+      <!-- Mobile Controls: Theme Switch Pill + Hamburger Button -->
+      <div class="flex md:hidden items-center gap-2.5">
+        <button type="button" onclick="toggleTheme()" aria-label="Switch between Light Mode and Dark Mode" class="theme-switch-pill scale-90 origin-right">
+          <span class="theme-switch-thumb"></span>
+          <span class="theme-switch-option !min-w-[58px] !px-2" data-mode="light">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="4" />
+              <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41" />
+            </svg>
+            <span>Light</span>
+          </span>
+          <span class="theme-switch-option !min-w-[58px] !px-2" data-mode="dark">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+            </svg>
+            <span>Dark</span>
+          </span>
+        </button>
+
+        <button onclick="toggleMobileMenu()" aria-label="Toggle Menu" class="bg-cardWhite border border-borderBeige p-2.5 rounded-sm text-inkPrimary hover:text-amberGold shadow-softCard">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
     </div>
 
     <!-- Mobile Drawer -->
-    <div id="mobileMenu" class="hidden md:hidden bg-charcoalDeep border-b border-white/10 px-6 py-4 space-y-3 text-xs font-medium uppercase tracking-wider">
-      <a href="#home" onclick="toggleMobileMenu()" class="block py-1.5 text-white hover:text-goldAccent">Home</a>
-      <a href="#services" onclick="toggleMobileMenu()" class="block py-1.5 text-white hover:text-goldAccent">Services</a>
-      <a href="#portfolio" onclick="toggleMobileMenu()" class="block py-1.5 text-white hover:text-goldAccent">Portfolio</a>
-      <a href="#certificates" onclick="toggleMobileMenu()" class="block py-1.5 text-white hover:text-goldAccent">Certificates</a>
-      <a href="#contact" onclick="toggleMobileMenu()" class="block py-1.5 text-white hover:text-goldAccent">Contact</a>
+    <div id="mobileMenu" class="hidden md:hidden bg-warmStone border-b border-borderBeige px-6 py-4 space-y-3 text-xs font-semibold uppercase tracking-wider">
+      <a href="#home" onclick="toggleMobileMenu()" class="block py-1.5 text-inkPrimary hover:text-amberGold">Home</a>
+      <a href="#services" onclick="toggleMobileMenu()" class="block py-1.5 text-inkPrimary hover:text-amberGold">Services</a>
+      <a href="#portfolio" onclick="toggleMobileMenu()" class="block py-1.5 text-inkPrimary hover:text-amberGold">Portfolio</a>
+      <a href="#certificates" onclick="toggleMobileMenu()" class="block py-1.5 text-inkPrimary hover:text-amberGold">Certificates</a>
+      <a href="#contact" onclick="toggleMobileMenu()" class="block py-1.5 text-inkPrimary hover:text-amberGold">Contact</a>
+      <div class="pt-2 border-t border-borderBeige flex items-center justify-between">
+        <span class="text-[11px] text-bodySecondary normal-case font-medium">Appearance Theme</span>
+        <button type="button" onclick="toggleTheme()" class="theme-switch-pill">
+          <span class="theme-switch-thumb"></span>
+          <span class="theme-switch-option" data-mode="light">Light</span>
+          <span class="theme-switch-option" data-mode="dark">Dark</span>
+        </button>
+      </div>
     </div>
   </header>
 
   <!-- ===================================================================== -->
-  <!-- 2. HERO SECTION (#2E2E30) — 3-COLUMN ASYMMETRIC LAYOUT                -->
+  <!-- 2. HERO SECTION (#home) — 3-COLUMN ASYMMETRIC LAYOUT                  -->
   <!-- ===================================================================== -->
-  <section id="home" class="relative bg-slateDark pt-10 sm:pt-14 pb-0 overflow-hidden">
+  <section id="home" class="relative bg-alabaster pt-8 sm:pt-12 pb-0 overflow-hidden">
     <div class="max-w-6xl mx-auto px-5 sm:px-8">
-      
-      <!-- Top Utility Pill for Profile Photo White BG Removal -->
+
+      <!-- Top Utility Pill for Automatic White Background Removal -->
       <div class="flex justify-end mb-4">
-        <button onclick="triggerProfileUpload()" class="inline-flex items-center gap-2 bg-cardSurface hover:bg-goldAccent hover:text-charcoalDeep text-white/90 border border-white/10 text-[11px] font-medium px-3.5 py-1.5 rounded-full transition-all cursor-pointer shadow-sm">
-          <svg class="w-3.5 h-3.5 text-goldAccent group-hover:text-charcoalDeep" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <button onclick="triggerProfileUpload()" class="bg-cardWhite border border-borderBeige hover:border-amberGold text-inkPrimary text-[11px] font-medium px-4 py-2 rounded-full shadow-softCard transition-all inline-flex items-center gap-2 cursor-pointer">
+          <svg class="w-3.5 h-3.5 text-amberGold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
           </svg>
           <span id="uploadHeroBtnText">Upload Profile Photo (Auto Removes White BG)</span>
@@ -191,131 +384,114 @@
 
       <!-- 3-Column Asymmetric Hero Grid -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-4 items-center min-h-[480px] sm:min-h-[530px]">
-        
-        <!-- LEFT COLUMN (Cols 1-3): Stacked Name, Divider, Social Links, Gold Outlined CTA -->
+
+        <!-- LEFT COLUMN (Cols 1-3): Stacked Name, Social Links Bar, Gold Outlined CTA -->
         <div class="lg:col-span-3 flex flex-col items-start justify-center z-20 pb-4 lg:pb-12">
-          <h1 class="text-4xl sm:text-[44px] font-bold leading-[1.12] tracking-tight text-white">
+          <h1 class="text-4xl sm:text-[46px] font-extrabold leading-[1.1] tracking-tight text-inkPrimary">
             <span class="block">Jhon</span>
-            <span class="block">Kennith<span class="text-goldAccent">.</span></span>
+            <span class="block">Kennith<span class="text-amberGold">.</span></span>
           </h1>
 
-          <!-- Short Thin Horizontal Gold/Gray Divider -->
-          <div class="w-7 h-[2px] bg-goldAccent/70 my-6"></div>
+          <!-- Thin Horizontal Amber-Gold Divider -->
+          <div class="w-8 h-[2px] bg-amberGold my-6"></div>
 
-          <!-- Pipe-Separated Social Links -->
-          <div class="text-[11px] text-mutedText leading-relaxed space-y-1 mb-7">
-            <div>
-              <a href="#contact" class="hover:text-goldAccent transition-colors">Facebook</a>
-              <span class="mx-1.5 text-white/25">|</span>
-              <a href="#contact" class="hover:text-goldAccent transition-colors">LinkedIn</a>
-            </div>
-            <div>
-              <a href="#contact" class="hover:text-goldAccent transition-colors">GitHub</a>
-              <span class="mx-1.5 text-white/25">|</span>
-              <a href="#contact" class="hover:text-goldAccent transition-colors">Behance</a>
-            </div>
+          <!-- Social Links Bar: Facebook | Instagram | LinkedIn | Dribbble -->
+          <div class="text-[11px] font-medium text-bodySecondary leading-relaxed mb-7 flex flex-wrap items-center gap-x-1.5 gap-y-1">
+            <a href="#contact" class="hover:text-amberGold transition-colors">Facebook</a>
+            <span class="text-borderBeige">|</span>
+            <a href="#contact" class="hover:text-amberGold transition-colors">Instagram</a>
+            <span class="text-borderBeige">|</span>
+            <a href="#contact" class="hover:text-amberGold transition-colors">LinkedIn</a>
+            <span class="text-borderBeige">|</span>
+            <a href="#contact" class="hover:text-amberGold transition-colors">Dribbble</a>
           </div>
 
-          <!-- Gold-Bordered Rectangular Button -->
+          <!-- Gold-Outlined Uppercase CTA Button -->
           <a href="#contact" class="btn-gold-outline">
             CONTACT ME
           </a>
         </div>
 
-        <!-- CENTER COLUMN (Cols 4-8): Subtle Dark Circle (#252527) + Transparent Portrait Cutout -->
+        <!-- CENTER COLUMN (Cols 4-8): Circular Backdrop (#E4DFD5) + Portrait Cutout -->
         <div class="lg:col-span-5 relative flex items-end justify-center self-end h-[390px] sm:h-[470px] lg:h-[510px]">
-          <!-- Large Subtle Dark Circle (#252527) Behind Portrait -->
-          <div class="w-[300px] h-[300px] sm:w-[370px] sm:h-[370px] rounded-full bg-heroCircle absolute top-4 sm:top-6 left-1/2 -translate-x-1/2 pointer-events-none"></div>
+          <!-- Soft Warm Beige Circular Backdrop (#E4DFD5) -->
+          <div class="w-[300px] h-[300px] sm:w-[375px] sm:h-[375px] rounded-full bg-heroCircle absolute top-4 sm:top-6 left-1/2 -translate-x-1/2 pointer-events-none"></div>
 
           <!-- Interactive Portrait Container (Click to load profile.jpg & auto-remove white background) -->
-          <div onclick="triggerProfileUpload()" title="Click to upload profile.jpg — white background will be automatically removed" class="relative z-10 w-[285px] sm:w-[355px] h-full flex items-end justify-center cursor-pointer group">
-            
-            <!-- Processed Transparent Cutout Image (Displayed once uploaded) -->
-            <img id="heroCutoutImg" src="" alt="Jhon Kennith S. Blancia" class="hidden w-full h-full object-contain object-bottom select-none drop-shadow-[0_12px_28px_rgba(0,0,0,0.45)]" />
+          <div onclick="triggerProfileUpload()" title="Click to upload profile.jpg — outer white background will be automatically removed" class="relative z-10 w-[285px] sm:w-[355px] h-full flex items-end justify-center cursor-pointer group">
 
-            <!-- Default Dignified Dark-Suited Silhouette / Avatar until user selects profile.jpg -->
-            <svg id="heroPlaceholderSvg" viewBox="0 0 420 530" class="w-full h-full object-contain object-bottom drop-shadow-[0_12px_26px_rgba(0,0,0,0.4)]" xmlns="http://www.w3.org/2000/svg">
+            <!-- Processed Transparent Cutout Image (Displayed once user uploads profile.jpg) -->
+            <img id="heroCutoutImg" src="" alt="Jhon Kennith S. Blancia" class="hidden w-full h-full object-contain object-bottom select-none drop-shadow-[0_14px_26px_rgba(28,28,32,0.16)]" />
+
+            <!-- Initial Dignified Studio Bust Placeholder in Dark Suit & Tie until profile.jpg is uploaded -->
+            <svg id="heroPlaceholderSvg" viewBox="0 0 420 530" class="w-full h-full object-contain object-bottom drop-shadow-[0_14px_24px_rgba(28,28,32,0.15)]" xmlns="http://www.w3.org/2000/svg">
               <defs>
-                <linearGradient id="darkSuitGrad" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#1E1E21" />
-                  <stop offset="55%" stop-color="#141416" />
-                  <stop offset="100%" stop-color="#0B0B0D" />
+                <linearGradient id="suitGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#27272C" />
+                  <stop offset="100%" stop-color="#17171A" />
                 </linearGradient>
-                <linearGradient id="warmSkinGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#DFB094" />
-                  <stop offset="100%" stop-color="#BE896B" />
+                <linearGradient id="skinGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#E3B390" />
+                  <stop offset="100%" stop-color="#CC9672" />
                 </linearGradient>
               </defs>
-
-              <!-- Suit Shoulders & Torso -->
-              <path d="M48,530 C52,425 74,360 132,334 L170,318 L250,318 L288,334 C346,360 368,425 372,530 Z" fill="url(#darkSuitGrad)" />
-              <path d="M128,336 C108,395 100,465 100,530" stroke="#2D2D32" stroke-width="1.5" fill="none" />
-              <path d="M292,336 C312,395 320,465 320,530" stroke="#2D2D32" stroke-width="1.5" fill="none" />
-
-              <!-- Crisp White Dress Shirt V -->
-              <polygon points="170,318 250,318 210,505" fill="#F8FAFC" />
-
               <!-- Neck -->
-              <path d="M179,262 L179,326 C179,342 241,342 241,326 L241,262 Z" fill="url(#warmSkinGrad)" />
-              <path d="M179,268 C196,282 224,282 241,268 L241,288 C222,299 198,299 179,288 Z" fill="#A47053" opacity="0.45" />
-
-              <!-- White Shirt Collar -->
-              <polygon points="176,308 156,342 189,368 208,342" fill="#FFFFFF" />
-              <polygon points="244,308 264,342 231,368 212,342" fill="#FFFFFF" />
-
-              <!-- Black Tie -->
-              <polygon points="196,340 224,340 219,362 201,362" fill="#0F0F11" />
-              <polygon points="201,362 219,362 227,530 193,530" fill="#17171A" />
-              <line x1="206" y1="362" x2="201" y2="530" stroke="#2A2A2F" stroke-width="1.5" />
-
-              <!-- Suit Lapels -->
-              <polygon points="170,318 134,350 156,405 142,418 198,530 206,530 165,365" fill="#19191D" stroke="#2A2A30" stroke-width="1" />
-              <polygon points="250,318 286,350 264,405 278,418 222,530 214,530 255,365" fill="#19191D" stroke="#2A2A30" stroke-width="1" />
-
+              <path d="M178 242 L242 242 L248 318 L172 318 Z" fill="url(#skinGrad)" />
+              <path d="M180 245 Q210 264 240 245 L240 262 Q210 278 180 262 Z" fill="#B57E5C" opacity="0.45" />
               <!-- Ears -->
-              <ellipse cx="146" cy="200" rx="11" ry="21" fill="#C99476" />
-              <ellipse cx="274" cy="200" rx="11" ry="21" fill="#C99476" />
-
-              <!-- Head -->
-              <path d="M150,158 C150,106 270,106 270,158 C270,212 261,248 237,268 C222,280 198,280 183,268 C159,248 150,212 150,158 Z" fill="url(#warmSkinGrad)" />
-
+              <ellipse cx="144" cy="186" rx="10" ry="19" fill="#D49E7A" />
+              <ellipse cx="276" cy="186" rx="10" ry="19" fill="#D49E7A" />
+              <!-- Head / Face -->
+              <path d="M146 150 C146 102, 274 102, 274 150 C274 208, 248 250, 210 250 C172 250, 146 208, 146 150 Z" fill="url(#skinGrad)" />
               <!-- Hair -->
-              <path d="M147,172 C142,122 165,84 210,84 C255,84 278,122 273,172 C270,152 264,133 252,123 C234,131 213,135 192,131 C174,128 159,139 147,172 Z" fill="#111113" />
-
-              <!-- Eyebrows & Eyes -->
-              <path d="M168,170 Q183,164 197,170" stroke="#141416" stroke-width="4" stroke-linecap="round" fill="none" />
-              <path d="M223,170 Q237,164 252,170" stroke="#141416" stroke-width="4" stroke-linecap="round" fill="none" />
-              <ellipse cx="183" cy="184" rx="8" ry="4.6" fill="#FFFFFF" />
-              <circle cx="183" cy="184" r="4" fill="#141416" />
-              <ellipse cx="237" cy="184" rx="8" ry="4.6" fill="#FFFFFF" />
-              <circle cx="237" cy="184" r="4" fill="#141416" />
-
+              <path d="M144 158 C140 112, 165 82, 210 82 C255 82, 280 112, 276 158 C272 132, 258 116, 232 114 C205 112, 175 120, 144 158 Z" fill="#18181B" />
+              <!-- Brows & Eyes -->
+              <path d="M168 164 Q183 159 196 164" stroke="#1F1F23" stroke-width="4" stroke-linecap="round" fill="none" />
+              <path d="M224 164 Q237 159 252 164" stroke="#1F1F23" stroke-width="4" stroke-linecap="round" fill="none" />
+              <circle cx="183" cy="176" r="4.5" fill="#1C1C20" />
+              <circle cx="237" cy="176" r="4.5" fill="#1C1C20" />
               <!-- Nose & Warm Smile -->
-              <path d="M210,182 L206,209 Q210,214 216,209" stroke="#A67255" stroke-width="2.3" stroke-linecap="round" fill="none" />
-              <path d="M189,232 Q210,242 231,232" stroke="#854E3A" stroke-width="2.8" stroke-linecap="round" fill="none" />
+              <path d="M210 175 L206 198 L215 200" stroke="#B57E5C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+              <path d="M192 217 Q210 229 228 217" stroke="#9C5E46" stroke-width="3.2" stroke-linecap="round" fill="none" />
+              <!-- Crisp White Dress Shirt -->
+              <path d="M150 310 L270 310 L285 530 L135 530 Z" fill="#FFFFFF" />
+              <!-- Shirt Collar -->
+              <polygon points="174,296 210,334 184,352 162,315" fill="#F4F3EF" stroke="#DCD9D0" stroke-width="1.5" />
+              <polygon points="246,296 210,334 236,352 258,315" fill="#F4F3EF" stroke="#DCD9D0" stroke-width="1.5" />
+              <!-- Black Silk Tie -->
+              <polygon points="199,330 221,330 217,349 203,349" fill="#1A1A1E" />
+              <polygon points="203,349 217,349 225,530 195,530" fill="#141417" />
+              <!-- Tailored Dark Suit Jacket -->
+              <path d="M62 365 C75 322, 130 304, 166 298 L210 465 L145 530 L42 530 Z" fill="url(#suitGrad)" />
+              <path d="M358 365 C345 322, 290 304, 254 298 L210 465 L275 530 L378 530 Z" fill="url(#suitGrad)" />
+              <!-- Suit Lapels -->
+              <polygon points="166,298 186,304 210,465 162,402" fill="#2F2F36" />
+              <polygon points="254,298 234,304 210,465 258,402" fill="#2F2F36" />
+              <!-- Pocket Square Accent -->
+              <polygon points="274,412 308,418 304,426 272,420" fill="#FFFFFF" opacity="0.9" />
             </svg>
 
             <!-- Hover Prompt Overlay -->
-            <div class="opacity-0 group-hover:opacity-100 transition-opacity absolute bottom-8 bg-charcoalDeep/95 border border-goldAccent/50 text-white text-[11px] font-medium px-4 py-2 rounded-full shadow-xl pointer-events-none whitespace-nowrap">
-              Click to load <span class="text-goldAccent font-semibold">profile.jpg</span> (Auto-Removes White BG)
+            <div class="bg-cardWhite border border-borderBeige opacity-0 group-hover:opacity-100 transition-opacity absolute bottom-8 text-inkPrimary text-[11px] font-medium px-4 py-2 rounded-full shadow-softHover pointer-events-none whitespace-nowrap">
+              Click to load <span class="text-amberGold font-semibold">profile.jpg</span> (Auto-Removes White BG)
             </div>
           </div>
         </div>
 
-        <!-- RIGHT COLUMN (Cols 9-12): Gold Eyebrow, Bold Headline, Bio, Learn More, Bottom-Right Slider Control -->
+        <!-- RIGHT COLUMN (Cols 9-12): Gold Eyebrow, Bold Headline, Bio, Learn More, Slide Switcher -->
         <div class="lg:col-span-4 flex flex-col justify-between h-full py-6 lg:py-12 z-20">
           <div id="heroSlideContent" class="space-y-4 animate-fade-slide">
-            <p id="heroSlideEyebrow" class="text-[11px] font-semibold uppercase tracking-[2.5px] text-goldAccent">
+            <p id="heroSlideEyebrow" class="text-[11px] font-semibold uppercase tracking-[2.5px] text-amberGold">
               INTRODUCTION
             </p>
-            <h2 id="heroSlideHeadline" class="text-2xl sm:text-[28px] font-bold leading-[1.28] text-white">
+            <h2 id="heroSlideHeadline" class="text-2xl sm:text-[28px] font-bold leading-[1.28] text-inkPrimary">
               UI/UX Designer,<br />Full Stack Web Developer
             </h2>
-            <p id="heroSlideBio" class="text-[13px] text-mutedText leading-[1.8]">
-              I’m Jhon Kennith S. Blancia, an Information Technology student and aspiring UI/UX Designer &amp; Full Stack Web Developer from St. Anthony’s College, San Jose de Buenavista, Antique, passionate about crafting intuitive interfaces and responsive web solutions.
+            <p id="heroSlideBio" class="text-[13px] text-bodySecondary leading-[1.8]">
+              I’m Jhon Kennith S. Blancia, an Information Technology student and UI/UX designer at St. Anthony’s College, San Jose de Buenavista, Antique, dedicated to crafting intuitive digital interfaces and responsive full-stack web applications.
             </p>
             <div class="pt-2">
-              <a href="#services" class="inline-flex items-center gap-1.5 text-xs font-medium text-goldAccent hover:text-goldHover transition-colors">
+              <a href="#services" class="inline-flex items-center gap-1.5 text-xs font-semibold text-amberGold hover:text-amberHover transition-colors">
                 <span>Learn more</span>
                 <span>↓</span>
               </a>
@@ -323,12 +499,12 @@
           </div>
 
           <!-- Bottom-Right Hero Slider Controls: ← 1 → -->
-          <div class="flex items-center justify-end gap-4 pt-8 lg:pt-12 text-xs font-medium select-none">
-            <button onclick="prevHeroSlide()" aria-label="Previous introduction slide" class="text-mutedText hover:text-goldAccent transition-colors p-1 cursor-pointer">
+          <div class="flex items-center justify-end gap-4 pt-8 lg:pt-12 text-xs font-semibold select-none">
+            <button onclick="prevHeroSlide()" aria-label="Previous introduction slide" class="text-metaMuted hover:text-amberGold transition-colors p-1.5 cursor-pointer">
               ←
             </button>
-            <span id="heroSlideCounter" class="text-white font-semibold">1</span>
-            <button onclick="nextHeroSlide()" aria-label="Next introduction slide" class="text-mutedText hover:text-goldAccent transition-colors p-1 cursor-pointer">
+            <span id="heroSlideCounter" class="text-inkPrimary font-bold">1</span>
+            <button onclick="nextHeroSlide()" aria-label="Next introduction slide" class="text-metaMuted hover:text-amberGold transition-colors p-1.5 cursor-pointer">
               →
             </button>
           </div>
@@ -339,405 +515,384 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- 3. SERVICES SECTION (#242426 — "What I Am Great At")                  -->
+  <!-- 3. SERVICES SECTION (#services) — "What I Am Great At"                -->
   <!-- ===================================================================== -->
-  <section id="services" class="bg-charcoalDeep py-20 sm:py-24">
+  <section id="services" class="bg-warmStone py-20 sm:py-24 border-t border-borderBeige/60">
     <div class="max-w-6xl mx-auto px-5 sm:px-8">
       <!-- Centered Header -->
       <div class="text-center max-w-xl mx-auto mb-14">
-        <p class="text-[11px] font-semibold uppercase tracking-[2.5px] text-goldAccent mb-2">
+        <p class="text-[11px] font-semibold uppercase tracking-[2.5px] text-amberGold mb-2">
           SERVICES
         </p>
-        <h2 class="text-3xl sm:text-[34px] font-bold text-white tracking-tight">
+        <h2 class="text-3xl sm:text-[34px] font-bold text-inkPrimary tracking-tight">
           What I Am Great At
         </h2>
-        <p class="text-xs sm:text-[13px] text-mutedText leading-relaxed mt-3">
-          Combining clean user interface design principles with structured full-stack development and academic documentation standards.
+        <p class="text-xs sm:text-[13px] text-bodySecondary leading-relaxed mt-3">
+          Delivering clean, user-centered interfaces backed by modern web engineering and structured capstone documentation standards.
         </p>
       </div>
 
-      <!-- 4 Dark Cards (#343436) in a 4-Column Grid -->
+      <!-- 4-Column Grid of #FFFFFF Cards with Gold Line Icons -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        <!-- Card 1: Pen-nib vector icon -->
-        <div class="bg-cardSurface rounded-sm p-8 text-center border border-white/[0.03] hover:border-goldAccent/40 transition-all group">
-          <div class="w-12 h-12 mx-auto mb-5 flex items-center justify-center text-white group-hover:text-goldAccent transition-colors">
-            <svg class="w-9 h-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <!-- Card 1: UI/UX Design -->
+        <div class="bg-cardWhite border border-borderBeige rounded-sm p-8 text-center shadow-softCard hover:shadow-softHover hover:border-amberGold/60 transition-all group">
+          <div style="background-color: var(--accent-tint);" class="w-14 h-14 rounded-full mx-auto mb-5 flex items-center justify-center text-amberGold group-hover:bg-amberGold group-hover:text-white transition-colors">
+            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l7-7 3 3-7 7-3-3z" />
               <path stroke-linecap="round" stroke-linejoin="round" d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z" />
               <path stroke-linecap="round" stroke-linejoin="round" d="M2 2l7.586 7.586" />
               <circle cx="11" cy="11" r="2" />
             </svg>
           </div>
-          <h3 class="text-base font-semibold text-white mb-1.5">UI/UX Design</h3>
-          <p class="text-xs text-mutedText">Wireframing &amp; Prototyping</p>
+          <h3 class="text-base font-bold text-inkPrimary mb-2">UI/UX Design</h3>
+          <p class="text-xs text-bodySecondary leading-relaxed">Wireframing, Prototyping &amp; Visual Systems</p>
         </div>
 
-        <!-- Card 2: Code brackets < > icon -->
-        <div class="bg-cardSurface rounded-sm p-8 text-center border border-white/[0.03] hover:border-goldAccent/40 transition-all group">
-          <div class="w-12 h-12 mx-auto mb-5 flex items-center justify-center text-white group-hover:text-goldAccent transition-colors">
-            <svg class="w-9 h-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <!-- Card 2: Web Development -->
+        <div class="bg-cardWhite border border-borderBeige rounded-sm p-8 text-center shadow-softCard hover:shadow-softHover hover:border-amberGold/60 transition-all group">
+          <div style="background-color: var(--accent-tint);" class="w-14 h-14 rounded-full mx-auto mb-5 flex items-center justify-center text-amberGold group-hover:bg-amberGold group-hover:text-white transition-colors">
+            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
               <polyline points="8 6 2 12 8 18" stroke-linecap="round" stroke-linejoin="round" />
               <polyline points="16 6 22 12 16 18" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
           </div>
-          <h3 class="text-base font-semibold text-white mb-1.5">Web Development</h3>
-          <p class="text-xs text-mutedText">Full Stack Web Applications</p>
+          <h3 class="text-base font-bold text-inkPrimary mb-2">Web Development</h3>
+          <p class="text-xs text-bodySecondary leading-relaxed">Responsive HTML, CSS, JS &amp; Web Apps</p>
         </div>
 
-        <!-- Card 3: Magnifying glass icon -->
-        <div class="bg-cardSurface rounded-sm p-8 text-center border border-white/[0.03] hover:border-goldAccent/40 transition-all group">
-          <div class="w-12 h-12 mx-auto mb-5 flex items-center justify-center text-white group-hover:text-goldAccent transition-colors">
-            <svg class="w-9 h-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <!-- Card 3: Web Research -->
+        <div class="bg-cardWhite border border-borderBeige rounded-sm p-8 text-center shadow-softCard hover:shadow-softHover hover:border-amberGold/60 transition-all group">
+          <div style="background-color: var(--accent-tint);" class="w-14 h-14 rounded-full mx-auto mb-5 flex items-center justify-center text-amberGold group-hover:bg-amberGold group-hover:text-white transition-colors">
+            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
               <circle cx="11" cy="11" r="7" />
               <line x1="20" y1="20" x2="16.2" y2="16.2" stroke-linecap="round" />
             </svg>
           </div>
-          <h3 class="text-base font-semibold text-white mb-1.5">Web Research</h3>
-          <p class="text-xs text-mutedText">UX Audits &amp; System Analysis</p>
+          <h3 class="text-base font-bold text-inkPrimary mb-2">Web Research</h3>
+          <p class="text-xs text-bodySecondary leading-relaxed">User Flows &amp; Information Architecture</p>
         </div>
 
-        <!-- Card 4: Bar/Signal chart icon -->
-        <div class="bg-cardSurface rounded-sm p-8 text-center border border-white/[0.03] hover:border-goldAccent/40 transition-all group">
-          <div class="w-12 h-12 mx-auto mb-5 flex items-center justify-center text-white group-hover:text-goldAccent transition-colors">
-            <svg class="w-9 h-9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
-              <line x1="6" y1="19" x2="6" y2="14" stroke-linecap="round" />
-              <line x1="12" y1="19" x2="12" y2="9" stroke-linecap="round" />
-              <line x1="18" y1="19" x2="18" y2="5" stroke-linecap="round" />
+        <!-- Card 4: Tech Documentation -->
+        <div class="bg-cardWhite border border-borderBeige rounded-sm p-8 text-center shadow-softCard hover:shadow-softHover hover:border-amberGold/60 transition-all group">
+          <div style="background-color: var(--accent-tint);" class="w-14 h-14 rounded-full mx-auto mb-5 flex items-center justify-center text-amberGold group-hover:bg-amberGold group-hover:text-white transition-colors">
+            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z" />
+              <polyline points="14 2 14 8 20 8" stroke-linecap="round" stroke-linejoin="round" />
+              <line x1="16" y1="13" x2="8" y2="13" stroke-linecap="round" />
+              <line x1="16" y1="17" x2="8" y2="17" stroke-linecap="round" />
             </svg>
           </div>
-          <h3 class="text-base font-semibold text-white mb-1.5">Documentation</h3>
-          <p class="text-xs text-mutedText">Capstone &amp; Technical Standards</p>
+          <h3 class="text-base font-bold text-inkPrimary mb-2">Tech Documentation</h3>
+          <p class="text-xs text-bodySecondary leading-relaxed">Capstone Standards &amp; System Specs</p>
         </div>
       </div>
 
-      <!-- 4-Column Metrics Row Directly Below Cards -->
+      <!-- 4-Column Stats Row Underneath with #C88224 Gold Numbers -->
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 mt-14 pt-2 text-center">
         <div>
-          <p class="text-3xl sm:text-4xl font-semibold text-goldAccent tracking-tight">3 +</p>
-          <p class="text-xs text-mutedText mt-2">Verified Certificates</p>
+          <p class="text-3xl sm:text-4xl font-bold text-amberGold tracking-tight">3+</p>
+          <p class="text-xs font-medium text-bodySecondary mt-2">Years Learning &amp; Building</p>
         </div>
         <div>
-          <p id="portfolioMetricCount" class="text-3xl sm:text-4xl font-semibold text-goldAccent tracking-tight">12 +</p>
-          <p class="text-xs text-mutedText mt-2">Design &amp; Web Projects</p>
+          <p id="portfolioMetricCount" class="text-3xl sm:text-4xl font-bold text-amberGold tracking-tight">15+</p>
+          <p class="text-xs font-medium text-bodySecondary mt-2">Academic &amp; Web Projects</p>
         </div>
         <div>
-          <p class="text-3xl sm:text-4xl font-semibold text-goldAccent tracking-tight">100 %</p>
-          <p class="text-xs text-mutedText mt-2">Responsive Craft</p>
+          <p class="text-3xl sm:text-4xl font-bold text-amberGold tracking-tight">3</p>
+          <p class="text-xs font-medium text-bodySecondary mt-2">Verified ITE Seminars</p>
         </div>
         <div>
-          <p class="text-3xl sm:text-4xl font-semibold text-goldAccent tracking-tight">2026</p>
-          <p class="text-xs text-mutedText mt-2">BSIT Candidate</p>
+          <p class="text-3xl sm:text-4xl font-bold text-amberGold tracking-tight">100%</p>
+          <p class="text-xs font-medium text-bodySecondary mt-2">User-Centered Focus</p>
         </div>
       </div>
     </div>
   </section>
 
   <!-- ===================================================================== -->
-  <!-- 4. PORTFOLIO SECTION (#2E2E30 — "My Masterpiece Collection")          -->
+  <!-- 4. PORTFOLIO SECTION (#portfolio) — "My Masterpiece Collection"       -->
   <!-- ===================================================================== -->
-  <section id="portfolio" class="bg-slateDark py-20 sm:py-24">
+  <section id="portfolio" class="bg-alabaster py-20 sm:py-24">
     <div class="max-w-6xl mx-auto px-5 sm:px-8">
       <!-- Centered Header -->
       <div class="text-center max-w-xl mx-auto mb-10">
-        <p class="text-[11px] font-semibold uppercase tracking-[2.5px] text-goldAccent mb-2">
+        <p class="text-[11px] font-semibold uppercase tracking-[2.5px] text-amberGold mb-2">
           PORTFOLIO
         </p>
-        <h2 class="text-3xl sm:text-[34px] font-bold text-white tracking-tight">
+        <h2 class="text-3xl sm:text-[34px] font-bold text-inkPrimary tracking-tight">
           My Masterpiece Collection
         </h2>
-        <p class="text-xs sm:text-[13px] text-mutedText leading-relaxed mt-3">
-          Explore featured UI/UX and web development works below, or upload screenshots and details of your upcoming projects anytime.
+        <p class="text-xs sm:text-[13px] text-bodySecondary leading-relaxed mt-3">
+          Explore curated UI/UX, web development, research, and documentation showcases—or upload your newest projects directly below.
         </p>
       </div>
 
-      <!-- Filter Tabs + Gold Outlined '+ Upload Recent Project' Button -->
+      <!-- Interactive Filter Tabs + '+ Upload Recent Project' Gold Button -->
       <div class="flex flex-col md:flex-row items-center justify-center gap-6 mb-12">
         <div id="portfolioFilterTabs" class="flex flex-wrap items-center justify-center gap-6 sm:gap-8">
           <button onclick="setPortfolioFilter('ALL')" data-filter="ALL" class="filter-tab active cursor-pointer">ALL</button>
-          <button onclick="setPortfolioFilter('UI / UX')" data-filter="UI / UX" class="filter-tab cursor-pointer">UI / UX</button>
+          <button onclick="setPortfolioFilter('UI/UX')" data-filter="UI/UX" class="filter-tab cursor-pointer">UI/UX</button>
           <button onclick="setPortfolioFilter('WEB DEVELOPMENT')" data-filter="WEB DEVELOPMENT" class="filter-tab cursor-pointer">WEB DEVELOPMENT</button>
           <button onclick="setPortfolioFilter('WEB RESEARCH')" data-filter="WEB RESEARCH" class="filter-tab cursor-pointer">WEB RESEARCH</button>
-          <button onclick="setPortfolioFilter('CAPSTONE')" data-filter="CAPSTONE" class="filter-tab cursor-pointer">CAPSTONE</button>
+          <button onclick="setPortfolioFilter('DOCUMENTATION')" data-filter="DOCUMENTATION" class="filter-tab cursor-pointer">DOCUMENTATION</button>
         </div>
 
-        <button onclick="openUploadProjectModal()" class="btn-gold-outline !py-2 !px-4 !text-[11px] cursor-pointer">
+        <button onclick="openUploadProjectModal()" class="btn-gold-solid rounded-sm cursor-pointer">
           + Upload Recent Project
         </button>
       </div>
 
-      <!-- Asymmetric 3-Column Masonry Grid -->
+      <!-- Asymmetric 3-Column Editorial Masonry Grid (2 Left, 1 Tall Center, 2 Right) -->
       <div id="portfolioMasonryGrid" class="grid grid-cols-1 md:grid-cols-12 gap-6">
-        <!-- Rendered dynamically via JS -->
+        <!-- Populated dynamically via JS -->
       </div>
     </div>
   </section>
 
   <!-- ===================================================================== -->
-  <!-- 5. CERTIFICATES SECTION (#242426 — Matching 'My Latest Articles' Grid) -->
+  <!-- 5. CERTIFICATES SECTION (#certificates) — "My Verified Certificates"  -->
   <!-- ===================================================================== -->
-  <section id="certificates" class="bg-charcoalDeep py-20 sm:py-24">
+  <section id="certificates" class="bg-warmStone py-20 sm:py-24 border-t border-borderBeige/60">
     <div class="max-w-6xl mx-auto px-5 sm:px-8">
       <!-- Centered Header -->
       <div class="text-center max-w-xl mx-auto mb-14">
-        <p class="text-[11px] font-semibold uppercase tracking-[2.5px] text-goldAccent mb-2">
-          CREDENTIALS &amp; SEMINARS
+        <p class="text-[11px] font-semibold uppercase tracking-[2.5px] text-amberGold mb-2">
+          CREDENTIALS
         </p>
-        <h2 class="text-3xl sm:text-[34px] font-bold text-white tracking-tight">
+        <h2 class="text-3xl sm:text-[34px] font-bold text-inkPrimary tracking-tight">
           My Verified Certificates
         </h2>
-        <p class="text-xs sm:text-[13px] text-mutedText leading-relaxed mt-3">
+        <p class="text-xs sm:text-[13px] text-bodySecondary leading-relaxed mt-3">
           St. Anthony’s College • Information Technology Department • San Jose de Buenavista, Antique
         </p>
       </div>
 
-      <!-- Asymmetric 3-Column Grid Matching Template's 'My Latest Articles' -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-7">
-        
-        <!-- LEFT FEATURED CARD (Col 1-4): 15 Nov 2025 Capstone Documentation Certificate -->
-        <article onclick="openCertModal('cert-capstone')" class="lg:col-span-4 bg-cardSurface rounded-sm overflow-hidden border border-white/[0.04] hover:border-goldAccent/50 transition-all cursor-pointer flex flex-col justify-between group">
+      <!-- 3-Column Grid Showcasing Jhon Kennith's 3 Verified 2025 Certificates -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-7">
+
+        <!-- CERTIFICATE 1: Design Like a Pro (September 30, 2025) -->
+        <article onclick="openCertModal('cert-webdesign')" class="bg-cardWhite border border-borderBeige rounded-sm overflow-hidden shadow-softCard hover:shadow-softHover hover:border-amberGold/60 transition-all cursor-pointer flex flex-col justify-between group">
           <div>
-            <!-- Certificate Preview Header with Top-Left Gold Date Badge -->
-            <div class="relative aspect-[16/11] bg-white overflow-hidden">
-              <span class="absolute top-3 left-3 z-20 bg-goldAccent text-charcoalDeep text-[10px] font-bold px-2.5 py-1 shadow">
-                15 Nov 2025
-              </span>
-              <div id="certThumb-cert-capstone" class="w-full h-full"></div>
-            </div>
-
-            <!-- Card Text Body -->
-            <div class="p-6">
-              <h3 class="text-base font-semibold text-goldAccent leading-snug group-hover:text-goldHover transition-colors">
-                Capstone Project Presentation Techniques &amp; Documentation Standards
-              </h3>
-              <p class="text-xs text-mutedText leading-relaxed mt-3">
-                Awarded to <strong class="text-white/90">JHON KENNITH S. BLANCIA</strong> at St. Anthony’s College Audio Visual Room. Signed by Odette Mae E. Santos, LPT (ITE 101 Instructor) &amp; Ana Margarita D. Sitchon, MIT (Dean, IT Department).
-              </p>
-            </div>
-          </div>
-
-          <div class="px-6 pb-6">
-            <span class="inline-flex items-center gap-1 text-xs font-medium text-goldAccent group-hover:translate-x-1 transition-transform">
-              <span>View Certificate</span>
-              <span>&gt;</span>
-            </span>
-          </div>
-        </article>
-
-        <!-- CENTER FEATURED CARD (Col 5-8): 30 Sep 2025 Web Design Principles Certificate -->
-        <article onclick="openCertModal('cert-webdesign')" class="lg:col-span-4 bg-cardSurface rounded-sm overflow-hidden border border-white/[0.04] hover:border-goldAccent/50 transition-all cursor-pointer flex flex-col justify-between group">
-          <div>
-            <!-- Certificate Preview Header with Top-Left Gold Date Badge -->
-            <div class="relative aspect-[16/11] bg-white overflow-hidden">
-              <span class="absolute top-3 left-3 z-20 bg-goldAccent text-charcoalDeep text-[10px] font-bold px-2.5 py-1 shadow">
-                30 Sep 2025
+            <!-- Authentic Certificate Preview Container -->
+            <div class="relative aspect-[16/11] bg-white border-b border-borderBeige overflow-hidden">
+              <span class="absolute top-3 left-3 z-20 bg-amberGold text-white text-[10px] font-semibold px-2.5 py-1 rounded-sm shadow">
+                September 30, 2025
               </span>
               <div id="certThumb-cert-webdesign" class="w-full h-full"></div>
             </div>
 
-            <!-- Card Text Body -->
+            <!-- Certificate Summary Body -->
             <div class="p-6">
-              <h3 class="text-base font-semibold text-goldAccent leading-snug group-hover:text-goldHover transition-colors">
+              <p class="text-[10px] font-semibold uppercase tracking-widest text-metaMuted mb-1">
+                ITE Seminar • St. Anthony’s College
+              </p>
+              <h3 class="text-base font-bold text-inkPrimary leading-snug group-hover:text-amberGold transition-colors">
                 Design Like a Pro: The Core Principles Behind Great Web Design
               </h3>
-              <p class="text-xs text-mutedText leading-relaxed mt-3">
-                Awarded to <strong class="text-white/90">Jhon Kennith Blancia</strong> at St. Anthony’s College Audio Visual Room. Signed by Odette Mae E. Santos, LPT (ITE101 Instructor) &amp; Ana Margarita D. Sitchon, MIT (Dean, IT Department).
+              <p class="text-xs text-bodySecondary leading-relaxed mt-3">
+                Issued to <strong class="text-inkPrimary">Jhon Kennith Blancia</strong> at St. Anthony’s College Audio Visual Room. Signed by Odette Mae E. Santos, LPT (ITE 101 Instructor) &amp; Ana Margarita D. Sitchon, MIT (Dean, Information Technology Department).
               </p>
             </div>
           </div>
 
           <div class="px-6 pb-6">
-            <span class="inline-flex items-center gap-1 text-xs font-medium text-goldAccent group-hover:translate-x-1 transition-transform">
-              <span>View Certificate</span>
-              <span>&gt;</span>
+            <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-amberGold group-hover:translate-x-1 transition-transform">
+              <span>View Full Certificate</span>
+              <span>→</span>
             </span>
           </div>
         </article>
 
-        <!-- RIGHT COLUMN (Col 9-12): 3 Compact Horizontal Cards Stacked Vertically -->
-        <div class="lg:col-span-4 flex flex-col justify-between gap-5">
-          
-          <!-- Compact Card 1: 14 Nov 2025 Mock Interview Workshop -->
-          <article onclick="openCertModal('cert-interview')" class="bg-cardSurface rounded-sm overflow-hidden border border-white/[0.04] hover:border-goldAccent/50 transition-all cursor-pointer flex items-stretch group min-h-[118px]">
-            <div class="relative w-32 sm:w-36 shrink-0 bg-white overflow-hidden">
-              <span class="absolute top-2 left-2 z-20 bg-goldAccent text-charcoalDeep text-[9px] font-bold px-2 py-0.5 shadow">
-                14 Nov 2025
+        <!-- CERTIFICATE 2: Mock Interview Workshop (November 14, 2025) -->
+        <article onclick="openCertModal('cert-interview')" class="bg-cardWhite border border-borderBeige rounded-sm overflow-hidden shadow-softCard hover:shadow-softHover hover:border-amberGold/60 transition-all cursor-pointer flex flex-col justify-between group">
+          <div>
+            <!-- Authentic Certificate Preview Container -->
+            <div class="relative aspect-[16/11] bg-white border-b border-borderBeige overflow-hidden">
+              <span class="absolute top-3 left-3 z-20 bg-amberGold text-white text-[10px] font-semibold px-2.5 py-1 rounded-sm shadow">
+                November 14, 2025
               </span>
               <div id="certThumb-cert-interview" class="w-full h-full"></div>
             </div>
-            <div class="p-4 flex flex-col justify-center">
-              <h4 class="text-xs sm:text-[13px] font-semibold text-white group-hover:text-goldAccent transition-colors leading-snug">
+
+            <!-- Certificate Summary Body -->
+            <div class="p-6">
+              <p class="text-[10px] font-semibold uppercase tracking-widest text-metaMuted mb-1">
+                ITE Seminar • St. Anthony’s College
+              </p>
+              <h3 class="text-base font-bold text-inkPrimary leading-snug group-hover:text-amberGold transition-colors">
                 Mock Interview Workshop
-              </h4>
-              <p class="text-[11px] text-mutedText mt-1.5 line-clamp-2 leading-relaxed">
-                ITE Seminar at St. Anthony’s College AVR • Signed by O. Santos, LPT &amp; Dean A. Sitchon, MIT.
+              </h3>
+              <p class="text-xs text-bodySecondary leading-relaxed mt-3">
+                Issued to <strong class="text-inkPrimary">JHON KENNITH S. BLANCIA</strong> at St. Anthony’s College Audio Visual Room. Signed by Odette Mae E. Santos, LPT (ITE 101 Instructor) &amp; Ana Margarita D. Sitchon, MIT (Dean, Information Technology Department).
               </p>
             </div>
-          </article>
+          </div>
 
-          <!-- Compact Card 2: St. Anthony's College IT Department -->
-          <article onclick="openCertModal('cert-capstone')" class="bg-cardSurface rounded-sm overflow-hidden border border-white/[0.04] hover:border-goldAccent/50 transition-all cursor-pointer flex items-stretch group min-h-[118px]">
-            <div class="relative w-32 sm:w-36 shrink-0 bg-[#1B1B1D] flex flex-col items-center justify-center p-3 text-center border-r border-white/5">
-              <span class="absolute top-2 left-2 z-20 bg-goldAccent text-charcoalDeep text-[9px] font-bold px-2 py-0.5 shadow">
-                St. Anthony’s College
+          <div class="px-6 pb-6">
+            <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-amberGold group-hover:translate-x-1 transition-transform">
+              <span>View Full Certificate</span>
+              <span>→</span>
+            </span>
+          </div>
+        </article>
+
+        <!-- CERTIFICATE 3: Capstone Project Presentation Techniques & Documentation Standards (November 15, 2025) -->
+        <article onclick="openCertModal('cert-capstone')" class="bg-cardWhite border border-borderBeige rounded-sm overflow-hidden shadow-softCard hover:shadow-softHover hover:border-amberGold/60 transition-all cursor-pointer flex flex-col justify-between group">
+          <div>
+            <!-- Authentic Certificate Preview Container -->
+            <div class="relative aspect-[16/11] bg-white border-b border-borderBeige overflow-hidden">
+              <span class="absolute top-3 left-3 z-20 bg-amberGold text-white text-[10px] font-semibold px-2.5 py-1 rounded-sm shadow">
+                November 15, 2025
               </span>
-              <div class="w-10 h-10 rounded-full border border-goldAccent/60 flex items-center justify-center text-goldAccent font-bold text-xs mt-3">
-                SAC
-              </div>
+              <div id="certThumb-cert-capstone" class="w-full h-full"></div>
             </div>
-            <div class="p-4 flex flex-col justify-center">
-              <h4 class="text-xs sm:text-[13px] font-semibold text-white group-hover:text-goldAccent transition-colors leading-snug">
-                Information Technology Department
-              </h4>
-              <p class="text-[11px] text-mutedText mt-1.5 line-clamp-2 leading-relaxed">
-                San Jose de Buenavista, Antique academic seminar credentials &amp; ITE 101 workshops.
+
+            <!-- Certificate Summary Body -->
+            <div class="p-6">
+              <p class="text-[10px] font-semibold uppercase tracking-widest text-metaMuted mb-1">
+                ITE Seminar • St. Anthony’s College
+              </p>
+              <h3 class="text-base font-bold text-inkPrimary leading-snug group-hover:text-amberGold transition-colors">
+                Capstone Project Presentation Techniques &amp; Documentation Standards
+              </h3>
+              <p class="text-xs text-bodySecondary leading-relaxed mt-3">
+                Issued to <strong class="text-inkPrimary">JHON KENNITH S. BLANCIA</strong> at St. Anthony’s College Audio Visual Room. Signed by Odette Mae E. Santos, LPT (ITE 101 Instructor) &amp; Ana Margarita D. Sitchon, MIT (Dean, Information Technology Department).
               </p>
             </div>
-          </article>
+          </div>
 
-          <!-- Compact Card 3: + Upload Scan -->
-          <article onclick="openCertModal('cert-capstone', true)" class="bg-cardSurface rounded-sm overflow-hidden border border-white/[0.04] hover:border-goldAccent/50 transition-all cursor-pointer flex items-stretch group min-h-[118px]">
-            <div class="relative w-32 sm:w-36 shrink-0 bg-[#1B1B1D] flex flex-col items-center justify-center p-3 text-center border-r border-white/5">
-              <span class="absolute top-2 left-2 z-20 bg-goldAccent text-charcoalDeep text-[9px] font-bold px-2 py-0.5 shadow">
-                + Upload Scan
-              </span>
-              <svg class="w-7 h-7 text-goldAccent mt-3" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
-              </svg>
-            </div>
-            <div class="p-4 flex flex-col justify-center">
-              <h4 class="text-xs sm:text-[13px] font-semibold text-white group-hover:text-goldAccent transition-colors leading-snug">
-                Attach Certificate Image
-              </h4>
-              <p class="text-[11px] text-mutedText mt-1.5 line-clamp-2 leading-relaxed">
-                Attach original JPG/PNG certificate scans to any verified credential card.
-              </p>
-            </div>
-          </article>
+          <div class="px-6 pb-6">
+            <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-amberGold group-hover:translate-x-1 transition-transform">
+              <span>View Full Certificate</span>
+              <span>→</span>
+            </span>
+          </div>
+        </article>
 
-        </div>
       </div>
     </div>
   </section>
 
   <!-- ===================================================================== -->
-  <!-- 6. CONTACT SECTION & FOOTER (#2E2E30 — "Ways To Contact Me")          -->
+  <!-- 6. CONTACT SECTION (#contact) & FOOTER                                -->
   <!-- ===================================================================== -->
-  <section id="contact" class="bg-slateDark pt-20 sm:pt-24 pb-12">
+  <section id="contact" class="bg-alabaster pt-20 sm:pt-24 pb-12 border-t border-borderBeige/60">
     <div class="max-w-5xl mx-auto px-5 sm:px-8">
       <!-- Centered Header -->
       <div class="text-center max-w-xl mx-auto mb-12">
-        <p class="text-[11px] font-semibold uppercase tracking-[2.5px] text-goldAccent mb-2">
+        <p class="text-[11px] font-semibold uppercase tracking-[2.5px] text-amberGold mb-2">
           CONTACT US
         </p>
-        <h2 class="text-3xl sm:text-[34px] font-bold text-white tracking-tight">
+        <h2 class="text-3xl sm:text-[34px] font-bold text-inkPrimary tracking-tight">
           Ways To Contact Me
         </h2>
-        <p class="text-xs sm:text-[13px] text-mutedText leading-relaxed mt-3">
-          Feel free to reach out for UI/UX design collaborations, full-stack web projects, or academic inquiries.
+        <p class="text-xs sm:text-[13px] text-bodySecondary leading-relaxed mt-3">
+          Feel free to reach out for UI/UX design collaborations, full-stack web projects, or academic inquiries. Click any card below to copy directly to your clipboard.
         </p>
       </div>
 
-      <!-- 3 Top + 2 Bottom Centered Dark Pill Cards (#343436) with Warm Gold Icons -->
-      <div class="space-y-5 max-w-3xl mx-auto">
+      <!-- 2-Row Centered Grid (3 Cards Top Row, 2 Cards Bottom Row) -->
+      <div class="space-y-4 max-w-3xl mx-auto">
         <!-- Row 1: 3 Cards -->
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <!-- Email -->
-          <a href="mailto:jhonkennith.blancia@email.com" class="bg-cardSurface hover:border-goldAccent/50 border border-white/[0.04] rounded-sm px-5 py-4 flex items-center justify-center gap-3 transition-colors group">
-            <svg class="w-4 h-4 text-goldAccent shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <button onclick="copyContactValue('jhonkennith.blancia@email.com', 'Email address')" class="bg-cardWhite border border-borderBeige hover:border-amberGold rounded-sm px-5 py-4 shadow-softCard hover:shadow-softHover flex items-center justify-center gap-3 transition-all group cursor-pointer">
+            <svg class="w-4 h-4 text-amberGold shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
               <rect x="3" y="5" width="18" height="14" rx="2" />
               <polyline points="3 7 12 13 21 7" />
             </svg>
-            <span class="text-xs text-white/90 group-hover:text-goldAccent transition-colors truncate">
+            <span class="text-xs font-medium text-inkPrimary group-hover:text-amberGold transition-colors truncate">
               jhonkennith.blancia@email.com
             </span>
-          </a>
+          </button>
+
+          <!-- Phone -->
+          <button onclick="copyContactValue('+63 912 345 6789', 'Phone number')" class="bg-cardWhite border border-borderBeige hover:border-amberGold rounded-sm px-5 py-4 shadow-softCard hover:shadow-softHover flex items-center justify-center gap-3 transition-all group cursor-pointer">
+            <svg class="w-4 h-4 text-amberGold shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+            </svg>
+            <span class="text-xs font-medium text-inkPrimary group-hover:text-amberGold transition-colors truncate">
+              +63 912 345 6789
+            </span>
+          </button>
 
           <!-- Location -->
-          <div class="bg-cardSurface border border-white/[0.04] rounded-sm px-5 py-4 flex items-center justify-center gap-3">
-            <svg class="w-4 h-4 text-goldAccent shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <button onclick="copyContactValue('San Jose de Buenavista, Antique', 'Location')" class="bg-cardWhite border border-borderBeige hover:border-amberGold rounded-sm px-5 py-4 shadow-softCard hover:shadow-softHover flex items-center justify-center gap-3 transition-all group cursor-pointer">
+            <svg class="w-4 h-4 text-amberGold shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.686-6-10a6 6 0 1112 0c0 4.314-6 10-6 10z" />
               <circle cx="12" cy="11" r="2" />
             </svg>
-            <span class="text-xs text-white/90 truncate">
+            <span class="text-xs font-medium text-inkPrimary group-hover:text-amberGold transition-colors truncate">
               San Jose de Buenavista, Antique
             </span>
-          </div>
-
-          <!-- Institution -->
-          <div class="bg-cardSurface border border-white/[0.04] rounded-sm px-5 py-4 flex items-center justify-center gap-3">
-            <svg class="w-4 h-4 text-goldAccent shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
-            </svg>
-            <span class="text-xs text-white/90 truncate">
-              St. Anthony’s College — IT Dept.
-            </span>
-          </div>
+          </button>
         </div>
 
         <!-- Row 2: 2 Centered Cards -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-lg mx-auto">
-          <!-- Social Handle -->
-          <a href="#home" class="bg-cardSurface hover:border-goldAccent/50 border border-white/[0.04] rounded-sm px-5 py-4 flex items-center justify-center gap-3 transition-colors group">
-            <svg class="w-4 h-4 text-goldAccent shrink-0" fill="currentColor" viewBox="0 0 24 24">
+          <!-- LinkedIn -->
+          <button onclick="copyContactValue('@jhonkennith', 'LinkedIn handle')" class="bg-cardWhite border border-borderBeige hover:border-amberGold rounded-sm px-5 py-4 shadow-softCard hover:shadow-softHover flex items-center justify-center gap-3 transition-all group cursor-pointer">
+            <svg class="w-4 h-4 text-amberGold shrink-0 fill-current" viewBox="0 0 24 24">
+              <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+            </svg>
+            <span class="text-xs font-medium text-inkPrimary group-hover:text-amberGold transition-colors">
+              @jhonkennith (LinkedIn)
+            </span>
+          </button>
+
+          <!-- GitHub -->
+          <button onclick="copyContactValue('@jkblancia', 'GitHub handle')" class="bg-cardWhite border border-borderBeige hover:border-amberGold rounded-sm px-5 py-4 shadow-softCard hover:shadow-softHover flex items-center justify-center gap-3 transition-all group cursor-pointer">
+            <svg class="w-4 h-4 text-amberGold shrink-0 fill-current" viewBox="0 0 24 24">
               <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
             </svg>
-            <span class="text-xs text-white/90 group-hover:text-goldAccent transition-colors">
-              @jhonkennith
-            </span>
-          </a>
-
-          <!-- Send Direct Message Trigger -->
-          <button onclick="openDirectMessageModal()" class="bg-cardSurface hover:border-goldAccent/50 border border-white/[0.04] rounded-sm px-5 py-4 flex items-center justify-center gap-3 transition-colors group cursor-pointer">
-            <svg class="w-4 h-4 text-goldAccent shrink-0" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" />
-            </svg>
-            <span class="text-xs text-white/90 group-hover:text-goldAccent transition-colors">
-              Send Direct Message
+            <span class="text-xs font-medium text-inkPrimary group-hover:text-amberGold transition-colors">
+              @jkblancia (GitHub)
             </span>
           </button>
         </div>
       </div>
 
-      <!-- Footer Brand Line & Gold Square Scroll-to-Top Button -->
+      <!-- Footer Brand Line & Smooth Scroll-to-Top Gold Square Button -->
       <div class="relative mt-16 flex items-center justify-center">
-        <p class="text-base sm:text-lg font-medium text-white/50 tracking-wide">
+        <p class="text-base sm:text-lg font-semibold text-metaMuted tracking-wide">
           jhonkennith.dev
         </p>
 
-        <!-- Gold Outlined Square Scroll-to-Top Button on the Right -->
-        <a href="#home" aria-label="Scroll to top" class="absolute right-0 w-9 h-9 border border-goldAccent text-goldAccent hover:bg-goldAccent hover:text-charcoalDeep flex items-center justify-center transition-colors">
-          <span class="text-sm font-bold">^</span>
+        <!-- Gold Square Scroll-to-Top Button -->
+        <a href="#home" aria-label="Scroll to top" class="absolute right-0 w-9 h-9 border border-amberGold text-amberGold hover:bg-amberGold hover:text-white flex items-center justify-center rounded-sm transition-colors shadow-softCard">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+          </svg>
         </a>
       </div>
     </div>
   </section>
 
-  <!-- Bottom Copyright Bar -->
-  <footer class="bg-charcoalDeep border-t border-white/[0.06] py-5">
+  <!-- Clean Light Copyright Footer -->
+  <footer class="bg-warmStone border-t border-borderBeige py-5">
     <div class="max-w-6xl mx-auto px-5 text-center">
-      <p class="text-[11px] text-mutedText">
-        © Copyright 2026 - Jhon Kennith S. Blancia | All Rights Reserved
+      <p class="text-[11px] font-medium text-bodySecondary">
+        © 2026 Jhon Kennith S. Blancia | All Rights Reserved
       </p>
     </div>
   </footer>
 
   <!-- ===================================================================== -->
-  <!-- INTERACTIVE MODALS & TOAST NOTIFICATIONS                              -->
+  <!-- INTERACTIVE LIGHT-MODE MODALS & TOAST NOTIFICATIONS                   -->
   <!-- ===================================================================== -->
 
   <!-- Toast Banner -->
-  <div id="toastBanner" class="fixed bottom-6 right-6 z-50 hidden bg-charcoalDeep text-white border border-goldAccent/50 px-5 py-3.5 rounded-sm shadow-2xl flex items-center gap-3 max-w-sm">
-    <span class="w-2 h-2 rounded-full bg-goldAccent shrink-0"></span>
+  <div id="toastBanner" class="bg-cardWhite border border-amberGold/60 fixed bottom-6 right-6 z-50 hidden text-inkPrimary px-5 py-3.5 rounded-sm shadow-softHover flex items-center gap-3 max-w-sm">
+    <span class="w-2.5 h-2.5 rounded-full bg-amberGold shrink-0"></span>
     <p id="toastText" class="text-xs font-medium leading-snug"></p>
   </div>
 
   <!-- 1. UPLOAD RECENT PROJECT MODAL -->
-  <div id="uploadProjectModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-cardSurface text-white rounded-sm max-w-lg w-full border border-white/10 shadow-2xl overflow-hidden">
-      <div class="bg-charcoalDeep px-6 py-4 flex items-center justify-between border-b border-white/10">
-        <span class="text-sm font-semibold text-goldAccent uppercase tracking-wider">+ Upload Recent Project</span>
-        <button onclick="closeUploadProjectModal()" class="text-mutedText hover:text-white cursor-pointer">
+  <div id="uploadProjectModal" class="fixed inset-0 z-50 hidden bg-inkPrimary/50 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-cardWhite border border-borderBeige text-inkPrimary rounded-sm max-w-lg w-full shadow-2xl overflow-hidden">
+      <div class="bg-warmStone px-6 py-4 flex items-center justify-between border-b border-borderBeige">
+        <span class="text-xs font-bold text-amberGold uppercase tracking-wider">+ Upload Recent Project</span>
+        <button onclick="closeUploadProjectModal()" class="text-bodySecondary hover:text-inkPrimary cursor-pointer">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
@@ -746,41 +901,41 @@
 
       <form onsubmit="handleAddProject(event)" class="p-6 space-y-4">
         <div>
-          <label class="block text-xs font-medium text-white/90 mb-1.5">Project Screenshot / UI Mockup</label>
-          <input type="file" id="newProjectImageInput" accept="image/*" class="w-full text-xs text-mutedText file:mr-3 file:py-2 file:px-4 file:rounded-sm file:border file:border-goldAccent file:text-xs file:font-medium file:bg-transparent file:text-goldAccent hover:file:bg-goldAccent hover:file:text-charcoalDeep cursor-pointer" />
+          <label class="block text-xs font-semibold text-inkPrimary mb-1.5">Project Screenshot / UI Mockup</label>
+          <input type="file" id="newProjectImageInput" accept="image/*" class="w-full text-xs text-bodySecondary file:mr-3 file:py-2 file:px-4 file:rounded-sm file:border file:border-amberGold file:text-xs file:font-semibold file:bg-alabaster file:text-amberGold hover:file:bg-amberGold hover:file:text-white cursor-pointer" />
         </div>
 
         <div>
-          <label class="block text-xs font-medium text-white/90 mb-1.5">Project Title *</label>
-          <input type="text" id="newProjectTitle" required placeholder="e.g. SAC Student Portal Redesign" class="w-full px-3.5 py-2.5 rounded-sm bg-charcoalDeep border border-white/10 text-xs text-white focus:outline-none focus:border-goldAccent" />
+          <label class="block text-xs font-semibold text-inkPrimary mb-1.5">Project Title *</label>
+          <input type="text" id="newProjectTitle" required placeholder="e.g. St. Anthony's College Student Portal UI" class="w-full px-3.5 py-2.5 rounded-sm bg-alabaster border border-borderBeige text-xs text-inkPrimary focus:outline-none focus:border-amberGold" />
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label class="block text-xs font-medium text-white/90 mb-1.5">Category *</label>
-            <select id="newProjectCategory" class="w-full px-3.5 py-2.5 rounded-sm bg-charcoalDeep border border-white/10 text-xs text-white focus:outline-none focus:border-goldAccent">
-              <option value="UI / UX">UI / UX</option>
+            <label class="block text-xs font-semibold text-inkPrimary mb-1.5">Category *</label>
+            <select id="newProjectCategory" class="w-full px-3.5 py-2.5 rounded-sm bg-alabaster border border-borderBeige text-xs text-inkPrimary focus:outline-none focus:border-amberGold">
+              <option value="UI/UX">UI/UX</option>
               <option value="WEB DEVELOPMENT">WEB DEVELOPMENT</option>
               <option value="WEB RESEARCH">WEB RESEARCH</option>
-              <option value="CAPSTONE">CAPSTONE</option>
+              <option value="DOCUMENTATION">DOCUMENTATION</option>
             </select>
           </div>
           <div>
-            <label class="block text-xs font-medium text-white/90 mb-1.5">Live / Repo Link (Optional)</label>
-            <input type="url" id="newProjectLink" placeholder="https://github.com/..." class="w-full px-3.5 py-2.5 rounded-sm bg-charcoalDeep border border-white/10 text-xs text-white focus:outline-none focus:border-goldAccent" />
+            <label class="block text-xs font-semibold text-inkPrimary mb-1.5">Project URL (Optional)</label>
+            <input type="url" id="newProjectLink" placeholder="https://github.com/..." class="w-full px-3.5 py-2.5 rounded-sm bg-alabaster border border-borderBeige text-xs text-inkPrimary focus:outline-none focus:border-amberGold" />
           </div>
         </div>
 
         <div>
-          <label class="block text-xs font-medium text-white/90 mb-1.5">Description *</label>
-          <textarea id="newProjectDesc" rows="3" required placeholder="Describe your design goals, tech stack, and user experience highlights..." class="w-full px-3.5 py-2.5 rounded-sm bg-charcoalDeep border border-white/10 text-xs text-white focus:outline-none focus:border-goldAccent resize-none"></textarea>
+          <label class="block text-xs font-semibold text-inkPrimary mb-1.5">Description *</label>
+          <textarea id="newProjectDesc" rows="3" required placeholder="Describe your design system, features, and technologies used..." class="w-full px-3.5 py-2.5 rounded-sm bg-alabaster border border-borderBeige text-xs text-inkPrimary focus:outline-none focus:border-amberGold resize-none"></textarea>
         </div>
 
         <div class="pt-2 flex items-center justify-end gap-3">
-          <button type="button" onclick="closeUploadProjectModal()" class="px-4 py-2 text-xs text-mutedText hover:text-white cursor-pointer">
+          <button type="button" onclick="closeUploadProjectModal()" class="px-4 py-2 text-xs font-medium text-bodySecondary hover:text-inkPrimary cursor-pointer">
             Cancel
           </button>
-          <button type="submit" class="btn-gold-outline !py-2.5 !px-6 cursor-pointer">
+          <button type="submit" class="btn-gold-solid rounded-sm cursor-pointer">
             Save Project
           </button>
         </div>
@@ -788,12 +943,12 @@
     </div>
   </div>
 
-  <!-- 2. PORTFOLIO PROJECT LIGHTBOX MODAL -->
-  <div id="projectLightboxModal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-cardSurface text-white rounded-sm max-w-2xl w-full border border-white/10 shadow-2xl overflow-hidden">
-      <div class="bg-charcoalDeep px-6 py-4 flex items-center justify-between border-b border-white/10">
-        <span id="lightboxProjCategory" class="text-xs font-semibold text-goldAccent uppercase tracking-wider">UI / UX</span>
-        <button onclick="closeProjectLightbox()" class="text-mutedText hover:text-white cursor-pointer">
+  <!-- 2. PORTFOLIO PROJECT DETAIL LIGHTBOX MODAL -->
+  <div id="projectLightboxModal" class="fixed inset-0 z-50 hidden bg-inkPrimary/55 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-cardWhite border border-borderBeige text-inkPrimary rounded-sm max-w-2xl w-full shadow-2xl overflow-hidden">
+      <div class="bg-warmStone px-6 py-4 flex items-center justify-between border-b border-borderBeige">
+        <span id="lightboxProjCategory" class="text-xs font-bold text-amberGold uppercase tracking-wider">UI/UX</span>
+        <button onclick="closeProjectLightbox()" class="text-bodySecondary hover:text-inkPrimary cursor-pointer">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
           </svg>
@@ -805,16 +960,16 @@
     </div>
   </div>
 
-  <!-- 3. CERTIFICATE FULL-SCREEN MODAL -->
-  <div id="certFullModal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-cardSurface text-white rounded-sm max-w-3xl w-full border border-white/10 shadow-2xl overflow-hidden my-6">
-      <div class="bg-charcoalDeep px-6 py-4 flex flex-wrap items-center justify-between gap-3 border-b border-white/10">
-        <span class="text-xs font-semibold text-goldAccent uppercase tracking-wider">Verified Credential — St. Anthony’s College</span>
+  <!-- 3. CERTIFICATE HIGH-RESOLUTION LIGHTBOX MODAL -->
+  <div id="certFullModal" class="fixed inset-0 z-50 hidden bg-inkPrimary/55 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-cardWhite border border-borderBeige text-inkPrimary rounded-sm max-w-3xl w-full shadow-2xl overflow-hidden my-6">
+      <div class="bg-warmStone px-6 py-4 flex flex-wrap items-center justify-between gap-3 border-b border-borderBeige">
+        <span class="text-xs font-bold text-amberGold uppercase tracking-wider">Verified Credential — St. Anthony’s College</span>
         <div class="flex items-center gap-3">
-          <button onclick="triggerCertScanUpload()" class="border border-goldAccent/70 text-goldAccent hover:bg-goldAccent hover:text-charcoalDeep text-[11px] font-medium px-3 py-1.5 transition-colors cursor-pointer">
+          <button onclick="triggerCertScanUpload()" class="border border-amberGold text-amberGold hover:bg-amberGold hover:text-white text-[11px] font-semibold px-3 py-1.5 rounded-sm transition-colors cursor-pointer">
             Attach Original JPG/PNG Scan
           </button>
-          <button onclick="closeCertModal()" class="text-mutedText hover:text-white cursor-pointer">
+          <button onclick="closeCertModal()" class="text-bodySecondary hover:text-inkPrimary cursor-pointer">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
             </svg>
@@ -822,41 +977,9 @@
         </div>
       </div>
 
-      <div id="certFullModalBody" class="p-5 sm:p-8 bg-charcoalDeep">
+      <div id="certFullModalBody" class="p-5 sm:p-8 bg-alabaster">
         <!-- Full formatted certificate rendered dynamically -->
       </div>
-    </div>
-  </div>
-
-  <!-- 4. DIRECT MESSAGE MODAL -->
-  <div id="directMessageModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-cardSurface text-white rounded-sm max-w-md w-full border border-white/10 shadow-2xl overflow-hidden">
-      <div class="bg-charcoalDeep px-6 py-4 flex items-center justify-between border-b border-white/10">
-        <span class="text-xs font-semibold text-goldAccent uppercase tracking-wider">Send Direct Message</span>
-        <button onclick="closeDirectMessageModal()" class="text-mutedText hover:text-white cursor-pointer">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
-      </div>
-      <form onsubmit="handleDirectMessageSubmit(event)" class="p-6 space-y-4">
-        <div>
-          <label class="block text-xs font-medium text-white/90 mb-1">Your Name *</label>
-          <input type="text" required placeholder="Enter your name" class="w-full px-3.5 py-2.5 rounded-sm bg-charcoalDeep border border-white/10 text-xs text-white focus:outline-none focus:border-goldAccent" />
-        </div>
-        <div>
-          <label class="block text-xs font-medium text-white/90 mb-1">Your Email *</label>
-          <input type="email" required placeholder="you@example.com" class="w-full px-3.5 py-2.5 rounded-sm bg-charcoalDeep border border-white/10 text-xs text-white focus:outline-none focus:border-goldAccent" />
-        </div>
-        <div>
-          <label class="block text-xs font-medium text-white/90 mb-1">Message *</label>
-          <textarea rows="3" required placeholder="Write your inquiry for Jhon Kennith..." class="w-full px-3.5 py-2.5 rounded-sm bg-charcoalDeep border border-white/10 text-xs text-white focus:outline-none focus:border-goldAccent resize-none"></textarea>
-        </div>
-        <div class="pt-1 flex justify-end gap-3">
-          <button type="button" onclick="closeDirectMessageModal()" class="px-4 py-2 text-xs text-mutedText hover:text-white cursor-pointer">Cancel</button>
-          <button type="submit" class="btn-gold-outline !py-2.5 !px-6 cursor-pointer">Send Message</button>
-        </div>
-      </form>
     </div>
   </div>
 
@@ -868,9 +991,9 @@
     // 1. STORAGE KEYS & APPLICATION STATE
     // =========================================================================
     const STORAGE_KEYS = {
-      PORTRAIT: 'jk_dark_portfolio_portrait_v1',
-      PROJECTS: 'jk_dark_portfolio_projects_v1',
-      CERT_SCANS: 'jk_dark_portfolio_cert_scans_v1',
+      PORTRAIT: 'jk_light_portfolio_portrait_v1',
+      PROJECTS: 'jk_light_portfolio_projects_v1',
+      CERT_SCANS: 'jk_light_portfolio_cert_scans_v1',
     };
 
     let currentHeroSlide = 0;
@@ -878,100 +1001,98 @@
     let activeCertModalId = null;
     let customCertScans = {};
 
-    // 3 Hero Introduction Focus Slides (cycled via '← 1 →')
+    // 3 Curated Hero Introduction Slides (cycled via '← 1 →')
     const heroSlides = [
       {
         eyebrow: 'INTRODUCTION',
         headline: 'UI/UX Designer,<br />Full Stack Web Developer',
-        bio: 'I’m Jhon Kennith S. Blancia, an Information Technology student and aspiring UI/UX Designer & Full Stack Web Developer from St. Anthony’s College, San Jose de Buenavista, Antique, passionate about crafting intuitive interfaces and responsive web solutions.',
+        bio: 'I’m Jhon Kennith S. Blancia, an Information Technology student and UI/UX designer at St. Anthony’s College, San Jose de Buenavista, Antique, dedicated to crafting intuitive digital interfaces and responsive full-stack web applications.',
       },
       {
-        eyebrow: 'FRONTEND & DESIGN',
-        headline: 'Web Design &amp;<br />Frontend Specialist',
-        bio: 'Applying the core principles behind great web design—clean visual hierarchy, accessible typography, and responsive grid systems—to transform ideas into engaging digital products.',
+        eyebrow: 'UI/UX & VISUAL SYSTEMS',
+        headline: 'Clean Wireframes &amp;<br />Interactive Prototypes',
+        bio: 'Applying core visual design principles—clear typography, balanced whitespace, and accessible component hierarchies—to turn complex user workflows into effortless web experiences.',
       },
       {
-        eyebrow: 'SYSTEMS & CAPSTONE',
-        headline: 'IT Systems &amp;<br />Capstone Developer',
-        bio: 'Combining full-stack development with formal capstone documentation standards and structured presentation techniques to deliver reliable, stakeholder-ready software systems.',
+        eyebrow: 'CAPSTONE & ENGINEERING',
+        headline: 'Full Stack Solutions &amp;<br />Technical Documentation',
+        bio: 'Combining responsive frontend and backend web development with formal capstone presentation techniques and academic documentation standards.',
       },
     ];
 
-    // Default Portfolio Showcases (matching the 4-item asymmetric 3-column masonry layout)
+    // 5 Placeholder Project Cards matching the Asymmetric 3-Column Editorial Masonry Grid
+    // (2 stacked cards on left, 1 tall centerpiece card in middle, 2 stacked cards on right)
     const defaultProjects = [
       {
         id: 'proj-default-1',
-        title: 'Dark Studio Architectural UI',
-        category: 'UI / UX',
+        title: 'SAC Academic Dashboard UI System',
+        category: 'UI/UX',
         slotType: 'left-top',
         isSample: true,
         link: '',
-        description: 'Minimalist dark-mode spatial interface exploration focusing on dramatic lighting, subtle depth contrast, and distraction-free navigation.',
-        visualTheme: 'architecture',
+        description: 'Clean light-mode student dashboard interface featuring modular course cards, grade analytics, and responsive navigation wireframes.',
+        visualTheme: 'dashboard',
         imageDataUrl: null,
       },
       {
         id: 'proj-default-2',
-        title: 'Public Market Wayfinding & Branding System',
+        title: 'Antique Local Heritage & Tourism Portal',
         category: 'WEB DEVELOPMENT',
         slotType: 'center-tall',
         isSample: true,
         link: '',
-        description: 'High-contrast typographic identity and responsive web directory platform designed for rapid mobile readability and clean visual hierarchy.',
-        visualTheme: 'typography',
+        description: 'Full-stack responsive web application showcasing cultural landmarks and local destinations across San Jose de Buenavista, Antique.',
+        visualTheme: 'centerpiece',
         imageDataUrl: null,
       },
       {
         id: 'proj-default-3',
-        title: 'Geometric Grid & Wireframe Architecture',
+        title: 'User Journey & Information Architecture Study',
         category: 'WEB RESEARCH',
-        slotType: 'right-tall',
+        slotType: 'right-top',
         isSample: true,
         link: '',
-        description: 'Structural UX audit and modular component grid system engineered for scalable multi-device web applications.',
-        visualTheme: 'geometry',
+        description: 'Comprehensive UX audit, persona mapping, and sitemap restructuring aimed at reducing task completion time for student portals.',
+        visualTheme: 'research',
         imageDataUrl: null,
       },
       {
         id: 'proj-default-4',
-        title: 'Capstone Documentation & Presentation Suite',
-        category: 'CAPSTONE',
+        title: 'E-Commerce Mobile Checkout Flow',
+        category: 'UI/UX',
         slotType: 'left-bottom',
         isSample: true,
         link: '',
-        description: 'Interactive capstone project dashboard and presentation workflow modeled after St. Anthony’s College IT department documentation standards.',
-        visualTheme: 'spark',
+        description: 'Streamlined 3-step mobile checkout prototype emphasizing legible microcopy, clear form validation, and warm amber CTAs.',
+        visualTheme: 'mobile',
+        imageDataUrl: null,
+      },
+      {
+        id: 'proj-default-5',
+        title: 'Capstone System Requirements & SRS Blueprint',
+        category: 'DOCUMENTATION',
+        slotType: 'right-bottom',
+        isSample: true,
+        link: '',
+        description: 'Structured software requirements specification, ERD diagrams, and presentation slide deck following St. Anthony’s College ITE standards.',
+        visualTheme: 'docs',
         imageDataUrl: null,
       },
     ];
 
     let projects = [];
 
-    // 3 Verified St. Anthony's College Certificates
+    // 3 Verified 2025 Certificates from St. Anthony's College
     const certificatesData = {
-      'cert-capstone': {
-        id: 'cert-capstone',
-        dateBadge: '15 Nov 2025',
-        fullDate: '15th Day of November 2025',
-        title: 'Capstone Project Presentation Techniques & Documentation Standards',
-        recipient: 'JHON KENNITH S. BLANCIA',
-        venue: 'St. Anthony’s College Audio Visual Room',
-        location: 'San Jose de Buenavista, Antique',
-        style: 'blue-wave',
-        signatories: [
-          { name: 'ODETTE MAE E. SANTOS, LPT', role: 'ITE 101 Instructor' },
-          { name: 'ANA MARGARITA D. SITCHON, MIT', role: 'Dean, Information Technology Department' },
-        ],
-      },
       'cert-webdesign': {
         id: 'cert-webdesign',
-        dateBadge: '30 Sep 2025',
+        dateBadge: 'September 30, 2025',
         fullDate: '30th Day of September 2025',
         title: 'Design Like a Pro: The Core Principles Behind Great Web Design',
         recipient: 'Jhon Kennith Blancia',
         venue: 'St. Anthony’s College Audio Visual Room',
         location: 'San Jose de Buenavista, Antique',
-        style: 'blue-geometric',
+        style: 'geometric-blue',
         signatories: [
           { name: 'ODETTE MAE E. SANTOS, LPT', role: 'ITE101 Instructor' },
           { name: 'ANA MARGARITA D. SITCHON, MIT', role: 'Dean, Information Technology Department' },
@@ -979,13 +1100,27 @@
       },
       'cert-interview': {
         id: 'cert-interview',
-        dateBadge: '14 Nov 2025',
+        dateBadge: 'November 14, 2025',
         fullDate: '14th Day of November 2025',
         title: 'Mock Interview Workshop',
         recipient: 'JHON KENNITH S. BLANCIA',
         venue: 'St. Anthony’s College Audio Visual Room',
         location: 'San Jose de Buenavista, Antique',
-        style: 'gold-maroon',
+        style: 'crimson-gold',
+        signatories: [
+          { name: 'ODETTE MAE E. SANTOS, LPT', role: 'ITE 101 Instructor' },
+          { name: 'ANA MARGARITA D. SITCHON, MIT', role: 'Dean, Information Technology Department' },
+        ],
+      },
+      'cert-capstone': {
+        id: 'cert-capstone',
+        dateBadge: 'November 15, 2025',
+        fullDate: '15th Day of November 2025',
+        title: 'Capstone Project Presentation Techniques & Documentation Standards',
+        recipient: 'JHON KENNITH S. BLANCIA',
+        venue: 'St. Anthony’s College Audio Visual Room',
+        location: 'San Jose de Buenavista, Antique',
+        style: 'wave-blue',
         signatories: [
           { name: 'ODETTE MAE E. SANTOS, LPT', role: 'ITE 101 Instructor' },
           { name: 'ANA MARGARITA D. SITCHON, MIT', role: 'Dean, Information Technology Department' },
@@ -1024,50 +1159,39 @@
     });
 
     // =========================================================================
-    // 3. CLIENT-SIDE WHITE BACKGROUND REMOVAL (EDGE-CONNECTED BFS + FEATHER)
+    // 3. AUTOMATIC WHITE BACKGROUND REMOVAL (EDGE-CONNECTED BFS + FEATHERING)
     // =========================================================================
     function triggerProfileUpload() {
       document.getElementById('profilePhotoInput').click();
     }
 
     document.getElementById('profilePhotoInput').addEventListener('change', (e) => {
-      const file = e.target.files && e.target.files[0];
+      const file = e.target.files[0];
       if (!file) return;
-
-      showToast('Removing outer white background from your portrait...');
 
       const reader = new FileReader();
       reader.onload = function (ev) {
         const img = new Image();
         img.onload = function () {
+          const transparentPngDataUrl = removeWhiteBackgroundEdgeConnected(img);
+          applyHeroCutout(transparentPngDataUrl);
           try {
-            const transparentPng = removeWhiteBackgroundEdgeFloodFill(img);
-            applyHeroCutout(transparentPng);
-            try {
-              localStorage.setItem(STORAGE_KEYS.PORTRAIT, transparentPng);
-            } catch (storageErr) {
-              console.warn('Portrait kept in active session memory.');
-            }
-            showToast('White background removed! Portrait placed cleanly over #2E2E30.');
+            localStorage.setItem(STORAGE_KEYS.PORTRAIT, transparentPngDataUrl);
           } catch (err) {
-            console.error(err);
-            showToast('Unable to process image. Please select a valid JPG or PNG.');
+            // Ignore storage quota if photo is very large
           }
+          showToast('White background automatically removed from your portrait!');
         };
         img.src = ev.target.result;
       };
       reader.readAsDataURL(file);
-      e.target.value = '';
     });
 
-    /**
-     * Removes ONLY outer white background connected to the top, left, and right
-     * image borders so inner white regions (white collared dress shirt) stay untouched.
-     */
-    function removeWhiteBackgroundEdgeFloodFill(image) {
+    function removeWhiteBackgroundEdgeConnected(img) {
       const maxDim = 920;
-      let width = image.width;
-      let height = image.height;
+      let width = img.naturalWidth || img.width;
+      let height = img.naturalHeight || img.height;
+
       if (width > maxDim || height > maxDim) {
         const scale = maxDim / Math.max(width, height);
         width = Math.round(width * scale);
@@ -1078,44 +1202,67 @@
       canvas.width = width;
       canvas.height = height;
       const ctx = canvas.getContext('2d');
-      ctx.drawImage(image, 0, 0, width, height);
+      ctx.drawImage(img, 0, 0, width, height);
 
-      const imgData = ctx.getImageData(0, 0, width, height);
-      const data = imgData.data;
+      const imageData = ctx.getImageData(0, 0, width, height);
+      const data = imageData.data;
       const total = width * height;
 
-      const bgMask = new Uint8Array(total);
-      const queue = new Int32Array(total);
-      let head = 0;
-      let tail = 0;
+      // Sample edge pixels to detect studio white background tone
+      let rSum = 0, gSum = 0, bSum = 0, sampleCount = 0;
+      const samplePts = [
+        [2, 2], [width - 3, 2], [Math.floor(width / 2), 2],
+        [2, Math.floor(height / 3)], [width - 3, Math.floor(height / 3)],
+      ];
+      for (const [sx, sy] of samplePts) {
+        if (sx >= 0 && sx < width && sy >= 0 && sy < height) {
+          const i = (sy * width + sx) * 4;
+          rSum += data[i];
+          gSum += data[i + 1];
+          bSum += data[i + 2];
+          sampleCount++;
+        }
+      }
+      const bgR = sampleCount ? rSum / sampleCount : 248;
+      const bgG = sampleCount ? gSum / sampleCount : 248;
+      const bgB = sampleCount ? bSum / sampleCount : 248;
 
-      const isOuterWhite = (idx) => {
+      function isOuterBackground(idx) {
         const p = idx * 4;
         const r = data[p];
         const g = data[p + 1];
         const b = data[p + 2];
+        const dist = Math.sqrt((r - bgR) ** 2 + (g - bgG) ** 2 + (b - bgB) ** 2);
         const maxC = Math.max(r, g, b);
         const minC = Math.min(r, g, b);
-        return r > 226 && g > 226 && b > 226 && (maxC - minC) < 25;
-      };
+        const saturation = maxC - minC;
+        return (dist < 48 && saturation < 28) || (r > 236 && g > 236 && b > 236 && saturation < 20);
+      }
 
-      // Seed top edge, left edge, and right edge
+      // Edge-connected BFS flood fill so inner white shirt collar remains untouched
+      const visited = new Uint8Array(total);
+      const bgMask = new Uint8Array(total);
+      const queue = new Int32Array(total);
+      let head = 0, tail = 0;
+
       for (let x = 0; x < width; x++) {
-        if (isOuterWhite(x) && !bgMask[x]) {
-          bgMask[x] = 1;
-          queue[tail++] = x;
+        const top = x;
+        const bot = (height - 1) * width + x;
+        if (!visited[top] && isOuterBackground(top)) {
+          visited[top] = 1; bgMask[top] = 1; queue[tail++] = top;
+        }
+        if (!visited[bot] && isOuterBackground(bot)) {
+          visited[bot] = 1; bgMask[bot] = 1; queue[tail++] = bot;
         }
       }
       for (let y = 0; y < height; y++) {
-        const l = y * width;
-        const r = y * width + (width - 1);
-        if (isOuterWhite(l) && !bgMask[l]) {
-          bgMask[l] = 1;
-          queue[tail++] = l;
+        const left = y * width;
+        const right = y * width + (width - 1);
+        if (!visited[left] && isOuterBackground(left)) {
+          visited[left] = 1; bgMask[left] = 1; queue[tail++] = left;
         }
-        if (isOuterWhite(r) && !bgMask[r]) {
-          bgMask[r] = 1;
-          queue[tail++] = r;
+        if (!visited[right] && isOuterBackground(right)) {
+          visited[right] = 1; bgMask[right] = 1; queue[tail++] = right;
         }
       }
 
@@ -1126,35 +1273,23 @@
 
         if (cx > 0) {
           const n = curr - 1;
-          if (!bgMask[n] && isOuterWhite(n)) {
-            bgMask[n] = 1;
-            queue[tail++] = n;
-          }
+          if (!visited[n] && isOuterBackground(n)) { visited[n] = 1; bgMask[n] = 1; queue[tail++] = n; }
         }
         if (cx < width - 1) {
           const n = curr + 1;
-          if (!bgMask[n] && isOuterWhite(n)) {
-            bgMask[n] = 1;
-            queue[tail++] = n;
-          }
+          if (!visited[n] && isOuterBackground(n)) { visited[n] = 1; bgMask[n] = 1; queue[tail++] = n; }
         }
         if (cy > 0) {
           const n = curr - width;
-          if (!bgMask[n] && isOuterWhite(n)) {
-            bgMask[n] = 1;
-            queue[tail++] = n;
-          }
+          if (!visited[n] && isOuterBackground(n)) { visited[n] = 1; bgMask[n] = 1; queue[tail++] = n; }
         }
         if (cy < height - 1) {
           const n = curr + width;
-          if (!bgMask[n] && isOuterWhite(n)) {
-            bgMask[n] = 1;
-            queue[tail++] = n;
-          }
+          if (!visited[n] && isOuterBackground(n)) { visited[n] = 1; bgMask[n] = 1; queue[tail++] = n; }
         }
       }
 
-      // Apply full transparency to background and anti-aliased edge feathering along boundary
+      // Anti-aliased edge feathering along silhouette boundary
       for (let y = 0; y < height; y++) {
         for (let x = 0; x < width; x++) {
           const idx = y * width + x;
@@ -1162,71 +1297,81 @@
           if (bgMask[idx] === 1) {
             data[p + 3] = 0;
           } else {
-            let adjBg = 0;
-            if (x > 0 && bgMask[idx - 1]) adjBg++;
-            if (x < width - 1 && bgMask[idx + 1]) adjBg++;
-            if (y > 0 && bgMask[idx - width]) adjBg++;
-            if (y < height - 1 && bgMask[idx + width]) adjBg++;
-
-            if (adjBg > 0) {
-              const lum = (data[p] + data[p + 1] + data[p + 2]) / 3;
-              if (lum > 205) {
-                data[p + 3] = Math.max(35, Math.round(255 * (1 - adjBg * 0.2)));
+            let bgNeighbors = 0;
+            for (let dy = -1; dy <= 1; dy++) {
+              for (let dx = -1; dx <= 1; dx++) {
+                if (dx === 0 && dy === 0) continue;
+                const nx = x + dx, ny = y + dy;
+                if (nx >= 0 && nx < width && ny >= 0 && ny < height) {
+                  if (bgMask[ny * width + nx] === 1) bgNeighbors++;
+                }
               }
+            }
+            if (bgNeighbors > 0) {
+              const alphaFactor = Math.max(0.25, 1 - bgNeighbors * 0.11);
+              data[p + 3] = Math.round(data[p + 3] * alphaFactor);
             }
           }
         }
       }
 
-      ctx.putImageData(imgData, 0, 0);
+      ctx.putImageData(imageData, 0, 0);
       return canvas.toDataURL('image/png');
     }
 
     function applyHeroCutout(dataUrl) {
-      const img = document.getElementById('heroCutoutImg');
-      const placeholder = document.getElementById('heroPlaceholderSvg');
-      img.src = dataUrl;
-      img.classList.remove('hidden');
-      placeholder.classList.add('hidden');
-      document.getElementById('uploadHeroBtnText').textContent = 'Replace Profile Photo';
+      const cutoutImg = document.getElementById('heroCutoutImg');
+      const placeholderSvg = document.getElementById('heroPlaceholderSvg');
+      const btnText = document.getElementById('uploadHeroBtnText');
+
+      cutoutImg.src = dataUrl;
+      cutoutImg.classList.remove('hidden');
+      placeholderSvg.classList.add('hidden');
+      if (btnText) {
+        btnText.textContent = 'Change Profile Photo (Auto Removes White BG)';
+      }
     }
 
     // =========================================================================
-    // 4. HERO SLIDER CONTROLS ('← 1 →')
+    // 4. HERO SLIDER & NAVIGATION CONTROLS
     // =========================================================================
-    function updateHeroSlide() {
+    function updateHeroSlideUI() {
       const slide = heroSlides[currentHeroSlide];
       const container = document.getElementById('heroSlideContent');
       container.classList.remove('animate-fade-slide');
-      void container.offsetWidth; // trigger reflow
+      void container.offsetWidth;
       container.classList.add('animate-fade-slide');
 
       document.getElementById('heroSlideEyebrow').textContent = slide.eyebrow;
       document.getElementById('heroSlideHeadline').innerHTML = slide.headline;
       document.getElementById('heroSlideBio').textContent = slide.bio;
-      document.getElementById('heroSlideCounter').textContent = String(currentHeroSlide + 1);
+      document.getElementById('heroSlideCounter').textContent = `${currentHeroSlide + 1}`;
     }
 
     function prevHeroSlide() {
       currentHeroSlide = (currentHeroSlide - 1 + heroSlides.length) % heroSlides.length;
-      updateHeroSlide();
+      updateHeroSlideUI();
     }
 
     function nextHeroSlide() {
       currentHeroSlide = (currentHeroSlide + 1) % heroSlides.length;
-      updateHeroSlide();
+      updateHeroSlideUI();
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
     }
 
     // =========================================================================
-    // 5. PORTFOLIO FILTERING, ASYMMETRIC MASONRY GRID & UPLOADER
+    // 5. PORTFOLIO MASONRY GRID (2 LEFT, 1 TALL CENTER, 2 RIGHT) & UPLOADER
     // =========================================================================
     function setPortfolioFilter(category) {
       activeFilter = category;
-      document.querySelectorAll('#portfolioFilterTabs .filter-tab').forEach((btn) => {
-        if (btn.dataset.filter === category) {
-          btn.classList.add('active');
+      document.querySelectorAll('.filter-tab').forEach((tab) => {
+        if (tab.dataset.filter === category) {
+          tab.classList.add('active');
         } else {
-          btn.classList.remove('active');
+          tab.classList.remove('active');
         }
       });
       renderPortfolioGrid();
@@ -1234,105 +1379,94 @@
 
     function renderPortfolioGrid() {
       const grid = document.getElementById('portfolioMasonryGrid');
-      const filtered =
-        activeFilter === 'ALL'
-          ? projects
-          : projects.filter((p) => p.category.toUpperCase() === activeFilter.toUpperCase());
-
-      // Update metric counter in Services section
+      const customCount = projects.filter((p) => !p.isSample).length;
       const metricEl = document.getElementById('portfolioMetricCount');
       if (metricEl) {
-        const count = Math.max(12, projects.length);
-        metricEl.textContent = `${count} +`;
+        metricEl.textContent = `${15 + customCount}+`;
       }
+
+      const filtered = activeFilter === 'ALL'
+        ? projects
+        : projects.filter((p) => p.category === activeFilter);
 
       if (filtered.length === 0) {
         grid.innerHTML = `
-          <div class="col-span-12 bg-cardSurface border border-white/10 rounded-sm p-12 text-center">
-            <p class="text-sm text-white font-medium">No projects in "${escapeHtml(activeFilter)}" yet.</p>
-            <p class="text-xs text-mutedText mt-1 mb-5">Upload your recent project screenshot and details to showcase it here.</p>
-            <button onclick="openUploadProjectModal()" class="btn-gold-outline cursor-pointer">+ Upload Recent Project</button>
+          <div class="col-span-12 bg-cardWhite border border-borderBeige rounded-sm p-12 text-center shadow-softCard">
+            <p class="text-sm font-medium text-bodySecondary mb-4">No projects in "${escapeHtml(activeFilter)}" yet.</p>
+            <button onclick="openUploadProjectModal()" class="btn-gold-outline cursor-pointer">+ Upload Project to ${escapeHtml(activeFilter)}</button>
           </div>
         `;
         return;
       }
 
-      // When showing ALL and >= 4 items, render the exact asymmetric 3-column masonry layout from the template
-      if (activeFilter === 'ALL' && filtered.length >= 4) {
-        const p0 = filtered[0];
-        const p1 = filtered[1];
-        const p2 = filtered[2];
-        const p3 = filtered[3];
-        const extra = filtered.slice(4);
+      // When viewing ALL and >= 5 items exist, render the signature 3-column editorial masonry layout:
+      // Left Column: 2 stacked cards | Center Column: 1 tall centerpiece card | Right Column: 2 stacked cards
+      if (activeFilter === 'ALL' && filtered.length >= 5) {
+        const leftTop = filtered.find((p) => p.slotType === 'left-top') || filtered[0];
+        const centerTall = filtered.find((p) => p.slotType === 'center-tall') || filtered[1];
+        const rightTop = filtered.find((p) => p.slotType === 'right-top') || filtered[2];
+        const leftBottom = filtered.find((p) => p.slotType === 'left-bottom') || filtered[3];
+        const rightBottom = filtered.find((p) => p.slotType === 'right-bottom') || filtered[4];
 
-        grid.innerHTML = `
-          <!-- Left Column (Cols 1-3): 2 Stacked Square/Landscape Cards -->
-          <div class="md:col-span-3 flex flex-col gap-6">
-            ${renderPortfolioCardHtml(p0, 'h-[210px]')}
-            ${renderPortfolioCardHtml(p3, 'h-[210px]')}
+        const coreIds = new Set([leftTop.id, centerTall.id, rightTop.id, leftBottom.id, rightBottom.id]);
+        const extraProjects = filtered.filter((p) => !coreIds.has(p.id));
+
+        let html = `
+          <!-- Left Column: 2 Stacked Cards -->
+          <div class="md:col-span-4 flex flex-col gap-6">
+            ${renderPortfolioCardHtml(leftTop, 'h-[250px]')}
+            ${renderPortfolioCardHtml(leftBottom, 'h-[250px]')}
           </div>
 
-          <!-- Center Column (Cols 4-9): Tall Featured Card Spanning 2 Rows -->
-          <div class="md:col-span-6">
-            ${renderPortfolioCardHtml(p1, 'h-[320px] md:h-[444px]')}
+          <!-- Center Column: 1 Tall Centerpiece Card -->
+          <div class="md:col-span-4">
+            ${renderPortfolioCardHtml(centerTall, 'h-[340px] md:h-[524px]')}
           </div>
 
-          <!-- Right Column (Cols 10-12): Tall Vertical Card -->
-          <div class="md:col-span-3">
-            ${renderPortfolioCardHtml(p2, 'h-[320px] md:h-[444px]')}
+          <!-- Right Column: 2 Stacked Cards -->
+          <div class="md:col-span-4 flex flex-col gap-6">
+            ${renderPortfolioCardHtml(rightTop, 'h-[250px]')}
+            ${renderPortfolioCardHtml(rightBottom, 'h-[250px]')}
           </div>
-
-          ${
-            extra.length > 0
-              ? extra
-                  .map(
-                    (item) => `
-                    <div class="md:col-span-4">
-                      ${renderPortfolioCardHtml(item, 'h-[240px]')}
-                    </div>
-                  `
-                  )
-                  .join('')
-              : ''
-          }
         `;
+
+        if (extraProjects.length > 0) {
+          html += extraProjects
+            .map((proj) => `<div class="md:col-span-4">${renderPortfolioCardHtml(proj, 'h-[260px]')}</div>`)
+            .join('');
+        }
+
+        grid.innerHTML = html;
       } else {
-        // Clean responsive grid for filtered views
         grid.innerHTML = filtered
-          .map(
-            (item) => `
-            <div class="md:col-span-4">
-              ${renderPortfolioCardHtml(item, 'h-[260px]')}
-            </div>
-          `
-          )
+          .map((proj) => `<div class="md:col-span-4">${renderPortfolioCardHtml(proj, 'h-[270px]')}</div>`)
           .join('');
       }
     }
 
     function renderPortfolioCardHtml(proj, heightClass) {
       return `
-        <div onclick="openProjectLightbox('${proj.id}')" class="relative ${heightClass} w-full bg-cardSurface rounded-sm overflow-hidden border border-white/[0.04] hover:border-goldAccent/60 transition-all cursor-pointer group">
+        <div onclick="openProjectLightbox('${proj.id}')" class="bg-cardWhite border border-borderBeige relative ${heightClass} w-full rounded-sm overflow-hidden shadow-softCard hover:shadow-softHover hover:border-amberGold/60 transition-all cursor-pointer group">
           ${
             proj.imageDataUrl
               ? `<img src="${proj.imageDataUrl}" alt="${escapeHtml(proj.title)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />`
-              : getDarkShowcaseArt(proj.visualTheme, proj.title)
+              : getLightShowcaseArt(proj.visualTheme, proj.title)
           }
 
-          <!-- Hover Overlay with Category, Title & Quick Actions -->
-          <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-5 flex flex-col justify-end">
-            <span class="text-[10px] font-semibold uppercase tracking-[2px] text-goldAccent">
+          <!-- Adaptive Theme Hover Reveal Overlay -->
+          <div style="background: var(--overlay-grad);" class="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-5 flex flex-col justify-end">
+            <span class="text-[10px] font-bold uppercase tracking-[2px] text-amberGold">
               ${escapeHtml(proj.category)}
             </span>
-            <h3 class="text-sm sm:text-base font-semibold text-white mt-1 leading-snug">
+            <h3 class="text-sm sm:text-base font-bold text-inkPrimary mt-1 leading-snug">
               ${escapeHtml(proj.title)}
             </h3>
-            <div class="flex items-center justify-between mt-3 pt-2 border-t border-white/10">
-              <span class="text-[11px] text-goldAccent font-medium">Inspect Project &gt;</span>
+            <div class="flex items-center justify-between mt-3 pt-2.5 border-t border-borderBeige">
+              <span class="text-[11px] text-amberGold font-semibold">Inspect Project →</span>
               ${
                 !proj.isSample
-                  ? `<button onclick="event.stopPropagation(); deleteProject('${proj.id}')" class="text-[11px] text-red-400 hover:underline">Remove</button>`
-                  : `<span class="text-[10px] text-mutedText">Ready for Upload</span>`
+                  ? `<button onclick="event.stopPropagation(); deleteProject('${proj.id}')" class="text-[11px] font-medium text-red-500 hover:underline">Remove</button>`
+                  : `<span class="text-[10px] font-medium text-metaMuted">Sample Preview</span>`
               }
             </div>
           </div>
@@ -1340,58 +1474,106 @@
       `;
     }
 
-    function getDarkShowcaseArt(theme, title) {
-      if (theme === 'typography') {
+    function getLightShowcaseArt(theme, title) {
+      if (theme === 'centerpiece') {
         return `
-          <div class="w-full h-full bg-[#111112] flex flex-col items-center justify-center p-6 relative overflow-hidden select-none">
-            <div class="absolute inset-0 opacity-20" style="background: radial-gradient(circle at 30% 30%, #D89B48 0%, transparent 60%);"></div>
-            <div class="-rotate-12 text-center space-y-1">
-              <p class="text-3xl sm:text-5xl font-bold tracking-[0.2em] text-white/95 drop-shadow-[0_0_14px_rgba(255,255,255,0.45)]">UI / UX</p>
-              <p class="text-3xl sm:text-5xl font-bold tracking-[0.18em] text-white/90 drop-shadow-[0_0_14px_rgba(255,255,255,0.35)]">SYSTEMS</p>
+          <div class="w-full h-full bg-warmStone relative flex flex-col items-center justify-center p-7 text-center overflow-hidden">
+            <div class="absolute inset-4 border border-amberGold/30 pointer-events-none"></div>
+            <div class="w-16 h-16 rounded-full bg-cardWhite border border-borderBeige shadow-softCard flex items-center justify-center mb-4">
+              <span class="text-amberGold font-extrabold text-lg">JK<span class="text-inkPrimary">.</span></span>
             </div>
-            <span class="absolute bottom-3 left-3 text-[10px] tracking-widest uppercase text-white/40">${escapeHtml(title)}</span>
+            <span class="text-[10px] font-semibold uppercase tracking-[2.5px] text-amberGold mb-2">FEATURED SHOWCASE</span>
+            <p class="text-lg sm:text-xl font-extrabold tracking-tight text-inkPrimary leading-snug max-w-[240px]">
+              ${escapeHtml(title)}
+            </p>
+            <div class="w-10 h-[2px] bg-amberGold my-4"></div>
+            <p class="text-[11px] text-bodySecondary max-w-[220px]">
+              Responsive Full Stack Architecture &amp; Editorial Visual System
+            </p>
           </div>
         `;
       }
-
-      if (theme === 'geometry') {
+      if (theme === 'dashboard') {
         return `
-          <div class="w-full h-full bg-[#151517] flex items-center justify-center relative overflow-hidden select-none">
-            <svg viewBox="0 0 200 320" class="w-full h-full opacity-75">
-              <polyline points="20,300 100,110 180,300" fill="none" stroke="#FFFFFF" stroke-width="1.2" opacity="0.55" />
-              <polyline points="35,300 100,145 165,300" fill="none" stroke="#D89B48" stroke-width="1.3" opacity="0.8" />
-              <polyline points="50,300 100,180 150,300" fill="none" stroke="#FFFFFF" stroke-width="1.1" opacity="0.45" />
-              <polyline points="65,300 100,215 135,300" fill="none" stroke="#FFFFFF" stroke-width="1" opacity="0.3" />
-              <polyline points="80,300 100,250 120,300" fill="none" stroke="#D89B48" stroke-width="1" opacity="0.5" />
-            </svg>
-          </div>
-        `;
-      }
-
-      if (theme === 'spark') {
-        return `
-          <div class="w-full h-full bg-[#141416] flex items-center justify-center relative overflow-hidden select-none">
-            <div class="w-36 h-16 rounded-full bg-gradient-to-r from-amber-500/40 via-goldAccent/70 to-transparent blur-md -rotate-25"></div>
-            <div class="w-16 h-16 rounded-full border border-white/25 flex items-center justify-center text-goldAccent text-xs font-semibold">
-              UI
+          <div style="background-color: var(--art-panel);" class="w-full h-full relative p-6 flex flex-col justify-between overflow-hidden">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-amberGold"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-borderBeige"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-borderBeige"></span>
+              </div>
+              <span class="text-[9px] font-bold uppercase tracking-widest text-amberGold bg-cardWhite px-2.5 py-1 rounded-sm border border-borderBeige">UI/UX SYSTEM</span>
             </div>
+            <div class="grid grid-cols-3 gap-2.5 my-3">
+              <div class="bg-cardWhite border border-borderBeige p-3 rounded-sm shadow-xs">
+                <div class="w-5 h-1.5 bg-amberGold rounded-full mb-2"></div>
+                <div class="w-full h-2 bg-warmStone rounded-full"></div>
+              </div>
+              <div class="bg-cardWhite border border-borderBeige p-3 rounded-sm shadow-xs">
+                <div class="w-5 h-1.5 bg-inkPrimary/40 rounded-full mb-2"></div>
+                <div class="w-full h-2 bg-warmStone rounded-full"></div>
+              </div>
+              <div class="bg-cardWhite border border-borderBeige p-3 rounded-sm shadow-xs">
+                <div class="w-5 h-1.5 bg-amberGold rounded-full mb-2"></div>
+                <div class="w-full h-2 bg-warmStone rounded-full"></div>
+              </div>
+            </div>
+            <p class="text-xs font-bold text-inkPrimary truncate">${escapeHtml(title)}</p>
           </div>
         `;
       }
-
-      // Default 'architecture'
+      if (theme === 'research') {
+        return `
+          <div style="background-color: var(--art-panel);" class="w-full h-full relative p-6 flex flex-col justify-between overflow-hidden">
+            <div class="flex justify-between items-center">
+              <span class="text-[9px] font-bold uppercase tracking-widest text-bodySecondary">UX ARCHITECTURE</span>
+              <span class="w-6 h-6 rounded-full bg-cardWhite border border-borderBeige flex items-center justify-center text-amberGold text-xs font-bold">01</span>
+            </div>
+            <div class="flex items-center justify-center gap-3 my-2">
+              <div class="px-3 py-2 bg-cardWhite border border-borderBeige rounded-sm text-[10px] font-semibold text-inkPrimary shadow-xs">Persona</div>
+              <span class="text-amberGold font-bold">→</span>
+              <div class="px-3 py-2 bg-cardWhite border border-amberGold/60 rounded-sm text-[10px] font-semibold text-amberGold shadow-xs">User Flow</div>
+              <span class="text-amberGold font-bold">→</span>
+              <div class="px-3 py-2 bg-cardWhite border border-borderBeige rounded-sm text-[10px] font-semibold text-inkPrimary shadow-xs">Wireframe</div>
+            </div>
+            <p class="text-xs font-bold text-inkPrimary truncate">${escapeHtml(title)}</p>
+          </div>
+        `;
+      }
+      if (theme === 'mobile') {
+        return `
+          <div class="w-full h-full bg-warmStone relative p-6 flex flex-col justify-between overflow-hidden">
+            <div class="flex justify-between items-center">
+              <span class="text-[9px] font-bold uppercase tracking-widest text-amberGold">PROTOTYPE</span>
+              <span class="text-[10px] font-medium text-metaMuted">3-Step Flow</span>
+            </div>
+            <div class="mx-auto w-36 bg-cardWhite border border-borderBeige rounded-t-md p-3 shadow-softCard">
+              <div class="w-8 h-1 bg-borderBeige rounded-full mx-auto mb-2.5"></div>
+              <div class="space-y-1.5">
+                <div class="h-2 w-3/4 bg-warmStone rounded"></div>
+                <div class="h-2 w-1/2 bg-warmStone rounded"></div>
+                <div class="h-5 w-full bg-amberGold/20 border border-amberGold/40 rounded-xs mt-2"></div>
+              </div>
+            </div>
+            <p class="text-xs font-bold text-inkPrimary truncate">${escapeHtml(title)}</p>
+          </div>
+        `;
+      }
       return `
-        <div class="w-full h-full bg-[#191B20] flex flex-col justify-between p-5 relative overflow-hidden select-none">
-          <div class="grid grid-cols-3 gap-2 h-2/3 opacity-75">
-            <div class="bg-[#23262E] border-t border-white/10"></div>
-            <div class="bg-[#282C35] border-t border-goldAccent/40"></div>
-            <div class="bg-[#23262E] border-t border-white/10"></div>
+        <div style="background-color: var(--art-panel);" class="w-full h-full relative p-6 flex flex-col justify-between overflow-hidden">
+          <div class="flex justify-between items-center">
+            <span class="text-[9px] font-bold uppercase tracking-widest text-amberGold">SRS &amp; CAPSTONE</span>
+            <span class="text-[10px] font-semibold text-bodySecondary">SAC IT Dept</span>
           </div>
-          <div class="space-y-1.5 pt-2">
-            <div class="h-1.5 w-full bg-white/10"></div>
-            <div class="h-1.5 w-4/5 bg-white/10"></div>
-            <div class="h-1.5 w-3/5 bg-goldAccent/40"></div>
+          <div class="bg-cardWhite border border-borderBeige p-4 rounded-sm shadow-xs space-y-2">
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-amberGold"></span>
+              <div class="h-2 w-28 bg-inkPrimary/75 rounded"></div>
+            </div>
+            <div class="h-1.5 w-full bg-warmStone rounded"></div>
+            <div class="h-1.5 w-5/6 bg-warmStone rounded"></div>
           </div>
+          <p class="text-xs font-bold text-inkPrimary truncate">${escapeHtml(title)}</p>
         </div>
       `;
     }
@@ -1411,57 +1593,60 @@
       const link = document.getElementById('newProjectLink').value.trim();
       const description = document.getElementById('newProjectDesc').value.trim();
       const fileInput = document.getElementById('newProjectImageInput');
-      const file = fileInput.files && fileInput.files[0];
 
-      const saveItem = (imageDataUrl) => {
-        const newItem = {
+      if (!title || !description) return;
+
+      const saveAndRender = (imageDataUrl) => {
+        const newProj = {
           id: 'proj-' + Date.now(),
           title,
           category,
+          slotType: null,
+          isSample: false,
           link,
           description,
-          isSample: false,
-          visualTheme: 'typography',
+          visualTheme: 'centerpiece',
           imageDataUrl: imageDataUrl || null,
         };
 
-        // Replace sample slots progressively or prepend so user's uploaded work takes center stage
-        const firstSampleIdx = projects.findIndex((p) => p.isSample);
-        if (firstSampleIdx !== -1) {
-          projects[firstSampleIdx] = newItem;
+        // Replace first remaining sample card so the masonry grid updates cleanly
+        const sampleIndex = projects.findIndex((p) => p.isSample);
+        if (sampleIndex !== -1) {
+          newProj.slotType = projects[sampleIndex].slotType;
+          projects[sampleIndex] = newProj;
         } else {
-          projects.unshift(newItem);
+          projects.unshift(newProj);
         }
 
         try {
           localStorage.setItem(STORAGE_KEYS.PROJECTS, JSON.stringify(projects));
-        } catch (err) {
-          console.warn('Project saved to active session memory.');
-        }
+        } catch (err) {}
 
-        setPortfolioFilter('ALL');
-        closeUploadProjectModal();
         e.target.reset();
-        showToast(`"${title}" added to My Masterpiece Collection!`);
+        closeUploadProjectModal();
+        renderPortfolioGrid();
+        showToast(`Added "${title}" to My Masterpiece Collection!`);
       };
 
-      if (file) {
+      if (fileInput.files && fileInput.files[0]) {
         const reader = new FileReader();
-        reader.onload = (ev) => saveItem(ev.target.result);
-        reader.readAsDataURL(file);
+        reader.onload = (ev) => saveAndRender(ev.target.result);
+        reader.readAsDataURL(fileInput.files[0]);
       } else {
-        saveItem(null);
+        saveAndRender(null);
       }
     }
 
     function deleteProject(id) {
       projects = projects.filter((p) => p.id !== id);
-      if (projects.length === 0) projects = [...defaultProjects];
+      if (projects.length === 0) {
+        projects = [...defaultProjects];
+      }
       try {
         localStorage.setItem(STORAGE_KEYS.PROJECTS, JSON.stringify(projects));
-      } catch (err) {}
+      } catch (e) {}
       renderPortfolioGrid();
-      showToast('Project removed.');
+      showToast('Project removed from collection.');
     }
 
     function openProjectLightbox(id) {
@@ -1470,24 +1655,24 @@
 
       document.getElementById('lightboxProjCategory').textContent = proj.category;
       document.getElementById('lightboxProjBody').innerHTML = `
-        <div class="rounded-sm overflow-hidden border border-white/10 aspect-[16/10] bg-charcoalDeep">
+        <div class="rounded-sm overflow-hidden border border-borderBeige aspect-[16/10] bg-warmStone">
           ${
             proj.imageDataUrl
               ? `<img src="${proj.imageDataUrl}" alt="${escapeHtml(proj.title)}" class="w-full h-full object-contain" />`
-              : getDarkShowcaseArt(proj.visualTheme, proj.title)
+              : getLightShowcaseArt(proj.visualTheme, proj.title)
           }
         </div>
         <div>
-          <h3 class="text-xl font-bold text-white">${escapeHtml(proj.title)}</h3>
-          <p class="text-xs sm:text-sm text-mutedText leading-relaxed mt-2">${escapeHtml(proj.description)}</p>
+          <h3 class="text-xl font-bold text-inkPrimary">${escapeHtml(proj.title)}</h3>
+          <p class="text-xs sm:text-sm text-bodySecondary leading-relaxed mt-2">${escapeHtml(proj.description)}</p>
         </div>
-        <div class="pt-2 flex flex-wrap items-center justify-between gap-3 border-t border-white/10">
+        <div class="pt-3 flex flex-wrap items-center justify-between gap-3 border-t border-borderBeige">
           ${
             proj.link
-              ? `<a href="${escapeHtml(proj.link)}" target="_blank" rel="noopener noreferrer" class="btn-gold-outline !py-2 !px-4">Open Project Link ↗</a>`
-              : `<button onclick="closeProjectLightbox(); openUploadProjectModal();" class="text-xs text-goldAccent hover:underline cursor-pointer">+ Replace with your own project upload</button>`
+              ? `<a href="${escapeHtml(proj.link)}" target="_blank" rel="noopener noreferrer" class="btn-gold-outline !py-2 !px-4">Open Project URL ↗</a>`
+              : `<button onclick="closeProjectLightbox(); openUploadProjectModal();" class="text-xs font-semibold text-amberGold hover:underline cursor-pointer">+ Upload your own project screenshot</button>`
           }
-          <button onclick="closeProjectLightbox()" class="text-xs text-mutedText hover:text-white cursor-pointer">Close</button>
+          <button onclick="closeProjectLightbox()" class="text-xs font-medium text-bodySecondary hover:text-inkPrimary cursor-pointer">Close</button>
         </div>
       `;
 
@@ -1499,240 +1684,64 @@
     }
 
     // =========================================================================
-    // 6. CERTIFICATES MINIATURE RENDERS & FULL-SCREEN MODAL
+    // 7. THEME SWITCHER, CLICK-TO-COPY CLIPBOARD & TOAST FEEDBACK
     // =========================================================================
-    function renderCertificateThumbnails() {
-      Object.values(certificatesData).forEach((cert) => {
-        const container = document.getElementById(`certThumb-${cert.id}`);
-        if (!container) return;
-        const scan = customCertScans[cert.id];
-        if (scan) {
-          container.innerHTML = `<img src="${scan}" alt="${escapeHtml(cert.title)}" class="w-full h-full object-cover" />`;
-        } else {
-          container.innerHTML = buildCertificateVectorHtml(cert, false);
-        }
-      });
-    }
-
-    function buildCertificateVectorHtml(cert, isFull) {
-      const pad = isFull ? 'p-6 sm:p-10 text-xs sm:text-sm' : 'p-2.5 text-[6px]';
-      const headingSize = isFull ? 'text-xl sm:text-3xl' : 'text-[10px]';
-      const recipientSize = isFull ? 'text-xl sm:text-3xl' : 'text-[10px]';
-
-      if (cert.style === 'blue-geometric') {
-        return `
-          <div class="w-full h-full bg-gradient-to-br from-[#F3F8FF] via-white to-[#E6F2FF] text-[#1E3A8A] relative flex flex-col items-center justify-between text-center ${pad} overflow-hidden select-none">
-            <div class="absolute -top-4 -right-4 w-24 h-8 bg-gradient-to-r from-[#0284C7] to-[#1D4ED8] rotate-25"></div>
-            <div class="absolute -bottom-4 -left-4 w-24 h-8 bg-gradient-to-r from-[#1D4ED8] to-[#0284C7] rotate-25"></div>
-            <div class="flex items-center gap-1.5 z-10">
-              <span class="w-5 h-5 sm:w-8 sm:h-8 rounded-full bg-amber-100 border border-amber-600 flex items-center justify-center font-bold text-amber-800 text-[5px] sm:text-[9px]">SAC</span>
-              <span class="w-5 h-5 sm:w-8 sm:h-8 rounded-full bg-red-800 border border-amber-400 flex items-center justify-center font-bold text-amber-200 text-[5px] sm:text-[9px]">IT</span>
-            </div>
-            <div class="z-10 my-auto space-y-1">
-              <p class="font-bold tracking-wide text-[#1E3A8A] ${headingSize}">CERTIFICATE OF PARTICIPATION</p>
-              <p class="uppercase tracking-widest text-slate-500 text-[5px] sm:text-[11px]">IS GIVEN TO</p>
-              <p class="font-serifCert italic font-bold text-slate-900 border-b border-[#1E3A8A]/40 px-3 ${recipientSize}">${escapeHtml(cert.recipient)}</p>
-              <p class="text-slate-600">For actively participating during the ITE Seminar on</p>
-              <p class="font-bold text-[#1E3A8A]">“${escapeHtml(cert.title)}”</p>
-              <p class="text-slate-500">Given this ${escapeHtml(cert.fullDate)} at St. Anthony’s College, San Jose, Antique</p>
-            </div>
-            <div class="z-10 w-full flex justify-around pt-1">
-              ${cert.signatories
-                .map(
-                  (s) => `
-                <div>
-                  <p class="font-bold text-[#1E3A8A]">${escapeHtml(s.name)}</p>
-                  <p class="text-slate-500 text-[5px] sm:text-[10px]">${escapeHtml(s.role)}</p>
-                </div>
-              `
-                )
-                .join('')}
-            </div>
-          </div>
-        `;
-      }
-
-      if (cert.style === 'gold-maroon') {
-        return `
-          <div class="w-full h-full bg-white text-[#7F1D1D] relative flex flex-col items-center justify-between text-center ${pad} overflow-hidden select-none">
-            <div class="absolute inset-1.5 border border-amber-500/70 pointer-events-none"></div>
-            <div class="absolute -bottom-4 -left-4 w-20 h-9 bg-gradient-to-tr from-[#7F1D1D] to-amber-500 -rotate-12 rounded-tr-full"></div>
-            <div class="absolute -bottom-4 -right-4 w-20 h-9 bg-gradient-to-tl from-[#7F1D1D] to-amber-500 rotate-12 rounded-tl-full"></div>
-            <div class="flex items-center gap-1.5 z-10">
-              <span class="w-5 h-5 sm:w-8 sm:h-8 rounded-full bg-amber-100 border border-amber-600 flex items-center justify-center font-bold text-amber-800 text-[5px] sm:text-[9px]">SAC</span>
-              <span class="w-5 h-5 sm:w-8 sm:h-8 rounded-full bg-red-900 border border-amber-400 flex items-center justify-center font-bold text-amber-200 text-[5px] sm:text-[9px]">IT</span>
-            </div>
-            <div class="z-10 my-auto space-y-1">
-              <p class="font-serifCert font-bold text-[#9A7B3E] ${headingSize}">CERTIFICATE OF PARTICIPATION</p>
-              <p class="uppercase tracking-widest text-neutral-500 text-[5px] sm:text-[11px]">IS GIVEN TO</p>
-              <p class="font-serifCert font-bold text-[#7F1D1D] border-b border-[#7F1D1D]/40 px-3 ${recipientSize}">${escapeHtml(cert.recipient)}</p>
-              <p class="text-neutral-600">For actively participating during the ITE Seminar on</p>
-              <p class="font-bold text-neutral-900">“${escapeHtml(cert.title)}”</p>
-              <p class="text-neutral-500">Given this ${escapeHtml(cert.fullDate)} at St. Anthony’s College, San Jose, Antique</p>
-            </div>
-            <div class="z-10 w-full flex justify-around pt-1">
-              ${cert.signatories
-                .map(
-                  (s) => `
-                <div>
-                  <p class="font-bold text-neutral-900">${escapeHtml(s.name)}</p>
-                  <p class="text-neutral-500 text-[5px] sm:text-[10px]">${escapeHtml(s.role)}</p>
-                </div>
-              `
-                )
-                .join('')}
-            </div>
-          </div>
-        `;
-      }
-
-      // 'blue-wave'
-      return `
-        <div class="w-full h-full bg-white text-[#1E3A8A] relative flex flex-col items-center justify-between text-center ${pad} overflow-hidden select-none">
-          <div class="absolute -top-6 -right-6 w-24 h-24 rounded-full bg-sky-400/15"></div>
-          <div class="absolute -bottom-6 -left-6 w-24 h-24 rounded-full bg-blue-600/15"></div>
-          <div class="flex items-center gap-1.5 z-10">
-            <span class="w-5 h-5 sm:w-8 sm:h-8 rounded-full bg-amber-100 border border-amber-600 flex items-center justify-center font-bold text-amber-800 text-[5px] sm:text-[9px]">SAC</span>
-            <span class="w-5 h-5 sm:w-8 sm:h-8 rounded-full bg-red-800 border border-amber-400 flex items-center justify-center font-bold text-amber-200 text-[5px] sm:text-[9px]">IT</span>
-            <div class="text-left leading-tight">
-              <p class="font-bold text-neutral-900">St. Anthony’s College</p>
-              <p class="text-slate-500 text-[4.5px] sm:text-[9px]">INFORMATION TECHNOLOGY DEPARTMENT</p>
-            </div>
-          </div>
-          <div class="z-10 my-auto space-y-1">
-            <p class="font-serifCert font-bold text-neutral-900 ${headingSize}">CERTIFICATE</p>
-            <p class="tracking-[0.2em] text-[#1D4ED8] font-semibold">OF PARTICIPATION</p>
-            <p class="font-serifCert font-bold text-[#1D4ED8] border-b border-[#1D4ED8]/30 px-3 ${recipientSize}">${escapeHtml(cert.recipient)}</p>
-            <p class="text-slate-600">For actively participating during the ITE Seminar on</p>
-            <p class="font-bold text-neutral-900">"${escapeHtml(cert.title)}"</p>
-            <p class="text-slate-500">Given this ${escapeHtml(cert.fullDate)} at St. Anthony’s College, San Jose, Antique</p>
-          </div>
-          <div class="z-10 w-full flex justify-around pt-1">
-            ${cert.signatories
-              .map(
-                (s) => `
-              <div>
-                <p class="font-bold text-[#1D4ED8]">${escapeHtml(s.name)}</p>
-                <p class="text-slate-500 text-[5px] sm:text-[10px]">${escapeHtml(s.role)}</p>
-              </div>
-            `
-              )
-              .join('')}
-          </div>
-        </div>
-      `;
-    }
-
-    function openCertModal(certId, autoPromptScan = false) {
-      activeCertModalId = certId;
-      const cert = certificatesData[certId];
-      if (!cert) return;
-
-      const scan = customCertScans[cert.id];
-      const body = document.getElementById('certFullModalBody');
-      body.innerHTML = `
-        <div class="rounded-sm overflow-hidden border border-white/15 bg-white aspect-[4/3]">
-          ${
-            scan
-              ? `<img src="${scan}" alt="${escapeHtml(cert.title)}" class="w-full h-full object-contain bg-white" />`
-              : buildCertificateVectorHtml(cert, true)
-          }
-        </div>
-        <div class="mt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-mutedText">
-          <div>
-            <p class="font-semibold text-white text-sm">${escapeHtml(cert.title)}</p>
-            <p class="mt-1">Awarded to <strong class="text-goldAccent">${escapeHtml(cert.recipient)}</strong> • ${escapeHtml(cert.fullDate)} • ${escapeHtml(cert.venue)}</p>
-          </div>
-          ${
-            scan
-              ? `<button onclick="resetCertScan('${cert.id}')" class="text-red-400 hover:underline shrink-0 cursor-pointer">Remove Attached Scan</button>`
-              : ''
-          }
-        </div>
-      `;
-
-      document.getElementById('certFullModal').classList.remove('hidden');
-      if (autoPromptScan) {
-        setTimeout(() => triggerCertScanUpload(), 150);
-      }
-    }
-
-    function closeCertModal() {
-      document.getElementById('certFullModal').classList.add('hidden');
-    }
-
-    function triggerCertScanUpload() {
-      if (!activeCertModalId) return;
-      document.getElementById('certScanInput').click();
-    }
-
-    document.getElementById('certScanInput').addEventListener('change', (e) => {
-      const file = e.target.files && e.target.files[0];
-      if (!file || !activeCertModalId) return;
-
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        customCertScans[activeCertModalId] = ev.target.result;
-        try {
-          localStorage.setItem(STORAGE_KEYS.CERT_SCANS, JSON.stringify(customCertScans));
-        } catch (err) {}
-        renderCertificateThumbnails();
-        openCertModal(activeCertModalId);
-        showToast('Certificate scan attached successfully!');
-      };
-      reader.readAsDataURL(file);
-      e.target.value = '';
-    });
-
-    function resetCertScan(certId) {
-      delete customCertScans[certId];
+    function toggleTheme() {
+      const root = document.documentElement;
+      const current = root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+      const next = current === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
       try {
-        localStorage.setItem(STORAGE_KEYS.CERT_SCANS, JSON.stringify(customCertScans));
-      } catch (err) {}
-      renderCertificateThumbnails();
-      openCertModal(certId);
+        localStorage.setItem('jk_portfolio_theme', next);
+      } catch (e) {}
+      showToast(`Switched to ${next === 'dark' ? 'Dark Mode' : 'Light Mode'}`);
     }
 
-    // =========================================================================
-    // 7. MODALS, NAVIGATION & TOAST HELPERS
-    // =========================================================================
-    function toggleMobileMenu() {
-      document.getElementById('mobileMenu').classList.toggle('hidden');
-    }
-
-    function openDirectMessageModal() {
-      document.getElementById('directMessageModal').classList.remove('hidden');
-    }
-
-    function closeDirectMessageModal() {
-      document.getElementById('directMessageModal').classList.add('hidden');
-    }
-
-    function handleDirectMessageSubmit(e) {
-      e.preventDefault();
-      e.target.reset();
-      closeDirectMessageModal();
-      showToast('Message sent! Jhon Kennith will get back to you shortly.');
+    function copyContactValue(value, label) {
+      try {
+        const tempInput = document.createElement('input');
+        tempInput.value = value;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        showToast(`${label} copied to clipboard: ${value}`);
+      } catch (err) {
+        showToast(`${label}: ${value}`);
+      }
     }
 
     let toastTimeout = null;
-    function showToast(message) {
+    function showToast(msg) {
       const banner = document.getElementById('toastBanner');
-      document.getElementById('toastText').textContent = message;
+      const text = document.getElementById('toastText');
+      text.textContent = msg;
       banner.classList.remove('hidden');
+
       if (toastTimeout) clearTimeout(toastTimeout);
       toastTimeout = setTimeout(() => {
         banner.classList.add('hidden');
-      }, 3800);
+      }, 3600);
     }
 
     function escapeHtml(str) {
+      if (!str) return '';
       return String(str)
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
     }
+
+    // Close modals on Escape key
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeUploadProjectModal();
+        closeProjectLightbox();
+        closeCertModal();
+      }
+    });
   </script>
 </body>
 </html>
