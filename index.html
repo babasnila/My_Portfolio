@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Jhon Kennith S. Blancia | UI/UX Design and Web Developer</title>
 
-  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <!-- Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -24,6 +24,7 @@
           fontFamily: {
             sans: ['Inter', 'system-ui', 'sans-serif'],
             display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
           },
           colors: {
             royal: {
@@ -63,13 +64,13 @@
   <div id="toast-container" aria-live="polite" class="fixed bottom-5 right-5 z-[100] flex flex-col gap-2.5 pointer-events-none"></div>
 
   <!-- ===================================================================== -->
-  <!-- 1. STICKY TOP NAVIGATION BAR                                          -->
+  <!-- 1. STICKY GLASSMORPHIC TOP NAVIGATION BAR                             -->
   <!-- ===================================================================== -->
   <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 transition-all">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-20 gap-4">
 
-        <!-- Left: Geometric JB Monogram + Brand Name & Role -->
+        <!-- Left: Royal Blue Rounded Square JB Monogram + Brand Name & Role -->
         <a href="#home" class="flex items-center gap-3 group shrink-0">
           <div class="w-11 h-11 rounded-xl bg-royal-600 group-hover:bg-royal-700 transition-all duration-200 flex items-center justify-center shadow-royal group-hover:scale-[1.03]">
             <svg class="w-6 h-6 text-white" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -81,7 +82,7 @@
           </div>
           <div class="leading-tight">
             <span class="block font-display font-extrabold text-slatex-900 text-sm sm:text-base tracking-tight">Jhon Kennith S. Blancia</span>
-            <span class="block text-[10px] sm:text-[11px] font-semibold tracking-wider text-royal-600 uppercase">UI/UX Design &amp; Web Developer</span>
+            <span class="block text-[10px] sm:text-[11px] font-semibold tracking-wider text-royal-600 uppercase">UI/UX DESIGN &amp; WEB DEVELOPER</span>
           </div>
         </a>
 
@@ -94,9 +95,9 @@
           <a href="#contact" class="nav-link hover:text-royal-600 transition-colors py-1">Contact</a>
         </nav>
 
-        <!-- Right CTA Button ("Hire Me") + Mobile Menu Toggle -->
+        <!-- Right Pill CTA Button ("Hire Me ↗") + Mobile Menu Toggle -->
         <div class="flex items-center gap-3">
-          <a href="#contact" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-white bg-royal-600 hover:bg-royal-700 shadow-royal transition-all duration-200 hover:-translate-y-0.5">
+          <a href="#contact" class="hidden sm:inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold text-white bg-royal-600 hover:bg-royal-700 shadow-royal transition-all duration-200 hover:-translate-y-0.5">
             <span>Hire Me</span>
             <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
           </a>
@@ -118,7 +119,7 @@
       <a href="#gallery" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-slatex-700 hover:bg-royal-50 hover:text-royal-600 transition-colors">Gallery</a>
       <a href="#contact" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-sm font-medium text-slatex-700 hover:bg-royal-50 hover:text-royal-600 transition-colors">Contact</a>
       <div class="pt-2">
-        <a href="#contact" class="mobile-nav-link w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-sm font-semibold text-white bg-royal-600 hover:bg-royal-700 shadow-royal">
+        <a href="#contact" class="mobile-nav-link w-full inline-flex items-center justify-center gap-1.5 py-3 px-4 rounded-full text-sm font-semibold text-white bg-royal-600 hover:bg-royal-700 shadow-royal">
           <span>Hire Me</span>
           <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
         </a>
@@ -130,9 +131,9 @@
   <!-- 2. HERO SECTION                                                       -->
   <!-- ===================================================================== -->
   <section id="home" class="relative bg-white overflow-hidden pt-10 pb-16 lg:pt-16 lg:pb-24 border-b border-slate-200/70">
-    <!-- Subtle Blueprint Grid & Design Node SVG Backdrop -->
+    <!-- Subtle Light Architectural Grid Background -->
     <div class="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
-      <svg class="w-full h-full opacity-75" xmlns="http://www.w3.org/2000/svg">
+      <svg class="w-full h-full opacity-80" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <pattern id="hero-blueprint-grid" width="32" height="32" patternUnits="userSpaceOnUse">
             <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#EFF6FF" stroke-width="1" />
@@ -149,13 +150,13 @@
 
         <!-- Left Column: Role Badge, Headline, Value Proposition, CTAs & Key Metrics -->
         <div class="lg:col-span-7 space-y-6">
-          <!-- Role Badge -->
+          <!-- Pill Badge -->
           <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-royal-50 border border-royal-200/80 shadow-2xs">
             <span class="w-2 h-2 rounded-full bg-royal-600 animate-pulse"></span>
-            <span class="text-xs font-bold tracking-wide text-royal-700 uppercase">UI/UX Design and Web Developer</span>
+            <span class="text-xs font-bold tracking-wide text-royal-700 uppercase">UI/UX DESIGN AND WEB DEVELOPER</span>
           </div>
 
-          <!-- Primary Headline -->
+          <!-- Primary Headline & Subtitle -->
           <div class="space-y-3">
             <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-[54px] leading-[1.08] tracking-tight text-slatex-900">
               Hi, I'm <span class="text-royal-600">Jhon Kennith S. Blancia</span>
@@ -165,7 +166,7 @@
             </p>
           </div>
 
-          <!-- Value Proposition -->
+          <!-- Bio Paragraph -->
           <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
             Based in San Jose de Buenavista, Antique, I bridge <span class="font-semibold text-slatex-900">intuitive user-centered interface design</span> with <span class="font-semibold text-slatex-900">clean, responsive front-end engineering</span>—transforming complex product workflows into accessible, scalable design systems and high-performing web applications.
           </p>
@@ -183,7 +184,7 @@
             </a>
           </div>
 
-          <!-- Key Metrics Row -->
+          <!-- 3 Key Metric Cards -->
           <div class="pt-6 mt-2 border-t border-slate-200/80 grid grid-cols-3 gap-4 sm:gap-6">
             <div class="bg-slatex-50/80 rounded-2xl p-3.5 sm:p-4 border border-slate-200/70">
               <div class="font-display font-extrabold text-2xl sm:text-3xl text-royal-600">15+</div>
@@ -200,10 +201,10 @@
           </div>
         </div>
 
-        <!-- Right Column: Polished Hero Visual Showcase Card (Portrait + Live UI/UX Design-to-Code Frame) -->
+        <!-- Right Column: Layered Artboard Frame -->
         <div class="lg:col-span-5 flex justify-center lg:justify-end">
           <div class="relative w-full max-w-[440px]">
-            <!-- Ambient Soft Royal Blue Glow & Bounding Box Guides -->
+            <!-- Back Layered Frame Accent -->
             <div class="absolute -inset-3 rounded-3xl bg-gradient-to-tr from-royal-100 via-royal-50 to-white border border-royal-200/80 -rotate-2"></div>
 
             <!-- Main Interactive Showcase Card -->
@@ -222,9 +223,8 @@
                 </span>
               </div>
 
-              <!-- Portrait & Floating UI Tokens Showcase -->
+              <!-- Studio Portrait & Floating Design Token Badges -->
               <div class="relative aspect-[4/4.4] bg-gradient-to-b from-slate-50 via-white to-royal-50/40 overflow-hidden flex items-end justify-center">
-                <!-- Formal Portrait Photo (profile.jpg) with clean studio fallback -->
                 <img
                   id="hero-profile-img"
                   src="profile.jpg"
@@ -233,9 +233,9 @@
                   onerror="this.classList.add('hidden'); document.getElementById('profile-svg-fallback').classList.remove('hidden');"
                 />
 
-                <!-- Clean Studio Editorial SVG Fallback -->
+                <!-- Clean Studio Editorial Portrait Fallback -->
                 <div id="profile-svg-fallback" class="hidden w-full h-full flex flex-col items-center justify-end pt-6">
-                  <svg class="w-full h-full max-h-[430px]" viewBox="0 0 400 460" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Jhon Kennith S. Blancia Portrait">
+                  <svg class="w-full h-full max-h-[430px]" viewBox="0 0 400 460" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Jhon Kennith S. Blancia Studio Portrait">
                     <circle cx="200" cy="185" r="130" fill="#EFF6FF" />
                     <circle cx="200" cy="185" r="102" stroke="#DBEAFE" stroke-width="1.5" stroke-dasharray="5 5" />
                     <path d="M68 460C76 376 122 342 200 342C278 342 324 376 332 460H68Z" fill="#0F172A" />
@@ -244,8 +244,8 @@
                     <path d="M168 340H232L200 430L168 340Z" fill="#FFFFFF" />
                     <path d="M172 332L200 360L180 374L165 346L172 332Z" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5" />
                     <path d="M228 332L200 360L220 374L235 346L228 332Z" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5" />
-                    <path d="M193 358H207L204 372H196L193 358Z" fill="#0F172A" />
-                    <path d="M196 372H204L209 426L200 438L191 426L196 372Z" fill="#1E293B" />
+                    <path d="M193 358H207L204 372H196L193 358Z" fill="#2563EB" />
+                    <path d="M196 372H204L209 426L200 438L191 426L196 372Z" fill="#1D4ED8" />
                     <rect x="179" y="280" width="42" height="64" rx="18" fill="#E8B89A" />
                     <ellipse cx="141" cy="220" rx="9" ry="16" fill="#E2AE8E" />
                     <ellipse cx="259" cy="220" rx="9" ry="16" fill="#E2AE8E" />
@@ -262,7 +262,7 @@
                   </svg>
                 </div>
 
-                <!-- Top-Right Floating Figma Selection Pill -->
+                <!-- Floating Auto-Layout Grid / 8pt Token System Badge -->
                 <div class="absolute top-3.5 right-3.5 bg-white/95 backdrop-blur-md border border-royal-200 rounded-xl px-3 py-2 shadow-card flex items-center gap-2">
                   <span class="w-6 h-6 rounded-lg bg-royal-600 text-white flex items-center justify-center">
                     <i data-lucide="figma" class="w-3.5 h-3.5"></i>
@@ -273,7 +273,7 @@
                   </div>
                 </div>
 
-                <!-- Bottom Floating Dual-Discipline Card -->
+                <!-- Bottom Floating Design & Front-End Craft Card -->
                 <div class="absolute bottom-3.5 left-3.5 right-3.5 bg-white/95 backdrop-blur-md border border-slate-200/90 rounded-2xl p-3.5 shadow-card">
                   <div class="flex items-center justify-between gap-2">
                     <div class="flex items-center gap-2.5">
@@ -317,10 +317,10 @@
         </p>
       </div>
 
-      <!-- Dual Expertise Cards Grid -->
+      <!-- Two Side-by-Side Capability Cards -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
 
-        <!-- Pillar 1: UI/UX Design -->
+        <!-- Discipline 01: UI/UX Design -->
         <div class="bg-white rounded-3xl border border-slate-200 hover:border-royal-300 p-7 sm:p-8 shadow-card hover:shadow-soft transition-all duration-300 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between gap-4 mb-6">
@@ -329,7 +329,7 @@
                   <i data-lucide="figma" class="w-6 h-6"></i>
                 </div>
                 <div>
-                  <span class="text-[11px] font-bold uppercase tracking-wider text-royal-600">Discipline 01</span>
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-royal-600">DISCIPLINE 01</span>
                   <h3 class="font-display font-extrabold text-xl text-slatex-900">UI/UX Design</h3>
                 </div>
               </div>
@@ -340,7 +340,7 @@
               Designing intuitive, low-friction digital journeys grounded in empirical user research, Nielsen's usability heuristics, and scalable component libraries.
             </p>
 
-            <!-- UI/UX Skill Pills -->
+            <!-- 6 UI/UX Skill Pills -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div class="flex items-center gap-2.5 p-3 rounded-xl bg-slatex-50 border border-slate-200/70">
                 <i data-lucide="search" class="w-4 h-4 text-royal-600 shrink-0"></i>
@@ -375,7 +375,7 @@
           </div>
         </div>
 
-        <!-- Pillar 2: Web Development -->
+        <!-- Discipline 02: Web Development -->
         <div class="bg-white rounded-3xl border border-slate-200 hover:border-royal-300 p-7 sm:p-8 shadow-card hover:shadow-soft transition-all duration-300 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between gap-4 mb-6">
@@ -384,7 +384,7 @@
                   <i data-lucide="code-2" class="w-6 h-6"></i>
                 </div>
                 <div>
-                  <span class="text-[11px] font-bold uppercase tracking-wider text-royal-600">Discipline 02</span>
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-royal-600">DISCIPLINE 02</span>
                   <h3 class="font-display font-extrabold text-xl text-slatex-900">Web Development</h3>
                 </div>
               </div>
@@ -395,7 +395,7 @@
               Engineering semantic, responsive, and accessible web interfaces with modular component architecture, smooth state transitions, and crisp performance.
             </p>
 
-            <!-- Web Dev Skill Pills -->
+            <!-- 6 Web Dev Skill Pills -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div class="flex items-center gap-2.5 p-3 rounded-xl bg-slatex-50 border border-slate-200/70">
                 <i data-lucide="file-code-2" class="w-4 h-4 text-royal-600 shrink-0"></i>
@@ -432,7 +432,7 @@
 
       </div>
 
-      <!-- Compact 4-Step Design-to-Code Workflow Bar -->
+      <!-- 4-Step Workflow Strip -->
       <div class="mt-8 bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-2xs">
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           <div class="flex items-start gap-3">
@@ -470,7 +470,7 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- 4. INTERACTIVE PROJECT CASE STUDIES SECTION                           -->
+  <!-- 4. FEATURED DESIGN & WEB PROJECTS SECTION (2x2 GRID, 4 CASE STUDIES)  -->
   <!-- ===================================================================== -->
   <section id="projects" class="py-16 lg:py-24 bg-white border-b border-slate-200/70">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -488,7 +488,7 @@
         <!-- Category Filter Tabs -->
         <div class="inline-flex flex-wrap items-center gap-2 bg-slatex-50 p-1.5 rounded-2xl border border-slate-200/80" role="tablist" aria-label="Filter projects by category">
           <button type="button" data-project-filter="all" class="project-filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-royal-600 text-white shadow-xs transition-all">
-            All (5)
+            All (4)
           </button>
           <button type="button" data-project-filter="UI/UX Design" class="project-filter-btn px-4 py-2 rounded-xl text-xs font-semibold text-slatex-700 hover:text-royal-600 transition-all">
             UI/UX Design
@@ -499,16 +499,16 @@
         </div>
       </div>
 
-      <!-- Dynamic Project Cards Grid -->
-      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
-        <!-- Populated cleanly by JavaScript -->
+      <!-- 2x2 Project Cards Grid -->
+      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-7">
+        <!-- Populated dynamically via JavaScript -->
       </div>
 
     </div>
   </section>
 
   <!-- ===================================================================== -->
-  <!-- 5. INTERACTIVE CERTIFICATE VIEWER SECTION                             -->
+  <!-- 5. VERIFIED CERTIFICATIONS SECTION (3x2 GRID, 6 CREDENTIALS)          -->
   <!-- ===================================================================== -->
   <section id="certificates" class="py-16 lg:py-24 bg-slatex-50 border-b border-slate-200/70">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -535,7 +535,7 @@
         </div>
       </div>
 
-      <!-- Certificates Grid -->
+      <!-- 3x2 Certificates Grid -->
       <div id="certificates-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         <!-- Populated dynamically via JS -->
       </div>
@@ -544,7 +544,7 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- 6. VISUAL DESIGN & UI GALLERY WITH LIGHTBOX                           -->
+  <!-- 6. VISUAL DESIGN & UI GALLERY WITH LIGHTBOX (4x2 GRID, 8 TILES)       -->
   <!-- ===================================================================== -->
   <section id="gallery" class="py-16 lg:py-24 bg-white border-b border-slate-200/70">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -574,7 +574,7 @@
         </div>
       </div>
 
-      <!-- 4-Column Gallery Grid -->
+      <!-- 4x2 Gallery Grid -->
       <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
         <!-- Populated dynamically via JS -->
       </div>
@@ -602,7 +602,7 @@
           </div>
 
           <div class="space-y-3.5">
-            <!-- Direct Email with Copy Button -->
+            <!-- Direct Email with One-Click Copy Button -->
             <div class="flex items-center justify-between gap-3 bg-white rounded-2xl border border-slate-200/90 p-4 shadow-2xs">
               <div class="flex items-center gap-3.5 min-w-0">
                 <div class="w-10 h-10 rounded-xl bg-royal-50 text-royal-600 flex items-center justify-center shrink-0">
@@ -641,7 +641,7 @@
             </div>
           </div>
 
-          <!-- Social Links -->
+          <!-- Social Portfolio Pills -->
           <div class="pt-2">
             <span class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Connect &amp; Portfolios</span>
             <div class="flex flex-wrap items-center gap-3">
@@ -736,17 +736,17 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- FOOTER (Royal Blue Theme)                                             -->
+  <!-- FOOTER (Full-Width Royal Blue Theme)                                  -->
   <!-- ===================================================================== -->
   <footer class="bg-royal-700 text-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
 
-        <!-- Col 1: Brand Summary -->
+        <!-- Col 1: JB Logo & Brand Summary -->
         <div class="space-y-4 lg:col-span-2">
           <div class="flex items-center gap-3">
             <div class="w-10 h-10 rounded-xl bg-white text-royal-600 flex items-center justify-center shadow-sm">
-              <svg class="w-6 h-6" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <svg class="w-6 h-6" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                 <path d="M12 6V19.5C12 22.5376 9.53757 25 6.5 25H5" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/>
                 <path d="M17 6H22.5C24.9853 6 27 8.01472 27 10.5C27 12.9853 24.9853 15 22.5 15H17V6Z" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/>
                 <path d="M17 15H23.2C25.851 15 28 17.149 28 19.8C28 22.451 25.851 24.6 23.2 24.6H17V15Z" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/>
@@ -763,7 +763,7 @@
           </p>
         </div>
 
-        <!-- Col 2: Quick Links -->
+        <!-- Col 2: Navigation Links -->
         <div>
           <h3 class="font-display font-bold text-xs uppercase tracking-widest text-blue-200 mb-4">Navigation</h3>
           <ul class="space-y-2.5 text-xs sm:text-sm text-blue-100">
@@ -775,7 +775,7 @@
           </ul>
         </div>
 
-        <!-- Col 3: Specialties -->
+        <!-- Col 3: Core Focus -->
         <div>
           <h3 class="font-display font-bold text-xs uppercase tracking-widest text-blue-200 mb-4">Core Focus</h3>
           <ul class="space-y-2.5 text-xs sm:text-sm text-blue-100">
@@ -980,7 +980,7 @@
   <!-- ===================================================================== -->
   <script>
     // -----------------------------------------------------------------------
-    // 1. PROJECT CASE STUDIES DATA (UI/UX Design & Web Development Focus)
+    // 1. PROJECT CASE STUDIES DATA (4 Projects — PulseMetrics Removed)
     // -----------------------------------------------------------------------
     const PROJECTS_DATA = [
       {
@@ -1006,24 +1006,24 @@
         ],
         tags: ['Figma', 'Design Systems', 'React', 'Tailwind CSS', 'Data Visualization', 'Usability Testing'],
         renderThumbnail: () => `
-          <div class="bg-white rounded-xl border border-slate-200/90 shadow-2xs p-3 h-full flex flex-col justify-between">
+          <div class="bg-white rounded-xl border border-slate-200/90 shadow-2xs p-3.5 h-full flex flex-col justify-between">
             <div class="flex items-center justify-between border-b border-slate-100 pb-2">
-              <span class="text-[10px] font-bold text-slatex-900">Investracture Workspace</span>
-              <span class="px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 text-[9px] font-bold">+14.8% ROI</span>
+              <span class="text-[11px] font-bold text-slatex-900">Investracture Workspace</span>
+              <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 text-[10px] font-bold">+14.8% ROI</span>
             </div>
-            <div class="my-1.5">
-              <div class="flex justify-between text-[9px] text-slate-500 mb-1">
+            <div class="my-2">
+              <div class="flex justify-between text-[10px] text-slate-500 mb-1">
                 <span>Portfolio Growth</span>
                 <span class="font-bold text-royal-600">&#8369;245,800</span>
               </div>
-              <div class="bg-royal-50/70 rounded-lg p-2 border border-royal-100">
-                <svg class="w-full h-11" viewBox="0 0 180 42" fill="none">
+              <div class="bg-royal-50/70 rounded-lg p-2.5 border border-royal-100">
+                <svg class="w-full h-12" viewBox="0 0 180 42" fill="none">
                   <path d="M2 34 L32 28 L60 31 L92 18 L124 21 L152 9 L178 4" stroke="#2563EB" stroke-width="2.4" stroke-linecap="round" />
                   <path d="M2 34 L32 28 L60 31 L92 18 L124 21 L152 9 L178 4 V40 H2 Z" fill="#2563EB" fill-opacity="0.12" />
                 </svg>
               </div>
             </div>
-            <div class="flex items-center justify-between text-[9px] text-slate-500 pt-1">
+            <div class="flex items-center justify-between text-[10px] text-slate-500 pt-1">
               <span>Figma System + React</span>
               <span class="font-bold text-royal-600">4.79/5 Rating</span>
             </div>
@@ -1053,21 +1053,21 @@
         ],
         tags: ['UX Research', 'Heuristic Audit', 'Tailwind CSS', 'JavaScript ES6+', 'Accessible UI', 'Information Architecture'],
         renderThumbnail: () => `
-          <div class="bg-white rounded-xl border border-slate-200/90 shadow-2xs p-3 h-full flex flex-col justify-between">
+          <div class="bg-white rounded-xl border border-slate-200/90 shadow-2xs p-3.5 h-full flex flex-col justify-between">
             <div class="flex items-center justify-between border-b border-slate-100 pb-2">
-              <span class="text-[10px] font-bold text-slatex-900">ClinicSys Triage &amp; DSS</span>
-              <span class="px-1.5 py-0.5 rounded bg-royal-50 text-royal-600 text-[9px] font-bold">0.02 Severity</span>
+              <span class="text-[11px] font-bold text-slatex-900">ClinicSys Triage &amp; DSS</span>
+              <span class="px-2 py-0.5 rounded bg-royal-50 text-royal-600 text-[10px] font-bold">0.02 Severity</span>
             </div>
-            <div class="space-y-1.5 my-1">
-              <div class="bg-slatex-50 rounded p-2 space-y-1.5 border border-slate-100">
-                <div class="flex justify-between text-[9px]">
+            <div class="space-y-2 my-1.5">
+              <div class="bg-slatex-50 rounded-lg p-2.5 space-y-2 border border-slate-100">
+                <div class="flex justify-between text-[10px]">
                   <span class="font-semibold text-slatex-900">Paracetamol 500mg</span>
                   <span class="font-bold text-royal-600">Priority 0.94</span>
                 </div>
                 <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
                   <div class="w-[94%] h-full bg-royal-600 rounded-full"></div>
                 </div>
-                <div class="flex justify-between text-[9px]">
+                <div class="flex justify-between text-[10px]">
                   <span class="font-semibold text-slatex-900">Povidone-Iodine 60mL</span>
                   <span class="font-bold text-royal-600">Priority 0.86</span>
                 </div>
@@ -1076,7 +1076,7 @@
                 </div>
               </div>
             </div>
-            <div class="flex items-center justify-between text-[9px] text-slate-500 pt-1">
+            <div class="flex items-center justify-between text-[10px] text-slate-500 pt-1">
               <span>SDO Antique Clinics</span>
               <span class="font-semibold text-emerald-600">WCAG Compliant</span>
             </div>
@@ -1106,83 +1106,26 @@
         ],
         tags: ['Figma Tokens', 'E-Commerce UX', 'HTML5 / CSS3', 'Tailwind CSS', 'Responsive Grid', 'Prototyping'],
         renderThumbnail: () => `
-          <div class="bg-white rounded-xl border border-slate-200/90 shadow-2xs p-3 h-full flex flex-col justify-between">
+          <div class="bg-white rounded-xl border border-slate-200/90 shadow-2xs p-3.5 h-full flex flex-col justify-between">
             <div class="flex items-center justify-between border-b border-slate-100 pb-2">
-              <span class="text-[10px] font-bold text-slatex-900">AntiqueCraft Storefront</span>
-              <span class="px-1.5 py-0.5 rounded bg-royal-50 text-royal-600 text-[9px] font-bold">48 Tokens</span>
+              <span class="text-[11px] font-bold text-slatex-900">AntiqueCraft Storefront</span>
+              <span class="px-2 py-0.5 rounded bg-royal-50 text-royal-600 text-[10px] font-bold">48 Tokens</span>
             </div>
-            <div class="grid grid-cols-2 gap-2 my-1.5">
-              <div class="p-2 rounded-lg bg-royal-50/70 border border-royal-100">
-                <div class="h-8 rounded bg-royal-600/15 mb-1.5 flex items-center justify-center text-[9px] font-bold text-royal-700">Patadyong</div>
-                <span class="block text-[9px] font-bold text-slatex-900">Handwoven Scarf</span>
-                <span class="text-[8px] text-royal-600 font-semibold">&#8369;850.00</span>
+            <div class="grid grid-cols-2 gap-2.5 my-1.5">
+              <div class="p-2.5 rounded-lg bg-royal-50/70 border border-royal-100">
+                <div class="h-9 rounded bg-royal-600/15 mb-1.5 flex items-center justify-center text-[10px] font-bold text-royal-700">Patadyong</div>
+                <span class="block text-[10px] font-bold text-slatex-900">Handwoven Scarf</span>
+                <span class="text-[9px] text-royal-600 font-semibold">&#8369;850.00</span>
               </div>
-              <div class="p-2 rounded-lg bg-slatex-50 border border-slate-200/70">
-                <div class="h-8 rounded bg-slate-200/70 mb-1.5 flex items-center justify-center text-[9px] font-bold text-slatex-700">Buri Craft</div>
-                <span class="block text-[9px] font-bold text-slatex-900">Woven Tote Bag</span>
-                <span class="text-[8px] text-royal-600 font-semibold">&#8369;1,120.00</span>
+              <div class="p-2.5 rounded-lg bg-slatex-50 border border-slate-200/70">
+                <div class="h-9 rounded bg-slate-200/70 mb-1.5 flex items-center justify-center text-[10px] font-bold text-slatex-700">Buri Craft</div>
+                <span class="block text-[10px] font-bold text-slatex-900">Woven Tote Bag</span>
+                <span class="text-[9px] text-royal-600 font-semibold">&#8369;1,120.00</span>
               </div>
             </div>
-            <div class="flex items-center justify-between text-[9px] text-slate-500 pt-1">
+            <div class="flex items-center justify-between text-[10px] text-slate-500 pt-1">
               <span>Slide-Over Cart UX</span>
               <span class="font-bold text-slatex-900">99 Lighthouse</span>
-            </div>
-          </div>
-        `
-      },
-      {
-        id: 'pulsemetrics',
-        title: 'PulseMetrics — SaaS Product Analytics Platform',
-        categories: ['Web Development'],
-        primaryTag: 'React & Front-End Web App',
-        year: '2026',
-        summary: 'Engineered an interactive SaaS product analytics workspace featuring customizable KPI widgets, funnel drop-off charts, and instant date-range filtering.',
-        overview: 'PulseMetrics empowers product teams to monitor user activation, retention cohorts, and feature adoption inside a crisp, zero-clutter web application.',
-        challenge: 'Product managers needed to slice funnel conversion metrics across device breakpoints without waiting for full page reloads or struggling with cluttered control panels.',
-        uxProcess: [
-          'Mapped primary daily analytical queries into a scannable F-pattern dashboard layout',
-          'Designed high-contrast slate and royal-blue data visualization states for rapid anomaly spotting',
-          'Added progressive disclosure drawers for advanced cohort segment filters'
-        ],
-        techImpl: 'Built with React, JavaScript ES6+, and Tailwind CSS featuring modular chart cards, memoized filter pipelines, responsive CSS Grid layouts, and full keyboard navigation.',
-        outcomes: [
-          { label: 'Filter Response', value: '< 50ms', sub: 'Client-Side State Updates' },
-          { label: 'Reusable Widgets', value: '18 Cards', sub: 'Modular React Architecture' },
-          { label: 'Accessibility', value: 'WCAG AA', sub: 'Keyboard & Screen-Reader Ready' }
-        ],
-        tags: ['React', 'JavaScript ES6+', 'Tailwind CSS', 'SVG Charts', 'Responsive Architecture'],
-        renderThumbnail: () => `
-          <div class="bg-white rounded-xl border border-slate-200/90 shadow-2xs p-3 h-full flex flex-col justify-between">
-            <div class="flex items-center justify-between border-b border-slate-100 pb-2">
-              <span class="text-[10px] font-bold text-slatex-900">PulseMetrics SaaS</span>
-              <span class="px-1.5 py-0.5 rounded bg-royal-50 text-royal-600 text-[9px] font-bold">Live Funnel</span>
-            </div>
-            <div class="space-y-1.5 my-1.5">
-              <div class="grid grid-cols-3 gap-1.5 text-center">
-                <div class="p-1.5 rounded bg-slatex-50 border border-slate-100">
-                  <span class="block text-[8px] text-slate-400">Active Users</span>
-                  <span class="text-[10px] font-extrabold text-slatex-900">24.8k</span>
-                </div>
-                <div class="p-1.5 rounded bg-royal-50 border border-royal-100">
-                  <span class="block text-[8px] text-royal-600">Activation</span>
-                  <span class="text-[10px] font-extrabold text-royal-700">68.4%</span>
-                </div>
-                <div class="p-1.5 rounded bg-slatex-50 border border-slate-100">
-                  <span class="block text-[8px] text-slate-400">Retention</span>
-                  <span class="text-[10px] font-extrabold text-emerald-600">91.2%</span>
-                </div>
-              </div>
-              <div class="flex items-end gap-1.5 h-10 pt-1 px-1">
-                <div class="flex-1 bg-royal-200 rounded-t h-[55%]"></div>
-                <div class="flex-1 bg-royal-300 rounded-t h-[70%]"></div>
-                <div class="flex-1 bg-royal-500 rounded-t h-[82%]"></div>
-                <div class="flex-1 bg-royal-600 rounded-t h-[95%]"></div>
-                <div class="flex-1 bg-royal-700 rounded-t h-[100%]"></div>
-              </div>
-            </div>
-            <div class="flex items-center justify-between text-[9px] text-slate-500 pt-1">
-              <span>React + Tailwind UI</span>
-              <span class="font-bold text-royal-600">&lt;50ms Render</span>
             </div>
           </div>
         `
@@ -1209,25 +1152,25 @@
         ],
         tags: ['Mobile-First UX', 'Prototyping', 'HTML5 / CSS3', 'GIS Interface', 'Accessibility'],
         renderThumbnail: () => `
-          <div class="bg-white rounded-xl border border-slate-200/90 shadow-2xs p-3 h-full flex flex-col justify-between">
+          <div class="bg-white rounded-xl border border-slate-200/90 shadow-2xs p-3.5 h-full flex flex-col justify-between">
             <div class="flex items-center justify-between border-b border-slate-100 pb-2">
-              <span class="text-[10px] font-bold text-slatex-900">Tri-Ligtas Safety UI</span>
-              <span class="px-1.5 py-0.5 rounded bg-rose-50 text-rose-600 text-[9px] font-bold">SOS Ready</span>
+              <span class="text-[11px] font-bold text-slatex-900">Tri-Ligtas Safety UI</span>
+              <span class="px-2 py-0.5 rounded bg-rose-50 text-rose-600 text-[10px] font-bold">SOS Ready</span>
             </div>
-            <div class="grid grid-cols-12 gap-2 my-1.5 items-center">
-              <div class="col-span-7 bg-royal-50/80 rounded-lg p-2 border border-royal-100 relative h-16 overflow-hidden">
+            <div class="grid grid-cols-12 gap-2.5 my-1.5 items-center">
+              <div class="col-span-7 bg-royal-50/80 rounded-lg p-2.5 border border-royal-100 relative h-20 overflow-hidden">
                 <svg class="w-full h-full text-royal-200" viewBox="0 0 100 60" fill="none">
                   <path d="M0 15 Q 40 25, 100 10 M15 0 L 35 60 M65 0 L 55 60" stroke="currentColor" stroke-width="2" />
                 </svg>
-                <span class="absolute top-2.5 left-5 w-2.5 h-2.5 rounded-full bg-royal-600 ring-2 ring-white"></span>
-                <span class="absolute bottom-2.5 right-5 w-2.5 h-2.5 rounded-full bg-rose-500 ring-2 ring-white"></span>
+                <span class="absolute top-3 left-6 w-2.5 h-2.5 rounded-full bg-royal-600 ring-2 ring-white"></span>
+                <span class="absolute bottom-3 right-6 w-2.5 h-2.5 rounded-full bg-rose-500 ring-2 ring-white"></span>
               </div>
-              <div class="col-span-5 bg-slatex-50 rounded-lg p-2 border border-slate-200/70 flex flex-col items-center justify-center h-16">
-                <i data-lucide="qr-code" class="w-6 h-6 text-slatex-900"></i>
-                <span class="text-[8px] font-bold text-slatex-700 mt-1">SJ-TRI-0482</span>
+              <div class="col-span-5 bg-slatex-50 rounded-lg p-2.5 border border-slate-200/70 flex flex-col items-center justify-center h-20">
+                <i data-lucide="qr-code" class="w-7 h-7 text-slatex-900"></i>
+                <span class="text-[9px] font-mono font-bold text-slatex-700 mt-1">SJ-TRI-0482</span>
               </div>
             </div>
-            <div class="flex items-center justify-between text-[9px] text-slate-500 pt-1">
+            <div class="flex items-center justify-between text-[10px] text-slate-500 pt-1">
               <span>Commuter &amp; LGU Portal</span>
               <span class="font-bold text-emerald-600">QR Verified</span>
             </div>
@@ -1247,14 +1190,14 @@
       grid.innerHTML = filtered.map((proj) => `
         <article class="group bg-white rounded-3xl border border-slate-200 hover:border-royal-300 shadow-card hover:shadow-soft transition-all duration-300 flex flex-col overflow-hidden">
           <!-- Interactive Thumbnail Preview -->
-          <div class="h-48 bg-gradient-to-br from-royal-50 via-slatex-50 to-blue-100/50 p-4 border-b border-slate-200/80 overflow-hidden">
+          <div class="h-52 bg-gradient-to-br from-royal-50 via-slatex-50 to-blue-100/50 p-4 border-b border-slate-200/80 overflow-hidden">
             <div class="h-full group-hover:scale-[1.02] transition-transform duration-300">
               ${proj.renderThumbnail()}
             </div>
           </div>
 
           <!-- Card Body -->
-          <div class="p-6 flex-1 flex flex-col">
+          <div class="p-6 sm:p-7 flex-1 flex flex-col">
             <div class="flex items-center justify-between gap-2 mb-2.5">
               <span class="px-2.5 py-1 rounded-lg bg-royal-50 text-royal-700 text-[11px] font-semibold border border-royal-100">
                 ${escapeHtml(proj.primaryTag)}
@@ -1262,7 +1205,7 @@
               <span class="text-xs font-medium text-slate-400">${escapeHtml(proj.year)}</span>
             </div>
 
-            <h3 class="font-display font-bold text-lg text-slatex-900 group-hover:text-royal-600 transition-colors leading-snug">
+            <h3 class="font-display font-bold text-lg sm:text-xl text-slatex-900 group-hover:text-royal-600 transition-colors leading-snug">
               ${escapeHtml(proj.title)}
             </h3>
 
@@ -1289,7 +1232,7 @@
     }
 
     // -----------------------------------------------------------------------
-    // 2. CERTIFICATES DATA & INTERACTIVE VIEWER
+    // 2. CERTIFICATES DATA & INTERACTIVE VIEWER (6 Verified Credentials)
     // -----------------------------------------------------------------------
     const CERTIFICATES_DATA = [
       {
@@ -1397,7 +1340,7 @@
     }
 
     // -----------------------------------------------------------------------
-    // 3. VISUAL DESIGN & UI GALLERY DATA + LIGHTBOX
+    // 3. VISUAL DESIGN & UI GALLERY DATA + LIGHTBOX (8 Tiles, NO PulseMetrics)
     // -----------------------------------------------------------------------
     const GALLERY_ITEMS = [
       {
@@ -1580,20 +1523,24 @@
         `
       },
       {
-        title: 'SaaS Funnel Analytics & Cohort Card Set',
-        category: 'Wireframes & Mockups',
-        caption: 'Modular React analytics widgets with crisp typography hierarchy, subtle borders, and progressive filter controls.',
+        title: 'Patadyong & Artisan Storefront UI Component Kit',
+        category: 'Design Systems',
+        caption: 'Modular e-commerce product cards, weave-pattern filter chips, and slide-over cart drawer components crafted for AntiqueCraft.',
         renderVisual: () => `
           <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-2xs space-y-2.5">
             <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-slatex-900">Conversion Funnel</span>
-              <span class="text-[10px] font-bold text-royal-600">68.4% Rate</span>
+              <span class="text-xs font-bold text-slatex-900">Artisan UI Kit</span>
+              <span class="px-2 py-0.5 rounded bg-royal-50 text-royal-600 text-[10px] font-bold">48 Tokens</span>
             </div>
-            <div class="flex items-end gap-2 h-14 pt-1">
-              <div class="flex-1 bg-royal-200 rounded-t h-[50%]"></div>
-              <div class="flex-1 bg-royal-300 rounded-t h-[68%]"></div>
-              <div class="flex-1 bg-royal-500 rounded-t h-[84%]"></div>
-              <div class="flex-1 bg-royal-600 rounded-t h-[100%]"></div>
+            <div class="grid grid-cols-2 gap-2">
+              <div class="p-2 rounded-lg bg-royal-50/70 border border-royal-100">
+                <span class="block text-[9px] font-bold text-royal-700">Patadyong</span>
+                <span class="block text-[10px] font-extrabold text-slatex-900 mt-0.5">&#8369;850.00</span>
+              </div>
+              <div class="p-2 rounded-lg bg-slatex-50 border border-slate-200/80">
+                <span class="block text-[9px] font-bold text-slate-600">Cart Drawer</span>
+                <span class="block text-[10px] font-extrabold text-royal-600 mt-0.5">2-Step UX</span>
+              </div>
             </div>
           </div>
         `
