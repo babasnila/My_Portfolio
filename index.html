@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Jhon Kennith S. Blancia | UI/UX Design and Web Developer</title>
 
-  <!-- Google Fonts: Plus Jakarta Sans, Inter & JetBrains Mono -->
+  <!-- Google Fonts: Plus Jakarta Sans, Inter, JetBrains Mono & Great Vibes (for Certificate Signatures/Calligraphy) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Great+Vibes&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -25,6 +25,8 @@
             sans: ['Inter', 'system-ui', 'sans-serif'],
             display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
             mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+            serif: ['Cormorant Garamond', 'Georgia', 'serif'],
+            script: ['Great Vibes', 'cursive'],
           },
           colors: {
             royal: {
@@ -508,34 +510,34 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- 5. VERIFIED CERTIFICATIONS SECTION (3x2 GRID, 6 CREDENTIALS)          -->
+  <!-- 5. VERIFIED CERTIFICATIONS SECTION (3 REAL ST. ANTHONY'S CERTIFICATES)-->
   <!-- ===================================================================== -->
   <section id="certificates" class="py-16 lg:py-24 bg-slatex-50 border-b border-slate-200/70">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
         <div>
-          <p class="text-xs font-bold tracking-widest text-royal-600 uppercase mb-2">CREDENTIALS &amp; CERTIFICATIONS</p>
+          <p class="text-xs font-bold tracking-widest text-royal-600 uppercase mb-2">CREDENTIALS &amp; SEMINARS</p>
           <h2 class="font-display font-extrabold text-3xl sm:text-4xl text-slatex-900 tracking-tight">Verified Certifications</h2>
           <p class="text-sm text-slate-600 mt-2 max-w-xl">
-            Continuous specialization in human-centered interface design, accessible front-end engineering, and scalable design systems.
+            Official Certificates of Participation awarded by <span class="font-semibold text-slatex-900">St. Anthony's College — Information Technology Department</span> (San Jose de Buenavista, Antique). Click any certificate to inspect the full-size official document.
           </p>
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
           <button type="button" data-cert-filter="all" class="cert-filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-royal-600 text-white shadow-xs transition-all">
-            All Credentials
+            All (3)
           </button>
-          <button type="button" data-cert-filter="UI/UX Design" class="cert-filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white text-slatex-700 hover:bg-royal-50 hover:text-royal-600 border border-slate-200 transition-all">
-            UI/UX Design
+          <button type="button" data-cert-filter="UI/UX & Web Design" class="cert-filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white text-slatex-700 hover:bg-royal-50 hover:text-royal-600 border border-slate-200 transition-all">
+            UI/UX &amp; Web Design
           </button>
-          <button type="button" data-cert-filter="Web Development" class="cert-filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white text-slatex-700 hover:bg-royal-50 hover:text-royal-600 border border-slate-200 transition-all">
-            Web Development
+          <button type="button" data-cert-filter="Technical & Career" class="cert-filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white text-slatex-700 hover:bg-royal-50 hover:text-royal-600 border border-slate-200 transition-all">
+            Technical &amp; Career
           </button>
         </div>
       </div>
 
-      <!-- 3x2 Certificates Grid -->
+      <!-- 3-Column Certificates Grid -->
       <div id="certificates-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         <!-- Populated dynamically via JS -->
       </div>
@@ -878,57 +880,35 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- MODAL 2: INTERACTIVE CERTIFICATE VIEWER MODAL                         -->
+  <!-- MODAL 2: AUTHENTIC CERTIFICATE REPLICA VIEWER MODAL                   -->
   <!-- ===================================================================== -->
-  <div id="cert-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-slatex-900/75 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="cm-title">
-    <div class="bg-white rounded-3xl border border-slate-200 max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
-      <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
-        <div class="flex items-center gap-2">
-          <i data-lucide="badge-check" class="w-4 h-4 text-royal-600"></i>
-          <span class="text-xs font-bold uppercase tracking-wider text-royal-600">Verified Credential Viewer</span>
+  <div id="cert-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-slatex-900/80 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="cm-modal-heading">
+    <div class="bg-white rounded-3xl border border-slate-200 max-w-3xl w-full max-h-[92vh] overflow-y-auto shadow-2xl">
+      <div class="sticky top-0 z-20 bg-white/95 backdrop-blur-md px-6 py-4 border-b border-slate-200 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <i data-lucide="badge-check" class="w-5 h-5 text-royal-600"></i>
+          <div>
+            <span class="block text-[10px] font-bold uppercase tracking-wider text-royal-600">St. Anthony's College &bull; IT Department</span>
+            <h3 id="cm-modal-heading" class="font-display font-bold text-sm sm:text-base text-slatex-900">Official Certificate of Participation</h3>
+          </div>
         </div>
-        <button type="button" onclick="closeModal('cert-modal')" aria-label="Close Certificate Modal" class="p-2 rounded-xl text-slate-500 hover:bg-slate-100">
+        <button type="button" onclick="closeModal('cert-modal')" aria-label="Close Certificate Modal" class="p-2 rounded-xl text-slate-500 hover:text-slatex-900 hover:bg-slate-100 transition-colors">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
 
-      <div class="p-6 sm:p-8">
-        <!-- Official Formal Certificate Preview -->
-        <div class="relative rounded-2xl border-4 border-double border-royal-200 bg-gradient-to-br from-white via-slatex-50 to-royal-50/50 p-6 sm:p-8 text-center shadow-inner">
-          <div class="w-14 h-14 mx-auto rounded-2xl bg-royal-600 text-white flex items-center justify-center shadow-royal mb-4">
-            <i data-lucide="award" class="w-7 h-7"></i>
-          </div>
-          <p class="text-[11px] font-bold tracking-widest text-royal-600 uppercase">Certificate of Completion &amp; Mastery</p>
-          <p class="text-xs text-slate-500 mt-1.5">This officially certifies that</p>
-          <p class="font-display font-extrabold text-2xl text-slatex-900 mt-1">JHON KENNITH S. BLANCIA</p>
-          <p class="text-xs text-slate-500 mt-2">has successfully completed and verified proficiency in</p>
-          <h3 id="cm-title" class="font-display font-bold text-lg sm:text-xl text-royal-600 mt-1.5">Certificate Title</h3>
-          <p id="cm-desc" class="text-xs sm:text-sm text-slate-600 max-w-lg mx-auto mt-3 leading-relaxed"></p>
-
-          <!-- Skills Validated Pills -->
-          <div id="cm-skills" class="flex flex-wrap justify-center gap-1.5 mt-4"></div>
-
-          <div class="mt-6 pt-5 border-t border-slate-200/80 grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
-            <div>
-              <span class="block text-slate-400 text-[10px] uppercase font-semibold">Issuing Organization</span>
-              <span id="cm-issuer" class="font-bold text-slatex-900">Issuer</span>
-            </div>
-            <div>
-              <span class="block text-slate-400 text-[10px] uppercase font-semibold">Issued Date</span>
-              <span id="cm-date" class="font-bold text-slatex-900">Date</span>
-            </div>
-            <div>
-              <span class="block text-slate-400 text-[10px] uppercase font-semibold">Verification ID</span>
-              <span id="cm-id" class="font-mono font-bold text-royal-600">ID</span>
-            </div>
-          </div>
+      <!-- Authentic Certificate Replica Container -->
+      <div class="p-4 sm:p-7 bg-slate-100/80">
+        <div id="cm-replica-stage" class="w-full shadow-lg rounded-xl overflow-hidden bg-white">
+          <!-- Populated dynamically with faithful certificate design -->
         </div>
       </div>
 
-      <div class="px-6 py-4 bg-slatex-50 border-t border-slate-200 flex items-center justify-between gap-3">
+      <!-- Modal Footer -->
+      <div class="px-6 py-4 bg-slatex-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
         <button id="cm-copy-btn" type="button" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-semibold text-royal-600 bg-white border border-slate-200 hover:bg-royal-50 transition-colors">
           <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-          <span>Copy Verification ID</span>
+          <span>Copy Certificate Citation</span>
         </button>
         <button type="button" onclick="closeModal('cert-modal')" class="px-5 py-2.5 rounded-xl text-xs font-semibold text-white bg-royal-600 hover:bg-royal-700 transition-colors">
           Close Preview
@@ -980,7 +960,7 @@
   <!-- ===================================================================== -->
   <script>
     // -----------------------------------------------------------------------
-    // 1. PROJECT CASE STUDIES DATA (4 Projects — PulseMetrics Removed)
+    // 1. PROJECT CASE STUDIES DATA (4 Real Projects — PulseMetrics Removed)
     // -----------------------------------------------------------------------
     const PROJECTS_DATA = [
       {
@@ -1232,62 +1212,358 @@
     }
 
     // -----------------------------------------------------------------------
-    // 2. CERTIFICATES DATA & INTERACTIVE VIEWER (6 Verified Credentials)
+    // 2. SHARED DUAL EMBLEMS SVG HELPER (St. Anthony's College & IT Dept Seals)
+    // -----------------------------------------------------------------------
+    function renderDualCollegeSeals(sizeClass = 'w-8 h-8') {
+      return `
+        <div class="inline-flex items-center gap-2">
+          <!-- Left Seal: St. Anthony's College Gold Emblem -->
+          <svg class="${sizeClass}" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="St. Anthony's College Seal">
+            <circle cx="32" cy="32" r="30" fill="#E6C35C" stroke="#7A5A14" stroke-width="2.5"/>
+            <circle cx="32" cy="32" r="23" fill="#FFF8DC" stroke="#7A5A14" stroke-width="1.5"/>
+            <path d="M22 22H42V34C42 40 32 45 32 45C32 45 22 40 22 34V22Z" fill="#F4D77B" stroke="#7A5A14" stroke-width="1.5"/>
+            <path d="M32 22V45M22 32H42" stroke="#7A5A14" stroke-width="1.4"/>
+            <text x="32" y="13" text-anchor="middle" fill="#5C420C" font-size="4.8" font-weight="bold" font-family="sans-serif">ST. ANTHONY'S COLLEGE</text>
+            <text x="32" y="55" text-anchor="middle" fill="#5C420C" font-size="4.5" font-weight="bold" font-family="sans-serif">SAN JOSE, ANTIQUE</text>
+          </svg>
+          <!-- Right Seal: Information Technology Department Red & Gold Emblem -->
+          <svg class="${sizeClass}" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Information Technology Department Seal">
+            <circle cx="32" cy="32" r="30" fill="#991B1B" stroke="#F59E0B" stroke-width="2.5"/>
+            <circle cx="32" cy="32" r="22" fill="#B91C1C" stroke="#FDE68A" stroke-width="1.4"/>
+            <circle cx="32" cy="31" r="10" stroke="#FBBF24" stroke-width="2.5" stroke-dasharray="3 2"/>
+            <text x="32" y="34" text-anchor="middle" fill="#FEF08A" font-size="8" font-weight="bold" font-family="sans-serif">IT</text>
+            <text x="32" y="13" text-anchor="middle" fill="#FEF3C7" font-size="4.2" font-weight="bold" font-family="sans-serif">INFORMATION TECHNOLOGY</text>
+            <text x="32" y="54" text-anchor="middle" fill="#FEF3C7" font-size="4.2" font-weight="bold" font-family="sans-serif">ST. ANTHONY'S COLLEGE</text>
+          </svg>
+        </div>
+      `;
+    }
+
+    // -----------------------------------------------------------------------
+    // 3. REAL CERTIFICATES DATA (3 Attached Certificates of Participation)
     // -----------------------------------------------------------------------
     const CERTIFICATES_DATA = [
       {
-        id: 'GGL-UXD-2025-8841',
-        title: 'Google UX Design Professional Certificate',
-        issuer: 'Google / Coursera',
-        date: '2025',
-        category: 'UI/UX Design',
-        description: 'Completed the 7-course end-to-end UX design specialization covering user research, empathy maps, wireframing, low- and high-fidelity Figma prototyping, and moderated usability studies.',
-        skills: ['User Research', 'Wireframing', 'Figma Prototyping', 'Usability Testing', 'Accessibility']
+        id: 'SAC-ITE-2025-0930',
+        title: 'Design Like a Pro: The Core Principles Behind Great Web Design',
+        seminarType: 'ITE Seminar',
+        recipientDisplay: 'Jhon Kennith Blancia',
+        issuer: "St. Anthony's College — Information Technology Department",
+        venue: "St. Anthony's College Audio Visual Room",
+        dateText: '30th Day of September 2025',
+        shortDate: 'Sept 30, 2025',
+        category: 'UI/UX & Web Design',
+        instructorTitle: 'ITE101 Instructor',
+        description: 'Awarded for actively participating during the ITE Seminar on "Design Like a Pro: The Core Principles Behind Great Web Design" held at St. Anthony\'s College Audio Visual Room, San Jose de Buenavista, Antique.',
+        skills: ['Web Design Principles', 'Visual Hierarchy', 'Typography & Layout', 'UI Aesthetics'],
+        renderMiniPreview: () => `
+          <div class="relative aspect-[16/11] bg-gradient-to-br from-slate-50 via-white to-sky-50 border-b border-slate-200/80 overflow-hidden p-3.5 flex flex-col items-center justify-center text-center select-none">
+            <!-- Top-Right & Bottom-Left Royal Blue & Cyan Geometric Ribbons -->
+            <div class="absolute -top-6 -right-8 w-28 h-14 bg-gradient-to-r from-blue-900 to-sky-500 rotate-[24deg] opacity-90"></div>
+            <div class="absolute -top-2 -right-6 w-24 h-3 bg-sky-400 rotate-[24deg] opacity-80"></div>
+            <div class="absolute -bottom-6 -left-8 w-28 h-14 bg-gradient-to-r from-blue-900 to-sky-500 rotate-[24deg] opacity-90"></div>
+            <div class="relative z-10 flex flex-col items-center">
+              ${renderDualCollegeSeals('w-6 h-6')}
+              <p class="font-display font-extrabold text-[11px] tracking-wide text-blue-900 mt-1.5">CERTIFICATE OF PARTICIPATION</p>
+              <p class="text-[7px] uppercase tracking-widest text-blue-800 mt-0.5">IS GIVEN TO</p>
+              <p class="font-script text-xl text-slatex-900 leading-none mt-0.5">Jhon Kennith Blancia</p>
+              <div class="w-32 h-[1.5px] bg-blue-800 mt-0.5"></div>
+              <p class="text-[7.5px] font-bold text-blue-900 mt-1.5 max-w-[210px] leading-tight">“Design Like a Pro: The Core Principles Behind Great Web Design”</p>
+              <p class="text-[6.5px] text-slate-600 mt-1">30th Day of September 2025 &bull; St. Anthony's College</p>
+            </div>
+          </div>
+        `,
+        renderFullReplica: () => `
+          <div class="relative bg-gradient-to-br from-slate-50 via-white to-sky-50/70 p-6 sm:p-10 text-center overflow-hidden border border-slate-200 select-none">
+            <!-- Top-Right Diagonal Royal Blue & Cyan Geometric Accents -->
+            <div class="pointer-events-none absolute -top-10 -right-12 w-56 h-24 bg-gradient-to-r from-[#0B3D91] via-[#1D4ED8] to-[#0EA5E9] rotate-[24deg]"></div>
+            <div class="pointer-events-none absolute top-6 -right-10 w-44 h-6 bg-[#38BDF8]/80 rotate-[24deg]"></div>
+            <div class="pointer-events-none absolute top-14 right-6 w-24 h-[1.5px] bg-[#0284C7] rotate-[24deg]"></div>
+
+            <!-- Bottom-Left Diagonal Royal Blue & Cyan Geometric Accents -->
+            <div class="pointer-events-none absolute -bottom-10 -left-12 w-56 h-24 bg-gradient-to-r from-[#0B3D91] via-[#1D4ED8] to-[#0EA5E9] rotate-[24deg]"></div>
+            <div class="pointer-events-none absolute bottom-6 -left-10 w-44 h-6 bg-[#38BDF8]/80 rotate-[24deg]"></div>
+            <div class="pointer-events-none absolute bottom-14 left-6 w-24 h-[1.5px] bg-[#0284C7] rotate-[24deg]"></div>
+
+            <div class="relative z-10 max-w-xl mx-auto">
+              <!-- Dual Seals -->
+              <div class="flex justify-center mb-3">
+                ${renderDualCollegeSeals('w-12 h-12 sm:w-14 sm:h-14')}
+              </div>
+
+              <!-- Title -->
+              <h4 class="font-display font-extrabold text-2xl sm:text-3xl tracking-tight text-[#0B3D91]">
+                CERTIFICATE OF PARTICIPATION
+              </h4>
+              <p class="text-xs font-semibold tracking-widest text-[#0B3D91] uppercase mt-2">IS GIVEN TO</p>
+
+              <!-- Script Recipient Name + Royal Blue Diamond Line -->
+              <p class="font-script text-4xl sm:text-5xl text-slate-900 mt-3 mb-1">Jhon Kennith Blancia</p>
+              <div class="flex items-center justify-center gap-1 max-w-md mx-auto">
+                <span class="w-2 h-2 rotate-45 border-2 border-[#0B3D91]"></span>
+                <div class="flex-1 h-[2px] bg-[#0B3D91]"></div>
+                <span class="w-2 h-2 rotate-45 border-2 border-[#0B3D91]"></span>
+              </div>
+
+              <!-- Citation -->
+              <p class="text-xs sm:text-sm text-[#0B3D91] mt-4">
+                For actively participating during the ITE Seminar on
+              </p>
+              <p class="font-display font-bold text-sm sm:text-base text-[#0B3D91] mt-1">
+                &ldquo;Design Like a Pro: The Core Principles Behind Great Web Design&rdquo;
+              </p>
+              <p class="text-xs sm:text-sm text-[#0B3D91] mt-1">
+                held at St. Anthony&rsquo;s College Audio Visual Room.
+              </p>
+
+              <!-- Date -->
+              <p class="text-xs sm:text-sm text-[#0B3D91] mt-5">
+                Given this 30<sup>th</sup> Day of September 2025 at St. Anthony&rsquo;s College, San Jose, Antique
+              </p>
+
+              <!-- Signatories -->
+              <div class="mt-7 space-y-5">
+                <div>
+                  <p class="font-script text-2xl text-slate-800 -mb-2">Odette Mae E. Santos</p>
+                  <p class="font-display font-extrabold text-xs sm:text-sm tracking-wide text-[#0B3D91]">ODETTE MAE E. SANTOS, LPT</p>
+                  <p class="text-[11px] text-[#0B3D91]">ITE101 Instructor</p>
+                </div>
+                <div>
+                  <p class="font-script text-2xl text-slate-800 -mb-2">Ana Margarita D. Sitchon</p>
+                  <p class="font-display font-extrabold text-xs sm:text-sm tracking-wide text-[#0B3D91]">ANA MARGARITA D. SITCHON, MIT</p>
+                  <p class="text-[11px] text-[#0B3D91]">Dean, Information Technology Department</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        `
       },
       {
-        id: 'META-FED-2025-4920',
-        title: 'Meta Front-End Developer Professional Certificate',
-        issuer: 'Meta / Coursera',
-        date: '2025',
-        category: 'Web Development',
-        description: 'Verified proficiency in modern JavaScript (ES6+), semantic HTML5, responsive CSS3, React component architecture, version control with Git, and UI/UX principles for web engineers.',
-        skills: ['React', 'JavaScript ES6+', 'HTML5 & CSS3', 'Responsive Design', 'Git & GitHub']
+        id: 'SAC-ITE-2025-1115',
+        title: 'Capstone Project Presentation Techniques & Documentation Standards',
+        seminarType: 'ITE Seminar',
+        recipientDisplay: 'JHON KENNITH S. BLANCIA',
+        issuer: "St. Anthony's College — Information Technology Department",
+        venue: "St. Anthony's College Audio Visual Room",
+        dateText: '15th Day of November 2025',
+        shortDate: 'Nov 15, 2025',
+        category: 'Technical & Career',
+        instructorTitle: 'ITE 101 Instructor',
+        description: 'Awarded for actively participating during the ITE Seminar on "Capstone Project Presentation Techniques & Documentation Standards" held at St. Anthony\'s College Audio Visual Room, San Jose de Buenavista, Antique.',
+        skills: ['Technical Documentation', 'System Architecture Pitch', 'IEEE / ISO Standards', 'Research Defense'],
+        renderMiniPreview: () => `
+          <div class="relative aspect-[16/11] bg-white border-b border-slate-200/80 overflow-hidden p-3.5 flex flex-col items-center justify-center text-center select-none">
+            <!-- Flowing Translucent Blue Wave Ribbons (Top-Right & Bottom-Left) -->
+            <svg class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 320 220" fill="none">
+              <path d="M210 -10 C255 35, 285 95, 330 155 L330 -10 Z" fill="#3B82F6" fill-opacity="0.16"/>
+              <path d="M235 -10 C275 40, 295 85, 330 130" stroke="#2563EB" stroke-opacity="0.35" stroke-width="2"/>
+              <path d="M-10 70 C35 130, 75 175, 145 230 L-10 230 Z" fill="#3B82F6" fill-opacity="0.16"/>
+              <path d="M-10 95 C30 145, 65 180, 120 230" stroke="#2563EB" stroke-opacity="0.35" stroke-width="2"/>
+            </svg>
+            <div class="relative z-10 flex flex-col items-center">
+              <div class="flex items-center gap-1.5 mb-1">
+                ${renderDualCollegeSeals('w-5 h-5')}
+                <div class="text-left leading-tight border-l border-slate-300 pl-1.5">
+                  <span class="block text-[7px] font-bold text-slate-800">St. Anthony's College</span>
+                  <span class="block text-[5.5px] text-slate-500">IT DEPARTMENT</span>
+                </div>
+              </div>
+              <p class="font-serif font-bold text-sm tracking-wider text-slate-800 leading-none mt-1">CERTIFICATE</p>
+              <p class="font-serif font-bold text-[8px] tracking-widest text-royal-700 mt-0.5">OF PARTICIPATION</p>
+              <p class="font-serif font-bold text-[11px] text-royal-700 tracking-wide mt-1.5 border-b border-royal-300 pb-0.5 px-2">JHON KENNITH S. BLANCIA</p>
+              <p class="text-[7px] font-bold text-slate-700 mt-1.5 max-w-[215px] leading-tight">“Capstone Project Presentation Techniques &amp; Documentation Standards”</p>
+              <p class="text-[6.5px] text-slate-500 mt-1">15th Day of November 2025 &bull; St. Anthony's College</p>
+            </div>
+          </div>
+        `,
+        renderFullReplica: () => `
+          <div class="relative bg-white p-6 sm:p-10 text-center overflow-hidden border border-slate-200 select-none">
+            <!-- Subtle Thin Royal Blue Corner Frame -->
+            <div class="pointer-events-none absolute top-4 left-4 w-28 h-28 border-t border-l border-royal-600/60"></div>
+            <div class="pointer-events-none absolute bottom-4 right-4 w-28 h-28 border-b border-r border-royal-600/60"></div>
+
+            <!-- Flowing Translucent Blue Wave Ribbons -->
+            <svg class="pointer-events-none absolute inset-0 w-full h-full" viewBox="0 0 800 560" fill="none" preserveAspectRatio="none">
+              <path d="M520 0 C630 110, 710 240, 800 390 L800 0 Z" fill="#3B82F6" fill-opacity="0.14"/>
+              <path d="M565 0 C665 120, 735 230, 800 340" stroke="#2563EB" stroke-opacity="0.35" stroke-width="2.5"/>
+              <path d="M610 0 C700 115, 755 205, 800 295" stroke="#60A5FA" stroke-opacity="0.45" stroke-width="2"/>
+              <path d="M0 170 C105 320, 210 435, 390 560 L0 560 Z" fill="#3B82F6" fill-opacity="0.14"/>
+              <path d="M0 225 C95 355, 190 455, 335 560" stroke="#2563EB" stroke-opacity="0.35" stroke-width="2.5"/>
+              <path d="M0 280 C85 390, 165 475, 280 560" stroke="#60A5FA" stroke-opacity="0.45" stroke-width="2"/>
+            </svg>
+
+            <div class="relative z-10 max-w-xl mx-auto">
+              <!-- Top Institution Header -->
+              <div class="inline-flex items-center justify-center gap-3 mb-5 text-left">
+                ${renderDualCollegeSeals('w-11 h-11 sm:w-12 sm:h-12')}
+                <div class="border-l border-slate-300 pl-3 leading-snug">
+                  <p class="font-serif font-bold text-sm sm:text-base text-slate-800">St. Anthony&rsquo;s College</p>
+                  <p class="text-[10px] sm:text-[11px] font-semibold tracking-wider text-slate-600 uppercase">INFORMATION TECHNOLOGY DEPARTMENT</p>
+                  <p class="text-[10px] sm:text-[11px] text-slate-500">San Jose de Buenavista, Antique</p>
+                </div>
+              </div>
+
+              <!-- Serif Heading -->
+              <h4 class="font-serif font-bold text-4xl sm:text-5xl tracking-wider text-slate-800 leading-none">
+                CERTIFICATE
+              </h4>
+              <p class="font-serif font-bold text-base sm:text-lg tracking-[0.2em] text-[#1D4ED8] mt-1">
+                OF PARTICIPATION
+              </p>
+
+              <p class="font-serif text-sm text-slate-600 mt-5">Is Given To</p>
+
+              <!-- Recipient Name + Circle-Endpoint Underline -->
+              <p class="font-serif font-bold text-2xl sm:text-4xl text-[#1D4ED8] tracking-wide mt-2">
+                JHON KENNITH S. BLANCIA
+              </p>
+              <div class="flex items-center justify-center max-w-lg mx-auto mt-1">
+                <span class="w-2 h-2 rounded-full border border-royal-400"></span>
+                <div class="flex-1 h-[1.5px] bg-royal-300"></div>
+                <span class="w-2 h-2 rounded-full border border-royal-400"></span>
+              </div>
+
+              <!-- Citation -->
+              <p class="font-serif text-sm sm:text-base text-slate-700 mt-5">
+                For actively participating during the ITE Seminar on
+              </p>
+              <p class="font-serif font-bold text-sm sm:text-base text-slate-800 mt-1">
+                &ldquo;Capstone Project Presentation Techniques &amp; Documentation Standards&rdquo;
+              </p>
+              <p class="font-serif text-sm sm:text-base text-slate-700 mt-1">
+                held at St. Anthony&rsquo;s College Audio Visual Room
+              </p>
+
+              <!-- Date -->
+              <p class="font-serif text-xs sm:text-sm text-slate-700 mt-5">
+                Given this 15<sup>th</sup> Day of November 2025 at St. Anthony&rsquo;s College, San Jose, Antique
+              </p>
+
+              <!-- Signatories -->
+              <div class="mt-7 space-y-5">
+                <div>
+                  <p class="font-script text-2xl text-slate-800 -mb-2">Odette Mae E. Santos</p>
+                  <p class="font-serif font-bold text-xs sm:text-sm tracking-wider text-[#1D4ED8]">ODETTE MAE E. SANTOS, LPT</p>
+                  <p class="font-serif text-xs text-slate-600">ITE 101 Instructor</p>
+                </div>
+                <div>
+                  <p class="font-script text-2xl text-slate-800 -mb-2">Ana Margarita D. Sitchon</p>
+                  <p class="font-serif font-bold text-xs sm:text-sm tracking-wider text-[#1D4ED8]">ANA MARGARITA D. SITCHON, MIT</p>
+                  <p class="font-serif text-xs text-slate-600">Dean, Information Technology Department</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        `
       },
       {
-        id: 'FCC-RWD-2024-7319',
-        title: 'Responsive Web Design & Accessibility Certification',
-        issuer: 'freeCodeCamp',
-        date: '2024',
-        category: 'Web Development',
-        description: 'Built 5 responsive, WCAG-aligned web projects demonstrating fluid CSS Grid/Flexbox layouts, semantic landmarks, keyboard navigation, and mobile-first breakpoints.',
-        skills: ['CSS Grid & Flexbox', 'WCAG Accessibility', 'Mobile-First UI', 'Semantic HTML']
-      },
-      {
-        id: 'DSC-UIS-2026-1042',
-        title: 'UI Design Systems & Component Architecture',
-        issuer: 'Design Systems Collective',
-        date: '2026',
-        category: 'UI/UX Design',
-        description: 'Mastered multi-brand design token architecture, Figma component variants, auto-layout constraints, and seamless developer handoff documentation.',
-        skills: ['Design Tokens', 'Figma Variants', 'Component Libraries', 'Design-to-Code']
-      },
-      {
-        id: 'SAC-ISO-2026-0012',
-        title: 'ISO/IEC 25010 Software Quality & Usability Excellence',
-        issuer: "St. Anthony's College — BSIT",
-        date: '2026',
-        category: 'UI/UX Design',
-        description: 'Awarded for achieving a 0.02 heuristic usability severity score and 4.79/5.00 ("Excellent") software quality evaluation across human-centered web and mobile systems.',
-        skills: ['Heuristic Evaluation', 'ISO/IEC 25010', 'Human-Computer Interaction', 'QA Testing']
-      },
-      {
-        id: 'TWL-MOD-2025-6630',
-        title: 'Modern Utility-First UI Engineering with Tailwind CSS',
-        issuer: 'Front-End Engineering Track',
-        date: '2025',
-        category: 'Web Development',
-        description: 'Certified mastery in custom Tailwind configuration, design-token theming, micro-interaction transitions, and zero-bloat responsive web interfaces.',
-        skills: ['Tailwind CSS', 'Design Token Config', 'Micro-Interactions', 'UI Performance']
+        id: 'SAC-ITE-2025-1114',
+        title: 'Mock Interview Workshop',
+        seminarType: 'ITE Seminar',
+        recipientDisplay: 'JHON KENNITH S. BLANCIA',
+        issuer: "St. Anthony's College — Information Technology Department",
+        venue: "St. Anthony's College Audio Visual Room",
+        dateText: '14th Day of November 2025',
+        shortDate: 'Nov 14, 2025',
+        category: 'Technical & Career',
+        instructorTitle: 'ITE 101 Instructor',
+        description: 'Awarded for actively participating during the ITE Seminar on "Mock Interview Workshop" held at St. Anthony\'s College Audio Visual Room, San Jose de Buenavista, Antique.',
+        skills: ['Technical Communication', 'Portfolio Walkthrough', 'Career Readiness', 'Professional Pitching'],
+        renderMiniPreview: () => `
+          <div class="relative aspect-[16/11] bg-white border-b border-slate-200/80 overflow-hidden p-3.5 flex flex-col items-center justify-center text-center select-none">
+            <!-- Double Gold Inner Border -->
+            <div class="absolute inset-2 border border-amber-500/70 rounded-md pointer-events-none"></div>
+            <!-- Bottom Maroon & Gold Waves -->
+            <svg class="absolute bottom-0 inset-x-0 w-full h-11 pointer-events-none" viewBox="0 0 320 44" fill="none" preserveAspectRatio="none">
+              <path d="M0 10 C45 14, 75 28, 110 44 L0 44 Z" fill="#D4AF37" fill-opacity="0.75"/>
+              <path d="M0 22 C40 25, 65 34, 95 44 L0 44 Z" fill="#5B0E14"/>
+              <path d="M320 10 C275 14, 245 28, 210 44 L320 44 Z" fill="#D4AF37" fill-opacity="0.75"/>
+              <path d="M320 22 C280 25, 255 34, 225 44 L320 44 Z" fill="#5B0E14"/>
+            </svg>
+            <div class="relative z-10 flex flex-col items-center">
+              ${renderDualCollegeSeals('w-6 h-6')}
+              <p class="font-serif font-bold text-[11px] tracking-wider text-amber-700 mt-1.5">CERTIFICATE OF PARTICIPATION</p>
+              <div class="w-24 h-[1px] bg-amber-600 my-0.5"></div>
+              <p class="text-[6.5px] uppercase tracking-widest text-slate-600">IS GIVEN TO</p>
+              <p class="font-serif font-bold text-[11px] text-[#6B141A] tracking-wide mt-0.5 border-b border-[#6B141A]/40 pb-0.5 px-2">JHON KENNITH S. BLANCIA</p>
+              <p class="text-[7.5px] font-bold text-slate-800 mt-1.5">“Mock Interview Workshop”</p>
+              <p class="text-[6.5px] text-slate-500 mt-1">14th Day of November 2025 &bull; St. Anthony's College</p>
+            </div>
+          </div>
+        `,
+        renderFullReplica: () => `
+          <div class="relative bg-white p-6 sm:p-10 text-center overflow-hidden border border-slate-200 select-none">
+            <!-- Ornate Double Gold Border -->
+            <div class="pointer-events-none absolute inset-3 border-2 border-[#B48A3E]"></div>
+            <div class="pointer-events-none absolute inset-4 border border-[#D4AF37]/80"></div>
+
+            <!-- Flowing Maroon & Metallic Gold Waves along Bottom Corners -->
+            <svg class="pointer-events-none absolute bottom-0 inset-x-0 w-full h-24" viewBox="0 0 800 110" fill="none" preserveAspectRatio="none">
+              <path d="M0 15 C115 24, 185 62, 265 110 L0 110 Z" fill="#D4AF37" fill-opacity="0.75"/>
+              <path d="M0 32 C105 40, 170 72, 240 110 L0 110 Z" fill="#E5C158" fill-opacity="0.65"/>
+              <path d="M0 52 C95 58, 150 82, 210 110 L0 110 Z" fill="#5B0E14"/>
+              <path d="M800 15 C685 24, 615 62, 535 110 L800 110 Z" fill="#D4AF37" fill-opacity="0.75"/>
+              <path d="M800 32 C695 40, 630 72, 560 110 L800 110 Z" fill="#E5C158" fill-opacity="0.65"/>
+              <path d="M800 52 C705 58, 650 82, 590 110 L800 110 Z" fill="#5B0E14"/>
+            </svg>
+
+            <div class="relative z-10 max-w-xl mx-auto">
+              <!-- Dual Seals -->
+              <div class="flex justify-center mb-3">
+                ${renderDualCollegeSeals('w-12 h-12 sm:w-14 sm:h-14')}
+              </div>
+
+              <!-- Gold Serif Heading -->
+              <h4 class="font-serif font-bold text-2xl sm:text-4xl tracking-wider text-[#9A742B]">
+                CERTIFICATE OF PARTICIPATION
+              </h4>
+
+              <!-- Ornamental Gold Divider -->
+              <div class="flex items-center justify-center gap-2 max-w-xs mx-auto my-2">
+                <div class="flex-1 h-[1.5px] bg-[#B48A3E]"></div>
+                <span class="w-2.5 h-2.5 rotate-45 bg-[#9A742B]"></span>
+                <div class="flex-1 h-[1.5px] bg-[#B48A3E]"></div>
+              </div>
+
+              <p class="text-xs font-semibold tracking-widest text-slate-700 uppercase mt-2">IS GIVEN TO</p>
+
+              <!-- Deep Maroon Recipient Name -->
+              <p class="font-serif font-bold text-2xl sm:text-4xl text-[#6B141A] tracking-wide mt-2 pb-1.5 border-b border-[#6B141A]/50 max-w-lg mx-auto">
+                JHON KENNITH S. BLANCIA
+              </p>
+
+              <!-- Citation -->
+              <p class="text-xs sm:text-sm text-slate-700 mt-4">
+                For actively participating during the ITE Seminar on
+              </p>
+              <p class="font-display font-bold text-sm sm:text-base text-slate-900 mt-1">
+                &ldquo;Mock Interview Workshop&rdquo;
+              </p>
+              <p class="text-xs sm:text-sm text-slate-700 mt-1">
+                held at St. Anthony&rsquo;s College Audio Visual Room.
+              </p>
+
+              <!-- Date -->
+              <p class="text-xs sm:text-sm text-slate-700 mt-5">
+                Given this 14<sup>th</sup> Day of November 2025 at St. Anthony&rsquo;s College, San Jose, Antique
+              </p>
+
+              <!-- Signatories -->
+              <div class="mt-7 space-y-5 pb-4">
+                <div>
+                  <p class="font-script text-2xl text-slate-800 -mb-2">Odette Mae E. Santos</p>
+                  <p class="font-display font-extrabold text-xs sm:text-sm tracking-wide text-slate-900">ODETTE MAE E. SANTOS, LPT</p>
+                  <p class="text-[11px] text-slate-600">ITE 101 Instructor</p>
+                </div>
+                <div>
+                  <p class="font-script text-2xl text-slate-800 -mb-2">Ana Margarita D. Sitchon</p>
+                  <p class="font-display font-extrabold text-xs sm:text-sm tracking-wide text-slate-900">ANA MARGARITA D. SITCHON, MIT</p>
+                  <p class="text-[11px] text-slate-600">Dean, Information Technology Department</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        `
       }
     ];
 
@@ -1302,35 +1578,41 @@
       grid.innerHTML = filtered.map((cert) => `
         <article class="bg-white rounded-3xl border border-slate-200 hover:border-royal-300 shadow-card hover:shadow-soft transition-all duration-300 flex flex-col justify-between overflow-hidden group">
           <div>
-            <!-- Certificate Header Ribbon -->
-            <div class="bg-gradient-to-r from-royal-50 via-white to-blue-50/60 px-5 py-4 border-b border-slate-200/80 flex items-center justify-between gap-2">
-              <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl bg-royal-600 text-white flex items-center justify-center shadow-xs shrink-0">
-                  <i data-lucide="award" class="w-5 h-5"></i>
-                </div>
-                <div>
-                  <span class="block text-[10px] font-bold uppercase tracking-wider text-royal-600">${escapeHtml(cert.category)}</span>
-                  <span class="block font-mono text-[11px] font-semibold text-slate-500">${escapeHtml(cert.id)}</span>
-                </div>
-              </div>
-              <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs font-bold text-slatex-900">${escapeHtml(cert.date)}</span>
+            <!-- Authentic Visual Certificate Preview Thumbnail -->
+            <div onclick="openCertModal('${cert.id}')" class="cursor-pointer group-hover:scale-[1.01] transition-transform duration-300">
+              ${cert.renderMiniPreview()}
             </div>
 
             <div class="p-6">
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <span class="px-2.5 py-0.5 rounded-md bg-royal-50 text-royal-700 border border-royal-100 text-[10px] font-bold uppercase tracking-wider">
+                  ${escapeHtml(cert.category)}
+                </span>
+                <span class="text-xs font-semibold text-slate-500">${escapeHtml(cert.shortDate)}</span>
+              </div>
+
               <h3 class="font-display font-bold text-base sm:text-lg text-slatex-900 group-hover:text-royal-600 transition-colors leading-snug">
-                ${escapeHtml(cert.title)}
+                &ldquo;${escapeHtml(cert.title)}&rdquo;
               </h3>
               <p class="text-xs font-semibold text-royal-600 mt-1.5">${escapeHtml(cert.issuer)}</p>
-              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mt-3 line-clamp-2">
-                ${escapeHtml(cert.description)}
+              <p class="text-xs text-slate-500 mt-1 flex items-center gap-1.5">
+                <i data-lucide="map-pin" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i>
+                <span>${escapeHtml(cert.venue)}</span>
               </p>
+
+              <!-- Skills Tags -->
+              <div class="flex flex-wrap gap-1.5 mt-4 pt-3.5 border-t border-slate-100">
+                ${cert.skills.slice(0, 3).map(skill => `
+                  <span class="px-2 py-0.5 rounded-md bg-slatex-50 text-slatex-700 border border-slate-200/70 text-[10px] font-medium">${escapeHtml(skill)}</span>
+                `).join('')}
+              </div>
             </div>
           </div>
 
           <div class="px-6 pb-6 pt-1">
             <button type="button" onclick="openCertModal('${cert.id}')" class="w-full py-2.5 px-4 rounded-xl text-xs font-semibold text-royal-600 bg-royal-50 hover:bg-royal-600 hover:text-white transition-colors inline-flex items-center justify-center gap-2">
               <i data-lucide="eye" class="w-4 h-4"></i>
-              <span>Verify &amp; View Certificate</span>
+              <span>View Full Certificate</span>
             </button>
           </div>
         </article>
@@ -1340,7 +1622,7 @@
     }
 
     // -----------------------------------------------------------------------
-    // 3. VISUAL DESIGN & UI GALLERY DATA + LIGHTBOX (8 Tiles, NO PulseMetrics)
+    // 4. VISUAL DESIGN & UI GALLERY DATA + LIGHTBOX (8 Tiles, NO PulseMetrics)
     // -----------------------------------------------------------------------
     const GALLERY_ITEMS = [
       {
@@ -1586,7 +1868,7 @@
     }
 
     // -----------------------------------------------------------------------
-    // 4. MODAL & LIGHTBOX CONTROLLERS
+    // 5. MODAL & LIGHTBOX CONTROLLERS
     // -----------------------------------------------------------------------
     function openModal(modalId) {
       const modal = document.getElementById(modalId);
@@ -1641,18 +1923,12 @@
       const cert = CERTIFICATES_DATA.find(c => c.id === certId);
       if (!cert) return;
 
-      document.getElementById('cm-title').textContent = cert.title;
-      document.getElementById('cm-desc').textContent = cert.description;
-      document.getElementById('cm-issuer').textContent = cert.issuer;
-      document.getElementById('cm-date').textContent = cert.date;
-      document.getElementById('cm-id').textContent = cert.id;
+      document.getElementById('cm-modal-heading').textContent = `ITE Seminar: "${cert.title}"`;
+      document.getElementById('cm-replica-stage').innerHTML = cert.renderFullReplica();
 
-      document.getElementById('cm-skills').innerHTML = cert.skills.map(skill => `
-        <span class="px-2.5 py-1 rounded-full bg-white border border-royal-200 text-royal-700 text-[11px] font-semibold">${escapeHtml(skill)}</span>
-      `).join('');
-
+      const citation = `Certificate of Participation — "${cert.title}" | Issued to Jhon Kennith S. Blancia on ${cert.dateText} by St. Anthony's College, Information Technology Department, San Jose de Buenavista, Antique.`;
       const copyBtn = document.getElementById('cm-copy-btn');
-      copyBtn.onclick = () => copyText(cert.id, `Verification ID ${cert.id} copied!`);
+      copyBtn.onclick = () => copyText(citation, 'Certificate citation copied to clipboard!');
 
       openModal('cert-modal');
       if (window.lucide) lucide.createIcons();
@@ -1681,7 +1957,7 @@
     }
 
     // -----------------------------------------------------------------------
-    // 5. FILTER TAB EVENT HANDLERS
+    // 6. FILTER TAB EVENT HANDLERS
     // -----------------------------------------------------------------------
     document.querySelectorAll('.project-filter-btn').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -1717,7 +1993,7 @@
     });
 
     // -----------------------------------------------------------------------
-    // 6. CONTACT FORM VALIDATION, MOBILE MENU, KEYBOARD & CLIPBOARD
+    // 7. CONTACT FORM VALIDATION, MOBILE MENU, KEYBOARD & CLIPBOARD
     // -----------------------------------------------------------------------
     document.getElementById('contact-form').addEventListener('submit', (e) => {
       e.preventDefault();
