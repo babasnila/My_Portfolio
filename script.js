@@ -34,7 +34,7 @@ contactForm.addEventListener("submit", (event) => {
   const body = encodeURIComponent(
     "Name: " + data.get("name") + "\nEmail: " + data.get("email") + "\n\n" + data.get("message")
   );
-  window.location.href = "mailto:you@example.com?subject=" + subject + "&body=" + body;
+  window.location.href = "mailto:blanciajhon@sac.edu.ph?subject=" + subject + "&body=" + body;
 });
 
 
@@ -61,3 +61,4 @@ if (reduceMotion || !("IntersectionObserver" in window)) {
     projectObserver.observe(card);
   });
 }
+
