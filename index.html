@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#080d13" />
+  <meta name="theme-color" content="#fbfbfc" />
   <meta name="description" content="Official portfolio of Jhon Kennith Blancia, a web designer and developer from the Philippines. Explore selected projects, skills, and contact details." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://my-portfolio-sooty-beta-20.vercel.app/" />
@@ -18,6 +18,10 @@
   <meta name="twitter:description" content="Official portfolio of Jhon Kennith Blancia, a web designer and developer from the Philippines." />
   <meta name="twitter:image" content="https://my-portfolio-sooty-beta-20.vercel.app/profile.jpg" />
   <title>Jhon Kennith Blancia | Web Designer &amp; Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -29,80 +33,64 @@
     "address": { "@type": "PostalAddress", "addressCountry": "PH" }
   }
   </script>
-  <title>Jhon Kennith Blancia | Portfolio</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <header class="site-header">
     <nav class="nav container" aria-label="Main navigation">
-      <a class="brand" href="#home"><span class="brand-mark">JB</span><span>JHON <b>BLANCIA</b></span></a>
+      <a class="brand" href="#home" aria-label="Jhon Kennith Blancia home"><span class="brand-mark">JB</span><span><b>JHON BLANCIA</b><small>Web Designer &amp; Developer</small></span></a>
       <button class="menu-toggle" id="menu-toggle" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
-      <div class="nav-menu" id="nav-menu">
-        <a class="active" href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a>
-        <a class="nav-cta" href="#contact">LET'S TALK <span>↗</span></a>
-      </div>
+      <div class="nav-menu" id="nav-menu"><a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Portfolio</a><a href="#contact">Contact</a><a class="nav-download" href="mailto:blanciajhon@sac.edu.ph">LET'S TALK <span>↗</span></a></div>
     </nav>
   </header>
   <main id="home">
-    <section class="hero">
+    <section class="hero-section">
       <div class="container hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow"><span></span> HELLO, I'M</p>
-          <h1>Jhon Kennith<br /><em>Blancia</em></h1>
-          <h2>Web Designer &amp; Developer <span class="cursor">|</span></h2>
-          <p class="hero-intro">I create thoughtful digital experiences that bring ideas to life. I care about clean design, useful details, and websites that feel great to use.</p>
-          <div class="hero-actions"><a class="button button-accent" href="#contact">HIRE ME <span>→</span></a><a class="button button-outline" href="#projects">VIEW MY WORK <span>▦</span></a></div>
-          <p class="availability"><i></i> AVAILABLE FOR OPPORTUNITIES</p>
-          <div class="social-links"><a href="#contact" aria-label="GitHub">GH</a><a href="#contact" aria-label="LinkedIn">in</a><a href="#contact" aria-label="Email">✉</a></div>
+        <div class="hero-copy reveal">
+          <p class="eyebrow">HELLO, I'M</p>
+          <h1>Jhon Kennith<br /><span>Blancia</span></h1>
+          <h2>Web Designer &amp; Developer</h2>
+          <p class="hero-description">I create thoughtful digital experiences that bring ideas to life. I care about clean design, useful details, and websites that feel great to use.</p>
+          <div class="hero-actions"><a class="button button-red" href="#projects">View My Work <span>→</span></a><a class="button button-light" href="mailto:blanciajhon@sac.edu.ph">Hire Me <span>✉</span></a></div>
+          <div class="social-row"><a href="mailto:blanciajhon@sac.edu.ph" aria-label="Email Jhon">✉</a><a href="#projects" aria-label="View portfolio projects">▣</a><span>OPEN TO OPPORTUNITIES</span></div>
         </div>
-        <div class="hero-visual">
-          <div class="hero-halo"></div><div class="hero-halo halo-two"></div>
-          <div class="portrait photo-slot"><img src="profile.jpg" alt="Portrait of Jhon Kennith Blancia" onerror="this.hidden=true" /><span class="photo-placeholder"><b>ADD YOUR PORTRAIT</b><small>profile.jpg</small></span></div>
-          <div class="tech-tag tag-a"><span class="tag-icon green">◆</span> HTML / CSS</div><div class="tech-tag tag-b"><span class="tag-icon blue">✦</span> JavaScript</div><div class="tech-tag tag-c"><span class="tag-icon orange">◈</span> UI DESIGN</div>
-          <span class="hero-orbit-dot"></span>
+        <div class="hero-visual reveal reveal-delay">
+          <div class="hero-shape shape-back"></div><div class="hero-shape shape-front"></div>
+          <div class="hero-photo photo-slot"><img src="profile.jpg" alt="Portrait of Jhon Kennith Blancia" onerror="this.hidden=true" /><span class="photo-placeholder"><b>ADD YOUR PORTRAIT</b><small>profile.jpg</small></span></div>
+          <p class="hero-note">Designing<br /><em>better</em><br />experiences<span></span></p>
+          <a class="scroll-cue" href="#skills">SCROLL DOWN <b>↓</b></a>
         </div>
       </div>
     </section>
-    <section class="about section-rule" id="about"><div class="container about-grid">
-      <div class="section-label"><p class="eyebrow"><span></span> ABOUT ME</p><h2>Building digital<br />solutions that<br /><em>make a difference.</em></h2><p class="body-copy">I’m a curious designer and developer who enjoys turning ideas into clear, user-friendly digital experiences. I’m always learning, experimenting, and looking for thoughtful ways to solve problems.</p></div>
-      <div class="about-detail"><div class="info-card"><p><span>⌖</span><b>Based in</b><small>Philippines</small></p><p><span>✉</span><b>Email</b><small>blanciajhon@sac.edu.ph</small></p><p><span>◷</span><b>Availability</b><small>Open to opportunities</small></p></div><div class="signature">Jhon Blancia</div></div>
-      <div class="stats"><div><strong>01<span>+</span></strong><small>Curious mind</small></div><div><strong>∞</strong><small>Ideas to explore</small></div><div><strong>100<span>%</span></strong><small>Care in every detail</small></div><a href="#contact" class="resume-link">LET'S CONNECT <span>↗</span></a></div>
-    </div></section>
-    <section class="services section-rule" id="services"><div class="container"><div class="section-title"><div><p class="eyebrow"><span></span> WHAT I DO</p><h2>My <em>Services</em></h2></div><p>Thoughtful design and development<br />for the web.</p></div><div class="service-grid">
-      <article class="service-card"><span class="service-icon">⌘</span><h3>Web Design</h3><p>Clean, engaging layouts designed to make your content easy to explore.</p><a href="#contact">LET'S TALK <span>→</span></a></article>
-      <article class="service-card"><span class="service-icon">▣</span><h3>Frontend Development</h3><p>Responsive websites built with care for different screens and devices.</p><a href="#contact">LET'S TALK <span>→</span></a></article>
-      <article class="service-card"><span class="service-icon">◉</span><h3>Personal Portfolio</h3><p>A distinctive online home to introduce you and show your work.</p><a href="#contact">LET'S TALK <span>→</span></a></article>
-      <article class="service-card"><span class="service-icon">✳</span><h3>Creative Projects</h3><p>From early ideas to polished details, let's build something useful.</p><a href="#contact">LET'S TALK <span>→</span></a></article>
-    </div></div></section>
-    <section class="skills section-rule" id="skills"><div class="container skills-grid"><div><p class="eyebrow"><span></span> MY EXPERTISE</p><h2>Skills &amp; <em>Technologies</em></h2><p class="body-copy">The tools I use to explore ideas and build for the web.</p><div class="skill-bars"><div class="skill-row"><span>HTML &amp; CSS</span><b>90%</b><i><u style="width:90%"></u></i></div><div class="skill-row"><span>JavaScript</span><b>75%</b><i><u style="width:75%"></u></i></div><div class="skill-row"><span>Responsive Design</span><b>85%</b><i><u style="width:85%"></u></i></div><div class="skill-row"><span>UI Design</span><b>70%</b><i><u style="width:70%"></u></i></div></div></div>
-      <div class="tool-grid"><div><b>5</b><span>HTML</span></div><div><b>✦</b><span>CSS</span></div><div><b>JS</b><span>JavaScript</span></div><div><b>F</b><span>Figma</span></div><div><b>GH</b><span>GitHub</span></div><div><b>⌘</b><span>VS Code</span></div><div><b>◉</b><span>Responsive</span></div><div><b>↗</b><span>Learning</span></div></div>
-    </div></section>
-    <section class="projects section-rule" id="projects"><div class="container"><div class="section-title"><div><p class="eyebrow"><span></span> FEATURED WORK</p><h2>Selected <em>Projects</em></h2></div><p>A few things I’ve made<br />and ideas I’m exploring.</p></div><div class="project-grid">
-      <article class="project-card"><div class="project-image project-cover cover-invest"><div class="cover-top"><span>YEAR 1</span><span>2024</span></div><strong>INVESTRACTURE</strong><span class="cover-bottom">INVESTMENT PARTNERSHIP PLATFORM</span></div><div class="project-info"><div><h3>Investracture</h3><p>Mobile platform connecting entrepreneurs with potential investors and business partners.</p></div><span>SYSTEM PROJECT</span></div></article>
-      <article class="project-card"><div class="project-image project-cover cover-blood"><div class="cover-top"><span>YEAR 2</span><span>2025</span></div><strong>BLOOD<br />DONATION</strong><span class="cover-bottom">COMMUNITY ENGAGEMENT APP</span></div><div class="project-info"><div><h3>Blood Donation Community App</h3><p>Mobile-based community engagement platform for blood donation.</p></div><span>IM 102 · CC106</span></div></article>
-      <article class="project-card"><div class="project-image project-cover cover-tri"><div class="cover-top"><span>YEAR 3</span><span>2026</span></div><strong>TRI-LIGTAS</strong><span class="cover-bottom">DRIVER REGISTRY · QR · VIOLATION LOG</span></div><div class="project-info"><div><h3>Tri-Ligtas</h3><p>Tricycle driver registry and violation logging for San Jose, Antique.</p></div><span>SIA 102</span></div></article>
-      <article class="project-card"><div class="project-image project-cover cover-clinic"><div class="cover-top"><span>YEAR 4 · CAPSTONE</span><span>2026</span></div><strong>CLINICSYS</strong><span class="cover-bottom">AI · RFID CHECK-IN · TOPSIS</span></div><div class="project-info"><div><h3>ClinicSys</h3><p>AI-assisted clinic decision support and medical supply prioritization for public high schools in Antique.</p></div><span>CAPSTONE</span></div></article></div></div></section>
-    <section class="testimonials section-rule"><div class="container"><div class="section-title"><div><p class="eyebrow"><span></span> KIND WORDS</p><h2>What people <em>say</em></h2></div><p>Replace these sample cards<br />with real feedback when ready.</p></div><div class="quote-grid">
-      <blockquote><div class="stars">★★★★★</div><p>“Jhon was thoughtful, reliable, and brought a great eye to every detail.”</p><footer><span class="avatar">A</span><span><b>Client Name</b><small>Project collaborator</small></span></footer></blockquote>
-      <blockquote><div class="stars">★★★★★</div><p>“The process felt clear from start to finish, and the result looks wonderful.”</p><footer><span class="avatar">M</span><span><b>Client Name</b><small>Project collaborator</small></span></footer></blockquote>
-      <blockquote><div class="stars">★★★★★</div><p>“A creative problem solver who really cares about making a useful experience.”</p><footer><span class="avatar">S</span><span><b>Client Name</b><small>Project collaborator</small></span></footer></blockquote>
-    </div></div></section>
-    <section class="contact section-rule" id="contact"><div class="container contact-grid"><div><p class="eyebrow"><span></span> GET IN TOUCH</p><h2>Let’s build something<br /><em>great together.</em></h2><p class="body-copy">Have a project idea or want to say hello? Send me a message and let’s start a conversation.</p><div class="contact-list"><p><span>✉</span><span><b>Email</b><small>blanciajhon@sac.edu.ph</small></span></p><p><span>⌖</span><span><b>Location</b><small>Philippines</small></span></p></div></div>
-      <form class="contact-form" id="contact-form"><label>Your name<input name="name" placeholder="Name" required /></label><label>Your email<input name="email" type="email" placeholder="Email" required /></label><label class="full">What would you like to talk about?<textarea name="message" placeholder="Tell me a little about it..." rows="4" required></textarea></label><button class="button button-accent" type="submit">OPEN EMAIL TO SEND <span>→</span></button><small class="form-note">This opens your email app. Update the email address in index.html first.</small></form>
-    </div></section>
+    <section class="skills-band section-pad" id="skills">
+      <div class="container skills-band-grid">
+        <div class="skills-intro reveal"><p class="eyebrow">MY SKILLS</p><h2>Design skills that<br />bring ideas to life</h2><p>Tools and techniques I use to create useful, clear digital products.</p><a class="text-button" href="#projects">Explore Projects <span>→</span></a></div>
+        <div class="skill-cards">
+          <article class="skill-card reveal"><span class="skill-icon icon-html">&lt;/&gt;</span><h3>HTML &amp; CSS</h3><p>Web development</p><div class="skill-track"><i style="--level:90%"></i></div></article>
+          <article class="skill-card reveal"><span class="skill-icon icon-js">JS</span><h3>JavaScript</h3><p>Interactive web</p><div class="skill-track"><i style="--level:75%"></i></div></article>
+          <article class="skill-card reveal"><span class="skill-icon icon-ui">✦</span><h3>Figma</h3><p>UI/UX design</p><div class="skill-track"><i style="--level:70%"></i></div></article>
+          <article class="skill-card reveal"><span class="skill-icon icon-git">GH</span><h3>GitHub</h3><p>Version control</p><div class="skill-track"><i style="--level:65%"></i></div></article>
+        </div>
+      </div>
+    </section>
+    <section class="about-section section-pad" id="about">
+      <div class="container about-grid">
+        <div class="about-visual reveal"><div class="about-red-shape"></div><div class="about-photo photo-slot"><img src="profile.jpg" alt="Jhon Kennith Blancia, web designer and developer" onerror="this.hidden=true" /><span class="photo-placeholder"><b>JKB</b><small>Creative work in progress</small></span></div><span class="about-sticker"><b>✦</b><strong>Curious<br />by nature</strong></span></div>
+        <div class="about-copy reveal reveal-delay"><p class="eyebrow">ABOUT ME</p><h2>I'm Jhon Kennith<br /><span>Web Designer</span></h2><p>I’m a curious designer and developer who enjoys turning ideas into clear, user-friendly digital experiences. I’m always learning, experimenting, and looking for thoughtful ways to solve problems.</p><p>From the first idea to the final details, I aim to make websites that feel simple to use and memorable to explore.</p><div class="about-stats"><div><b>4</b><span>College projects</span></div><div><b>3</b><span>Years of learning</span></div><div><b>∞</b><span>Ideas to explore</span></div></div><a class="button button-red" href="mailto:blanciajhon@sac.edu.ph">Let's Work Together <span>→</span></a></div>
+      </div>
+    </section>
+    <section class="projects-section section-pad" id="projects">
+      <div class="container"><div class="section-heading reveal"><div><p class="eyebrow">MY PORTFOLIO</p><h2>Featured <span>Projects</span></h2><p>A collection of college projects, arranged from Year 1 through capstone.</p></div><span class="heading-mark">SELECTED WORK <b>↘</b></span></div>
+        <div class="project-grid">
+          <article class="project-card reveal"><div class="project-art art-invest"><span class="art-year">YEAR 1 · 2024</span><div class="phone phone-one"><b>INVESTRACTURE</b><i></i><i></i><i></i><small>Find a partner</small></div><div class="phone phone-two"><span>INVEST</span><b>₱ 25,000</b><i></i><i></i><i></i></div><span class="art-orb"></span></div><div class="project-meta"><div><h3>Investracture</h3><p>Mobile platform connecting entrepreneurs with potential investors and partners.</p></div><span>SYSTEM PROJECT</span></div></article>
+          <article class="project-card reveal"><div class="project-art art-blood"><span class="art-year">YEAR 2 · 2025</span><div class="blood-drop">+</div><div class="blood-ui"><b>DONATE BLOOD</b><span>Be someone's reason to smile.</span><i></i><i></i><strong>Find a donor</strong></div><span class="art-orb"></span></div><div class="project-meta"><div><h3>Blood Donation Community App</h3><p>Mobile community platform supporting blood donation and engagement.</p></div><span>IM 102 · CC106</span></div></article>
+          <article class="project-card reveal"><div class="project-art art-tri"><span class="art-year">YEAR 3 · 2026</span><div class="map-lines"></div><div class="tri-card"><b>TRI-LIGTAS</b><span>DRIVER VERIFIED</span><i>✓</i><small>San Jose, Antique</small></div><div class="qr-mark">▦</div><span class="art-orb"></span></div><div class="project-meta"><div><h3>Tri-Ligtas</h3><p>Tricycle driver registry and QR-based violation logging system.</p></div><span>SIA 102</span></div></article>
+          <article class="project-card reveal"><div class="project-art art-clinic"><span class="art-year">YEAR 4 · CAPSTONE</span><div class="clinic-window"><b>ClinicSys <span>●</span></b><div class="clinic-sidebar"><i></i><i></i><i></i></div><div class="clinic-content"><span>SUPPLY PRIORITY</span><strong>Medical supplies</strong><i></i><i></i><i></i></div></div><span class="art-orb"></span></div><div class="project-meta"><div><h3>ClinicSys</h3><p>AI-assisted clinic decision support with RFID check-in and TOPSIS prioritization.</p></div><span>CAPSTONE</span></div></article>
+        </div>
+      </div>
+    </section>
+    <section class="contact-banner" id="contact"><div class="container banner-inner reveal"><div><p class="eyebrow">LET'S TALK</p><h2>Got a project in mind?</h2><p>I'm open to new opportunities, collaborations, and exciting projects. Let's create something meaningful together.</p></div><a class="button button-white" href="mailto:blanciajhon@sac.edu.ph">Contact Me <span>→</span></a><span class="banner-shape banner-left"></span><span class="banner-shape banner-right"></span></div></section>
   </main>
-  <footer class="footer"><div class="container footer-inner"><a class="brand" href="#home"><span class="brand-mark">JB</span><span>JHON <b>BLANCIA</b></span></a><p>© <span id="year"></span> Jhon Kennith Blancia. Built with care.</p><a href="#home">BACK TO TOP ↑</a></div></footer>
+  <footer class="site-footer"><div class="container footer-main"><a class="brand" href="#home"><span class="brand-mark">JB</span><span><b>JHON BLANCIA</b><small>Web Designer &amp; Developer</small></span></a><nav aria-label="Footer navigation"><a href="#home">Home</a><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Portfolio</a><a href="#contact">Contact</a></nav><a class="footer-email" href="mailto:blanciajhon@sac.edu.ph">blanciajhon@sac.edu.ph</a></div><div class="container footer-bottom"><span>© <span id="year"></span> Jhon Kennith Blancia. All rights reserved.</span><span>Designed with care <b>♥</b></span></div></footer>
   <script src="script.js"></script>
 </body>
 </html>
-
-
-
-
-
-
-
-
