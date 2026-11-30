@@ -3,22 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JK. — Jhon Kennith S. Blancia | UI/UX Designer &amp; Data Analyst</title>
+  <title>JK. — Jhon Kennith S. Blancia | UI/UX Design & Data Analyst</title>
 
   <!-- Instant Zero-Flash Theme Restoration -->
   <script>
     (function () {
       try {
-        var savedTheme = localStorage.getItem('jk_portfolio_theme') || localStorage.getItem('jk_portfolio_theme_v3');
+        var savedTheme = localStorage.getItem('jk_portfolio_theme_v3');
         if (savedTheme === 'dark') {
-          document.documentElement.classList.add('dark');
           document.documentElement.setAttribute('data-theme', 'dark');
         } else {
-          document.documentElement.classList.add('light');
           document.documentElement.setAttribute('data-theme', 'light');
         }
       } catch (err) {
-        document.documentElement.classList.add('light');
         document.documentElement.setAttribute('data-theme', 'light');
       }
     })();
@@ -44,9 +41,8 @@
             borderColor: 'var(--border-color)',
             textPrimary: 'var(--text-primary)',
             textSecondary: 'var(--text-secondary)',
-            textMuted: 'var(--text-muted)',
             accentGold: 'var(--accent-gold)',
-            accentHover: 'var(--accent-gold-hover)',
+            accentHover: 'var(--accent-hover)',
           },
           fontFamily: {
             sans: ['"Poppins"', 'sans-serif'],
@@ -67,19 +63,17 @@
     /* DUAL-THEME DESIGN TOKENS (LIGHT MODE DEFAULT & DARK MODE)             */
     /* ===================================================================== */
     :root,
-    html.light,
     [data-theme="light"] {
       --bg-primary: #F8F7F4;
       --bg-secondary: #EFECE6;
       --bg-card: #FFFFFF;
       --header-bg: rgba(248, 247, 244, 0.92);
       --hero-circle: #E4DFD5;
-      --border-color: #E4DFD5;
+      --border-color: #E2DDD3;
       --text-primary: #1C1C20;
-      --text-secondary: #5A5A62;
-      --text-muted: #76767F;
+      --text-secondary: #5C5C66;
       --accent-gold: #C88224;
-      --accent-gold-hover: #B06F19;
+      --accent-hover: #B06E16;
       --accent-tint: rgba(200, 130, 36, 0.12);
       --overlay-grad: linear-gradient(to top, rgba(248, 247, 244, 0.97) 0%, rgba(248, 247, 244, 0.88) 55%, rgba(248, 247, 244, 0.08) 100%);
       --shadow-card: 0 10px 30px rgba(28, 28, 32, 0.05);
@@ -87,7 +81,6 @@
       --art-surface: #F3F0EA;
     }
 
-    html.dark,
     [data-theme="dark"] {
       --bg-primary: #2E2E30;
       --bg-secondary: #242426;
@@ -96,10 +89,9 @@
       --hero-circle: #232325;
       --border-color: #3E3E42;
       --text-primary: #FFFFFF;
-      --text-secondary: #B8B8BE;
-      --text-muted: #8E8E95;
+      --text-secondary: #A6A6AC;
       --accent-gold: #D89B48;
-      --accent-gold-hover: #E5AA58;
+      --accent-hover: #E5AA58;
       --accent-tint: rgba(216, 155, 72, 0.14);
       --overlay-grad: linear-gradient(to top, rgba(36, 36, 38, 0.97) 0%, rgba(36, 36, 38, 0.88) 55%, rgba(36, 36, 38, 0.08) 100%);
       --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.28);
@@ -495,10 +487,10 @@
               INTRODUCTION
             </p>
             <h2 id="heroSlideHeadline" class="text-2xl sm:text-[28px] font-bold leading-[1.28] text-textPrimary">
-              UI/UX Designer,<br />&amp; Data Analyst
+              UI/UX Design &amp;<br />Data Analyst
             </h2>
             <p id="heroSlideBio" class="text-[13px] text-textSecondary leading-[1.8]">
-              I'm Jhon Kennith S. Blancia, an Information Technology student, UI/UX Designer, and Data Analyst at St. Anthony's College, San Jose de Buenavista, Antique, dedicated to turning user insights and structured data into intuitive digital experiences.
+              I’m Jhon Kennith S. Blancia, an Information Technology student specializing in UI/UX Design &amp; Data Analyst work at St. Anthony’s College, San Jose de Buenavista, Antique—turning complex datasets and user needs into clear, intuitive digital experiences.
             </p>
             <div class="pt-2">
               <a href="#services" class="inline-flex items-center gap-1.5 text-xs font-semibold text-accentGold hover:text-accentHover transition-colors">
@@ -537,7 +529,7 @@
           What I Am Great At
         </h2>
         <p class="text-xs sm:text-[13px] text-textSecondary leading-relaxed mt-3">
-          Combining human-centered UI/UX design principles with rigorous data analysis, interactive visualization, and empirical user research.
+          Combining human-centered UI/UX design principles with modern web development, structured research, and visual brand craftsmanship.
         </p>
       </div>
 
@@ -554,35 +546,22 @@
             </svg>
           </div>
           <h3 class="text-base font-bold text-textPrimary mb-2">UI/UX Design</h3>
-          <p class="text-xs text-textSecondary leading-relaxed">Wireframing, interactive prototypes, user flows, and responsive interface systems.</p>
+          <p class="text-xs text-textSecondary leading-relaxed">Wireframing, Prototyping &amp; Interactive Flows</p>
         </div>
 
-        <!-- Card 2: Data Analysis -->
+        <!-- Card 2: Web Development -->
         <div class="bg-bgCard border border-borderColor rounded-sm p-8 text-center shadow-softCard hover:shadow-softHover hover:border-accentGold/60 transition-all group">
           <div style="background-color: var(--accent-tint);" class="w-14 h-14 rounded-full mx-auto mb-5 flex items-center justify-center text-accentGold group-hover:bg-accentGold group-hover:text-white transition-colors">
             <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M3 3v18h18" />
-              <path stroke-linecap="round" stroke-linejoin="round" d="M7 15l4-4 3 3 5-6" />
+              <polyline points="8 6 2 12 8 18" stroke-linecap="round" stroke-linejoin="round" />
+              <polyline points="16 6 22 12 16 18" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
           </div>
-          <h3 class="text-base font-bold text-textPrimary mb-2">Data Analysis</h3>
-          <p class="text-xs text-textSecondary leading-relaxed">Data cleaning, exploratory analysis, statistical summaries, and KPI tracking.</p>
+          <h3 class="text-base font-bold text-textPrimary mb-2">Web Development</h3>
+          <p class="text-xs text-textSecondary leading-relaxed">Full Stack HTML, CSS, JS &amp; Modern Web Apps</p>
         </div>
 
-        <!-- Card 3: Data Visualization -->
-        <div class="bg-bgCard border border-borderColor rounded-sm p-8 text-center shadow-softCard hover:shadow-softHover hover:border-accentGold/60 transition-all group">
-          <div style="background-color: var(--accent-tint);" class="w-14 h-14 rounded-full mx-auto mb-5 flex items-center justify-center text-accentGold group-hover:bg-accentGold group-hover:text-white transition-colors">
-            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-              <rect x="4" y="12" width="3.5" height="8" rx="0.8" />
-              <rect x="10.25" y="7" width="3.5" height="13" rx="0.8" />
-              <rect x="16.5" y="4" width="3.5" height="16" rx="0.8" />
-            </svg>
-          </div>
-          <h3 class="text-base font-bold text-textPrimary mb-2">Data Visualization</h3>
-          <p class="text-xs text-textSecondary leading-relaxed">Interactive dashboards, clean analytical charts, and executive visual reports.</p>
-        </div>
-
-        <!-- Card 4: User & Data Research -->
+        <!-- Card 3: Web Research -->
         <div class="bg-bgCard border border-borderColor rounded-sm p-8 text-center shadow-softCard hover:shadow-softHover hover:border-accentGold/60 transition-all group">
           <div style="background-color: var(--accent-tint);" class="w-14 h-14 rounded-full mx-auto mb-5 flex items-center justify-center text-accentGold group-hover:bg-accentGold group-hover:text-white transition-colors">
             <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
@@ -590,8 +569,22 @@
               <line x1="20" y1="20" x2="16.2" y2="16.2" stroke-linecap="round" />
             </svg>
           </div>
-          <h3 class="text-base font-bold text-textPrimary mb-2">User &amp; Data Research</h3>
-          <p class="text-xs text-textSecondary leading-relaxed">Usability evaluation, user interviews, survey analysis, and comparative research.</p>
+          <h3 class="text-base font-bold text-textPrimary mb-2">Web Research</h3>
+          <p class="text-xs text-textSecondary leading-relaxed">Information Architecture &amp; Usability Audits</p>
+        </div>
+
+        <!-- Card 4: Brand & Visual Design -->
+        <div class="bg-bgCard border border-borderColor rounded-sm p-8 text-center shadow-softCard hover:shadow-softHover hover:border-accentGold/60 transition-all group">
+          <div style="background-color: var(--accent-tint);" class="w-14 h-14 rounded-full mx-auto mb-5 flex items-center justify-center text-accentGold group-hover:bg-accentGold group-hover:text-white transition-colors">
+            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+              <rect x="3" y="3" width="7" height="7" rx="1" />
+              <rect x="14" y="3" width="7" height="7" rx="1" />
+              <rect x="14" y="14" width="7" height="7" rx="1" />
+              <rect x="3" y="14" width="7" height="7" rx="1" />
+            </svg>
+          </div>
+          <h3 class="text-base font-bold text-textPrimary mb-2">Brand &amp; Visual Design</h3>
+          <p class="text-xs text-textSecondary leading-relaxed">Design Systems, Typography &amp; Visual Identity</p>
         </div>
       </div>
 
@@ -599,19 +592,19 @@
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 mt-14 pt-2 text-center">
         <div>
           <p class="text-3xl sm:text-4xl font-bold text-accentGold tracking-tight">3+</p>
+          <p class="text-xs font-medium text-textSecondary mt-2">Years Learning &amp; Building</p>
+        </div>
+        <div>
+          <p id="portfolioMetricCount" class="text-3xl sm:text-4xl font-bold text-accentGold tracking-tight">15+</p>
+          <p class="text-xs font-medium text-textSecondary mt-2">Academic &amp; Web Projects</p>
+        </div>
+        <div>
+          <p class="text-3xl sm:text-4xl font-bold text-accentGold tracking-tight">3+</p>
           <p class="text-xs font-medium text-textSecondary mt-2">Verified ITE Seminars</p>
         </div>
         <div>
-          <p class="text-3xl sm:text-4xl font-bold text-accentGold tracking-tight">2</p>
-          <p class="text-xs font-medium text-textSecondary mt-2">Core Disciplines</p>
-        </div>
-        <div>
           <p class="text-3xl sm:text-4xl font-bold text-accentGold tracking-tight">100%</p>
-          <p class="text-xs font-medium text-textSecondary mt-2">User &amp; Data Driven</p>
-        </div>
-        <div>
-          <p class="text-3xl sm:text-4xl font-bold text-accentGold tracking-tight">2025</p>
-          <p class="text-xs font-medium text-textSecondary mt-2">Active Portfolio</p>
+          <p class="text-xs font-medium text-textSecondary mt-2">Responsive &amp; User-Focused</p>
         </div>
       </div>
     </div>
@@ -630,7 +623,7 @@
           My Masterpiece Collection
         </h2>
         <p class="text-xs sm:text-[13px] text-textSecondary leading-relaxed mt-3">
-          Filter curated UI/UX design, data analysis, interactive dashboard, and research showcases—or upload your latest project directly into the collection.
+          Filter curated UI/UX, web development, research, and branding showcases—or upload your latest work directly into the collection.
         </p>
       </div>
 
@@ -638,10 +631,10 @@
       <div class="flex flex-col md:flex-row items-center justify-center gap-6 mb-12">
         <div id="portfolioFilterTabs" class="flex flex-wrap items-center justify-center gap-6 sm:gap-8">
           <button type="button" onclick="setPortfolioFilter('ALL')" data-filter="ALL" class="filter-tab active cursor-pointer">ALL</button>
-          <button type="button" onclick="setPortfolioFilter('UI/UX DESIGN')" data-filter="UI/UX DESIGN" class="filter-tab cursor-pointer">UI/UX DESIGN</button>
-          <button type="button" onclick="setPortfolioFilter('DATA ANALYSIS')" data-filter="DATA ANALYSIS" class="filter-tab cursor-pointer">DATA ANALYSIS</button>
-          <button type="button" onclick="setPortfolioFilter('DASHBOARDS')" data-filter="DASHBOARDS" class="filter-tab cursor-pointer">DASHBOARDS</button>
-          <button type="button" onclick="setPortfolioFilter('RESEARCH')" data-filter="RESEARCH" class="filter-tab cursor-pointer">RESEARCH</button>
+          <button type="button" onclick="setPortfolioFilter('UI / UX')" data-filter="UI / UX" class="filter-tab cursor-pointer">UI / UX</button>
+          <button type="button" onclick="setPortfolioFilter('WEB DEVELOPMENT')" data-filter="WEB DEVELOPMENT" class="filter-tab cursor-pointer">WEB DEVELOPMENT</button>
+          <button type="button" onclick="setPortfolioFilter('WEB RESEARCH')" data-filter="WEB RESEARCH" class="filter-tab cursor-pointer">WEB RESEARCH</button>
+          <button type="button" onclick="setPortfolioFilter('BRANDING')" data-filter="BRANDING" class="filter-tab cursor-pointer">BRANDING</button>
         </div>
 
         <button type="button" onclick="openUploadProjectModal()" class="btn-gold-solid rounded-sm cursor-pointer">
@@ -786,20 +779,29 @@
           Ways To Contact Me
         </h2>
         <p class="text-xs sm:text-[13px] text-textSecondary leading-relaxed mt-3">
-          Feel free to reach out for UI/UX design collaborations, data analytics projects, or academic inquiries. Click any card below to copy directly to your clipboard.
+          Feel free to reach out for UI/UX design collaborations, full-stack web projects, or academic inquiries. Click any card below to copy directly to your clipboard.
         </p>
       </div>
 
       <!-- Click-to-Copy Contact Cards -->
       <div class="space-y-4 max-w-3xl mx-auto">
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <button type="button" onclick="copyContactValue('jhonkennith.blancia@sac.edu.ph', 'Email address')" class="bg-bgCard border border-borderColor hover:border-accentGold rounded-sm px-5 py-4 shadow-softCard hover:shadow-softHover flex items-center justify-center gap-3 transition-all group cursor-pointer">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <button type="button" onclick="copyContactValue('jhonkennith.blancia@email.com', 'Email address')" class="bg-bgCard border border-borderColor hover:border-accentGold rounded-sm px-5 py-4 shadow-softCard hover:shadow-softHover flex items-center justify-center gap-3 transition-all group cursor-pointer">
             <svg class="w-4 h-4 text-accentGold shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
               <rect x="3" y="5" width="18" height="14" rx="2" />
               <polyline points="3 7 12 13 21 7" />
             </svg>
             <span class="text-xs font-medium text-textPrimary group-hover:text-accentGold transition-colors truncate">
-              jhonkennith.blancia@sac.edu.ph
+              jhonkennith.blancia@email.com
+            </span>
+          </button>
+
+          <button type="button" onclick="copyContactValue('+63 912 345 6789', 'Phone number')" class="bg-bgCard border border-borderColor hover:border-accentGold rounded-sm px-5 py-4 shadow-softCard hover:shadow-softHover flex items-center justify-center gap-3 transition-all group cursor-pointer">
+            <svg class="w-4 h-4 text-accentGold shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+            </svg>
+            <span class="text-xs font-medium text-textPrimary group-hover:text-accentGold transition-colors truncate">
+              +63 912 345 6789
             </span>
           </button>
 
@@ -814,22 +816,22 @@
           </button>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <button type="button" onclick="copyContactValue(&quot;St. Anthony's College — IT Dept.&quot;, 'Institution')" class="bg-bgCard border border-borderColor hover:border-accentGold rounded-sm px-5 py-4 shadow-softCard hover:shadow-softHover flex items-center justify-center gap-3 transition-all group cursor-pointer">
-            <svg class="w-4 h-4 text-accentGold shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M3 10l9-6 9 6M4 10h16v9H4v-9z" />
-            </svg>
-            <span class="text-xs font-medium text-textPrimary group-hover:text-accentGold transition-colors truncate">
-              St. Anthony's College — IT Dept.
-            </span>
-          </button>
-
-          <button type="button" onclick="copyContactValue('@jhonkennith', 'Portfolio handle')" class="bg-bgCard border border-borderColor hover:border-accentGold rounded-sm px-5 py-4 shadow-softCard hover:shadow-softHover flex items-center justify-center gap-3 transition-all group cursor-pointer">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-lg mx-auto">
+          <button type="button" onclick="copyContactValue('@jhonkennith', 'LinkedIn handle')" class="bg-bgCard border border-borderColor hover:border-accentGold rounded-sm px-5 py-4 shadow-softCard hover:shadow-softHover flex items-center justify-center gap-3 transition-all group cursor-pointer">
             <svg class="w-4 h-4 text-accentGold shrink-0 fill-current" viewBox="0 0 24 24">
               <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
             </svg>
             <span class="text-xs font-medium text-textPrimary group-hover:text-accentGold transition-colors">
-              @jhonkennith
+              @jhonkennith (LinkedIn)
+            </span>
+          </button>
+
+          <button type="button" onclick="copyContactValue('@jkblancia', 'GitHub handle')" class="bg-bgCard border border-borderColor hover:border-accentGold rounded-sm px-5 py-4 shadow-softCard hover:shadow-softHover flex items-center justify-center gap-3 transition-all group cursor-pointer">
+            <svg class="w-4 h-4 text-accentGold shrink-0 fill-current" viewBox="0 0 24 24">
+              <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+            </svg>
+            <span class="text-xs font-medium text-textPrimary group-hover:text-accentGold transition-colors">
+              @jkblancia (GitHub)
             </span>
           </button>
         </div>
@@ -854,7 +856,7 @@
   <footer class="bg-bgSecondary border-t border-borderColor py-5">
     <div class="max-w-6xl mx-auto px-5 text-center">
       <p class="text-[11px] font-medium text-textSecondary">
-        © 2026 Jhon Kennith S. Blancia. All Rights Reserved.
+        © 2026 Jhon Kennith S. Blancia | All Rights Reserved
       </p>
     </div>
   </footer>
@@ -883,37 +885,34 @@
 
       <form onsubmit="handleAddProject(event)" class="p-6 space-y-4">
         <div>
-          <label class="block text-xs font-semibold text-textPrimary mb-1.5">Project Screenshot / Dashboard Preview</label>
-          <input type="file" id="newProjectImageInput" accept="image/*" onchange="previewNewProjectImage(event)" class="w-full text-xs text-textSecondary file:mr-3 file:py-2 file:px-4 file:rounded-sm file:border file:border-accentGold file:text-xs file:font-semibold file:bg-bgPrimary file:text-accentGold hover:file:bg-accentGold hover:file:text-white cursor-pointer" />
-          <div id="newProjectImagePreviewWrap" class="hidden mt-3 rounded-sm overflow-hidden border border-borderColor bg-bgPrimary aspect-[16/9]">
-            <img id="newProjectImagePreview" src="" alt="Project preview" class="w-full h-full object-contain" />
-          </div>
+          <label class="block text-xs font-semibold text-textPrimary mb-1.5">Project Screenshot / UI Mockup</label>
+          <input type="file" id="newProjectImageInput" accept="image/*" class="w-full text-xs text-textSecondary file:mr-3 file:py-2 file:px-4 file:rounded-sm file:border file:border-accentGold file:text-xs file:font-semibold file:bg-bgPrimary file:text-accentGold hover:file:bg-accentGold hover:file:text-white cursor-pointer" />
         </div>
 
         <div>
           <label class="block text-xs font-semibold text-textPrimary mb-1.5">Project Title *</label>
-          <input type="text" id="newProjectTitle" required placeholder="e.g. Student Analytics & KPI Dashboard" class="w-full px-3.5 py-2.5 rounded-sm bg-bgPrimary border border-borderColor text-xs text-textPrimary focus:outline-none focus:border-accentGold" />
+          <input type="text" id="newProjectTitle" required placeholder="e.g. St. Anthony's College Student Portal UI" class="w-full px-3.5 py-2.5 rounded-sm bg-bgPrimary border border-borderColor text-xs text-textPrimary focus:outline-none focus:border-accentGold" />
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label class="block text-xs font-semibold text-textPrimary mb-1.5">Category *</label>
             <select id="newProjectCategory" class="w-full px-3.5 py-2.5 rounded-sm bg-bgPrimary border border-borderColor text-xs text-textPrimary focus:outline-none focus:border-accentGold">
-              <option value="UI/UX Design">UI/UX Design</option>
-              <option value="Data Analysis">Data Analysis</option>
-              <option value="Dashboards">Dashboards</option>
-              <option value="Research">Research</option>
+              <option value="UI / UX">UI / UX</option>
+              <option value="WEB DEVELOPMENT">WEB DEVELOPMENT</option>
+              <option value="WEB RESEARCH">WEB RESEARCH</option>
+              <option value="BRANDING">BRANDING</option>
             </select>
           </div>
           <div>
-            <label class="block text-xs font-semibold text-textPrimary mb-1.5">Tools Used *</label>
-            <input type="text" id="newProjectTools" required placeholder="e.g. Figma, Excel, SQL, Power BI" class="w-full px-3.5 py-2.5 rounded-sm bg-bgPrimary border border-borderColor text-xs text-textPrimary focus:outline-none focus:border-accentGold" />
+            <label class="block text-xs font-semibold text-textPrimary mb-1.5">Project URL (Optional)</label>
+            <input type="url" id="newProjectLink" placeholder="https://github.com/..." class="w-full px-3.5 py-2.5 rounded-sm bg-bgPrimary border border-borderColor text-xs text-textPrimary focus:outline-none focus:border-accentGold" />
           </div>
         </div>
 
         <div>
           <label class="block text-xs font-semibold text-textPrimary mb-1.5">Description *</label>
-          <textarea id="newProjectDesc" rows="3" required placeholder="Describe your UI/UX methodology, dataset insights, and outcomes..." class="w-full px-3.5 py-2.5 rounded-sm bg-bgPrimary border border-borderColor text-xs text-textPrimary focus:outline-none focus:border-accentGold resize-none"></textarea>
+          <textarea id="newProjectDesc" rows="3" required placeholder="Describe your design system, features, and technologies used..." class="w-full px-3.5 py-2.5 rounded-sm bg-bgPrimary border border-borderColor text-xs text-textPrimary focus:outline-none focus:border-accentGold resize-none"></textarea>
         </div>
 
         <div class="pt-2 flex items-center justify-end gap-3">
@@ -976,9 +975,9 @@
     // 1. VERSIONED STORAGE KEYS & LEGACY CORRUPTION PURGE
     // =========================================================================
     const STORAGE_KEYS = {
-      THEME: 'jk_portfolio_theme',
+      THEME: 'jk_portfolio_theme_v3',
       AVATAR: 'jk_portfolio_avatar_v3_clean',
-      PROJECTS: 'jk_portfolio_projects_v2',
+      PROJECTS: 'jk_portfolio_projects_v3',
       CERT_SCANS: 'jk_portfolio_cert_scans_v3',
     };
 
@@ -1007,85 +1006,85 @@
     // =========================================================================
     // 2. APPLICATION DATA & STATE
     // =========================================================================
-    // 3 Hero Introduction Slides (UI/UX Designer & Data Analyst)
+    let currentHeroSlide = 0;
+    let activeFilter = 'ALL';
+    let activeCertModalId = null;
+    let customCertScans = {};
+
+    // 3 Hero Introduction Slides
     const heroSlides = [
       {
         eyebrow: 'INTRODUCTION',
-        headline: 'UI/UX Designer,<br />&amp; Data Analyst',
-        bio: "I'm Jhon Kennith S. Blancia, an Information Technology student, UI/UX Designer, and Data Analyst at St. Anthony's College, San Jose de Buenavista, Antique, dedicated to turning user insights and structured data into intuitive digital experiences.",
+        headline: 'UI/UX Design &amp;<br />Data Analyst',
+        bio: 'I’m Jhon Kennith S. Blancia, an Information Technology student specializing in UI/UX Design & Data Analyst work at St. Anthony’s College, San Jose de Buenavista, Antique—turning complex datasets and user needs into clear, intuitive digital experiences.',
       },
       {
         eyebrow: 'UI/UX DESIGN',
         headline: 'User-Centered<br />Interface Design',
-        bio: 'Crafting wireframes, interactive prototypes, and responsive web interfaces grounded in usability testing and core visual design principles.',
+        bio: 'Crafting intuitive wireframes, interactive prototypes, and accessible design systems with clean visual hierarchy and responsive layouts.',
       },
       {
         eyebrow: 'DATA ANALYSIS',
         headline: 'Insight-Driven<br />Data Analytics',
-        bio: 'Cleaning, exploring, and visualizing datasets to uncover meaningful patterns, track performance metrics, and guide smart decisions.',
+        bio: 'Transforming raw datasets into structured reports, clear visual dashboards, and actionable insights to guide informed decision-making.',
       },
     ];
 
-    // 5 Default Masonry Projects (UI/UX Design & Data Analysis)
+    // 5 Default Masonry Projects
     const defaultProjects = [
       {
         id: 'proj-default-1',
-        title: 'Campus Mobile Portal UI/UX Redesign',
-        category: 'UI/UX Design',
-        tools: 'Figma, Prototyping, Usability Testing',
+        title: 'SAC Academic Dashboard UI System',
+        category: 'UI / UX',
         slotType: 'left-top',
         isSample: true,
         link: '',
-        description: 'End-to-end mobile student portal interface redesign streamlining enrollment workflows, schedule lookup, and accessible navigation.',
-        visualTheme: 'mobile',
+        description: 'Clean dual-theme student dashboard interface featuring modular course cards, grade analytics, and responsive navigation wireframes.',
+        visualTheme: 'dashboard',
         imageDataUrl: null,
       },
       {
         id: 'proj-default-2',
-        title: 'Student Analytics & KPI Dashboard',
-        category: 'Dashboards',
-        tools: 'Power BI, Excel, SQL, Data Modeling',
+        title: 'Antique Local Heritage & Tourism Portal',
+        category: 'WEB DEVELOPMENT',
         slotType: 'center-tall',
         isSample: true,
         link: '',
-        description: 'Interactive academic performance and attendance KPI dashboard transforming raw institutional records into clear executive visual reports.',
+        description: 'Full-stack responsive web application showcasing cultural landmarks and local destinations across San Jose de Buenavista, Antique.',
         visualTheme: 'centerpiece',
         imageDataUrl: null,
       },
       {
         id: 'proj-default-3',
-        title: 'E-Commerce Conversion Funnel Analysis',
-        category: 'Data Analysis',
-        tools: 'Python, Pandas, Excel, Statistical Summary',
+        title: 'User Journey & Information Architecture Study',
+        category: 'WEB RESEARCH',
         slotType: 'right-top',
         isSample: true,
         link: '',
-        description: 'Exploratory dataset analysis identifying checkout drop-off stages, user segment behavior, and actionable conversion optimization metrics.',
-        visualTheme: 'dashboard',
+        description: 'Comprehensive UX audit, persona mapping, and sitemap restructuring aimed at reducing task completion time for student portals.',
+        visualTheme: 'research',
         imageDataUrl: null,
       },
       {
         id: 'proj-default-4',
-        title: 'Design System & Component Library',
-        category: 'UI/UX Design',
-        tools: 'Figma, Design Tokens, Accessibility',
+        title: 'E-Commerce Mobile Checkout Flow',
+        category: 'UI / UX',
         slotType: 'left-bottom',
         isSample: true,
         link: '',
-        description: 'Modular UI component library with adaptive light/dark color tokens, typography scales, and reusable interactive form patterns.',
-        visualTheme: 'branding',
+        description: 'Streamlined 3-step mobile checkout prototype emphasizing legible microcopy, clear form validation, and warm amber CTAs.',
+        visualTheme: 'mobile',
         imageDataUrl: null,
       },
       {
         id: 'proj-default-5',
-        title: 'User Journey & Survey Insight Study',
-        category: 'Research',
-        tools: 'User Interviews, Survey Analytics, Empathy Maps',
+        title: 'JK. Personal Brand & Visual Identity Kit',
+        category: 'BRANDING',
         slotType: 'right-bottom',
         isSample: true,
         link: '',
-        description: 'Mixed-method usability research combining structured survey data and task-completion benchmarks to guide interface improvements.',
-        visualTheme: 'research',
+        description: 'Cohesive monogram identity, warm alabaster & slate-charcoal color system, and typography hierarchy crafted for digital portfolios.',
+        visualTheme: 'branding',
         imageDataUrl: null,
       },
     ];
@@ -1484,8 +1483,6 @@
       const root = document.documentElement;
       const current = root.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
       const next = current === 'dark' ? 'light' : 'dark';
-      root.classList.remove('light', 'dark');
-      root.classList.add(next);
       root.setAttribute('data-theme', next);
       try {
         localStorage.setItem(STORAGE_KEYS.THEME, next);
@@ -1514,10 +1511,15 @@
 
     function renderPortfolioGrid() {
       const grid = document.getElementById('portfolioMasonryGrid');
+      const customCount = projects.filter((p) => !p.isSample).length;
+      const metricEl = document.getElementById('portfolioMetricCount');
+      if (metricEl) {
+        metricEl.textContent = `${15 + customCount}+`;
+      }
 
       const filtered = activeFilter === 'ALL'
         ? projects
-        : projects.filter((p) => p.category.toUpperCase() === activeFilter.toUpperCase());
+        : projects.filter((p) => p.category === activeFilter);
 
       if (filtered.length === 0) {
         grid.innerHTML = `
@@ -1606,13 +1608,13 @@
             <div class="w-16 h-16 rounded-full bg-bgCard border border-borderColor shadow-softCard flex items-center justify-center mb-4">
               <span class="text-accentGold font-extrabold text-lg">JK<span class="text-textPrimary">.</span></span>
             </div>
-            <span class="text-[10px] font-semibold uppercase tracking-[2.5px] text-accentGold mb-2">FEATURED ANALYTICS</span>
+            <span class="text-[10px] font-semibold uppercase tracking-[2.5px] text-accentGold mb-2">FEATURED SHOWCASE</span>
             <p class="text-lg sm:text-xl font-extrabold tracking-tight text-textPrimary leading-snug max-w-[240px]">
               ${escapeHtml(title)}
             </p>
             <div class="w-10 h-[2px] bg-accentGold my-4"></div>
             <p class="text-[11px] text-textSecondary max-w-[220px]">
-              Interactive KPI Visualization &amp; Executive Data Insights
+              Responsive Full Stack Architecture &amp; Editorial Visual System
             </p>
           </div>
         `;
@@ -1626,7 +1628,7 @@
                 <span class="w-2.5 h-2.5 rounded-full bg-borderColor"></span>
                 <span class="w-2.5 h-2.5 rounded-full bg-borderColor"></span>
               </div>
-              <span class="text-[9px] font-bold uppercase tracking-widest text-accentGold bg-bgCard px-2.5 py-1 rounded-sm border border-borderColor">DATA ANALYSIS</span>
+              <span class="text-[9px] font-bold uppercase tracking-widest text-accentGold bg-bgCard px-2.5 py-1 rounded-sm border border-borderColor">UI / UX SYSTEM</span>
             </div>
             <div class="grid grid-cols-3 gap-2.5 my-3">
               <div class="bg-bgCard border border-borderColor p-3 rounded-sm shadow-xs">
@@ -1650,15 +1652,15 @@
         return `
           <div style="background-color: var(--art-surface);" class="w-full h-full relative p-6 flex flex-col justify-between overflow-hidden">
             <div class="flex justify-between items-center">
-              <span class="text-[9px] font-bold uppercase tracking-widest text-textSecondary">USER &amp; DATA RESEARCH</span>
+              <span class="text-[9px] font-bold uppercase tracking-widest text-textSecondary">UX ARCHITECTURE</span>
               <span class="w-6 h-6 rounded-full bg-bgCard border border-borderColor flex items-center justify-center text-accentGold text-xs font-bold">01</span>
             </div>
             <div class="flex items-center justify-center gap-3 my-2">
-              <div class="px-3 py-2 bg-bgCard border border-borderColor rounded-sm text-[10px] font-semibold text-textPrimary shadow-xs">Survey</div>
+              <div class="px-3 py-2 bg-bgCard border border-borderColor rounded-sm text-[10px] font-semibold text-textPrimary shadow-xs">Persona</div>
               <span class="text-accentGold font-bold">→</span>
-              <div class="px-3 py-2 bg-bgCard border border-accentGold/60 rounded-sm text-[10px] font-semibold text-accentGold shadow-xs">Insights</div>
+              <div class="px-3 py-2 bg-bgCard border border-accentGold/60 rounded-sm text-[10px] font-semibold text-accentGold shadow-xs">User Flow</div>
               <span class="text-accentGold font-bold">→</span>
-              <div class="px-3 py-2 bg-bgCard border border-borderColor rounded-sm text-[10px] font-semibold text-textPrimary shadow-xs">Prototype</div>
+              <div class="px-3 py-2 bg-bgCard border border-borderColor rounded-sm text-[10px] font-semibold text-textPrimary shadow-xs">Wireframe</div>
             </div>
             <p class="text-xs font-bold text-textPrimary truncate">${escapeHtml(title)}</p>
           </div>
@@ -1668,8 +1670,8 @@
         return `
           <div class="w-full h-full bg-bgSecondary relative p-6 flex flex-col justify-between overflow-hidden">
             <div class="flex justify-between items-center">
-              <span class="text-[9px] font-bold uppercase tracking-widest text-accentGold">UI/UX PROTOTYPE</span>
-              <span class="text-[10px] font-medium text-textSecondary">User Flow</span>
+              <span class="text-[9px] font-bold uppercase tracking-widest text-accentGold">PROTOTYPE</span>
+              <span class="text-[10px] font-medium text-textSecondary">3-Step Flow</span>
             </div>
             <div class="mx-auto w-36 bg-bgCard border border-borderColor rounded-t-md p-3 shadow-softCard">
               <div class="w-8 h-1 bg-borderColor rounded-full mx-auto mb-2.5"></div>
@@ -1686,8 +1688,8 @@
       return `
         <div style="background-color: var(--art-surface);" class="w-full h-full relative p-6 flex flex-col justify-between overflow-hidden">
           <div class="flex justify-between items-center">
-            <span class="text-[9px] font-bold uppercase tracking-widest text-accentGold">DESIGN SYSTEM</span>
-            <span class="text-[10px] font-semibold text-textSecondary">UI Tokens</span>
+            <span class="text-[9px] font-bold uppercase tracking-widest text-accentGold">BRAND IDENTITY</span>
+            <span class="text-[10px] font-semibold text-textSecondary">Design Kit</span>
           </div>
           <div class="bg-bgCard border border-borderColor p-4 rounded-sm shadow-xs flex items-center justify-between">
             <span class="text-xl font-extrabold text-textPrimary">JK<span class="text-accentGold">.</span></span>
@@ -1708,30 +1710,13 @@
 
     function closeUploadProjectModal() {
       document.getElementById('uploadProjectModal').classList.add('hidden');
-      const wrap = document.getElementById('newProjectImagePreviewWrap');
-      const img = document.getElementById('newProjectImagePreview');
-      if (wrap) wrap.classList.add('hidden');
-      if (img) img.src = '';
-    }
-
-    function previewNewProjectImage(e) {
-      const file = e.target.files[0];
-      const wrap = document.getElementById('newProjectImagePreviewWrap');
-      const img = document.getElementById('newProjectImagePreview');
-      if (!file || !wrap || !img) return;
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        img.src = ev.target.result;
-        wrap.classList.remove('hidden');
-      };
-      reader.readAsDataURL(file);
     }
 
     function handleAddProject(e) {
       e.preventDefault();
       const title = document.getElementById('newProjectTitle').value.trim();
       const category = document.getElementById('newProjectCategory').value;
-      const tools = document.getElementById('newProjectTools').value.trim();
+      const link = document.getElementById('newProjectLink').value.trim();
       const description = document.getElementById('newProjectDesc').value.trim();
       const fileInput = document.getElementById('newProjectImageInput');
 
@@ -1742,10 +1727,9 @@
           id: 'proj-' + Date.now(),
           title,
           category,
-          tools,
           slotType: null,
           isSample: false,
-          link: '',
+          link,
           description,
           visualTheme: 'centerpiece',
           imageDataUrl: imageDataUrl || null,
@@ -1805,15 +1789,14 @@
         </div>
         <div>
           <h3 class="text-xl font-bold text-textPrimary">${escapeHtml(proj.title)}</h3>
-          ${
-            proj.tools
-              ? `<p class="text-[11px] font-semibold uppercase tracking-wider text-accentGold mt-1.5">Tools: ${escapeHtml(proj.tools)}</p>`
-              : ''
-          }
           <p class="text-xs sm:text-sm text-textSecondary leading-relaxed mt-2">${escapeHtml(proj.description)}</p>
         </div>
         <div class="pt-3 flex flex-wrap items-center justify-between gap-3 border-t border-borderColor">
-          <button type="button" onclick="closeProjectLightbox(); openUploadProjectModal();" class="text-xs font-semibold text-accentGold hover:underline cursor-pointer">+ Upload your own project screenshot</button>
+          ${
+            proj.link
+              ? `<a href="${escapeHtml(proj.link)}" target="_blank" rel="noopener noreferrer" class="btn-gold-outline !py-2 !px-4">Open Project URL ↗</a>`
+              : `<button type="button" onclick="closeProjectLightbox(); openUploadProjectModal();" class="text-xs font-semibold text-accentGold hover:underline cursor-pointer">+ Upload your own project screenshot</button>`
+          }
           <button type="button" onclick="closeProjectLightbox()" class="text-xs font-medium text-textSecondary hover:text-textPrimary cursor-pointer">Close</button>
         </div>
       `;
