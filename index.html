@@ -254,15 +254,6 @@
       background-color: var(--accent-gold);
     }
 
-    /* Asymmetric Editorial Masonry Grid (1fr 1.65fr 1fr on Desktop) */
-    @media (min-width: 768px) {
-      .editorial-masonry-grid {
-        display: grid;
-        grid-template-columns: 1fr 1.65fr 1fr;
-        gap: 1.5rem;
-      }
-    }
-
     @keyframes slideReveal {
       from {
         opacity: 0;
@@ -299,7 +290,6 @@
       <nav class="hidden md:flex items-center gap-7 text-[13px] font-medium text-textPrimary">
         <a href="#home" class="hover:text-accentGold transition-colors">Home</a>
         <a href="#services" class="hover:text-accentGold transition-colors">Services</a>
-        <a href="#portfolio" class="hover:text-accentGold transition-colors">Portfolio</a>
         <a href="#gallery" class="hover:text-accentGold transition-colors">Gallery</a>
         <a href="#certificates" class="hover:text-accentGold transition-colors">Certificates</a>
         <a href="#contact" class="hover:text-accentGold transition-colors">Contact</a>
@@ -376,7 +366,6 @@
     <div id="mobileMenu" class="hidden md:hidden bg-bgSecondary border-b border-borderColor px-6 py-4 space-y-3 text-xs font-semibold uppercase tracking-wider">
       <a href="#home" onclick="toggleMobileMenu()" class="block py-1.5 text-textPrimary hover:text-accentGold">Home</a>
       <a href="#services" onclick="toggleMobileMenu()" class="block py-1.5 text-textPrimary hover:text-accentGold">Services</a>
-      <a href="#portfolio" onclick="toggleMobileMenu()" class="block py-1.5 text-textPrimary hover:text-accentGold">Portfolio</a>
       <a href="#gallery" onclick="toggleMobileMenu()" class="block py-1.5 text-textPrimary hover:text-accentGold">Gallery</a>
       <a href="#certificates" onclick="toggleMobileMenu()" class="block py-1.5 text-textPrimary hover:text-accentGold">Certificates</a>
       <a href="#contact" onclick="toggleMobileMenu()" class="block py-1.5 text-textPrimary hover:text-accentGold">Contact</a>
@@ -644,48 +633,9 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- 4. PORTFOLIO SECTION (#portfolio) — "My Masterpiece Collection"       -->
+  <!-- 4. PHOTO GALLERY SECTION (#gallery) — "Project & Defense Gallery"     -->
   <!-- ===================================================================== -->
-  <section id="portfolio" class="bg-bgPrimary py-20 sm:py-24">
-    <div class="max-w-6xl mx-auto px-5 sm:px-8">
-      <div class="text-center max-w-xl mx-auto mb-10">
-        <p class="text-[11px] font-semibold uppercase tracking-[2.5px] text-accentGold mb-2">
-          PORTFOLIO
-        </p>
-        <h2 class="text-3xl sm:text-[34px] font-bold text-textPrimary tracking-tight">
-          My Masterpiece Collection
-        </h2>
-        <p class="text-xs sm:text-[13px] text-textMuted leading-relaxed mt-3">
-          Explore UI/UX design case studies, data analytics models, interactive KPI dashboards, and usability research reports.
-        </p>
-      </div>
-
-      <!-- Category Filter Tabs + OWNER-ONLY '+ Upload Recent Project' Button -->
-      <div class="flex flex-col md:flex-row items-center justify-center gap-6 mb-12">
-        <div id="portfolioFilterTabs" class="flex flex-wrap items-center justify-center gap-6 sm:gap-8">
-          <button type="button" onclick="setPortfolioFilter('ALL')" data-filter="ALL" class="filter-tab active cursor-pointer">ALL</button>
-          <button type="button" onclick="setPortfolioFilter('UI/UX DESIGN')" data-filter="UI/UX DESIGN" class="filter-tab cursor-pointer">UI/UX DESIGN</button>
-          <button type="button" onclick="setPortfolioFilter('DATA ANALYSIS')" data-filter="DATA ANALYSIS" class="filter-tab cursor-pointer">DATA ANALYSIS</button>
-          <button type="button" onclick="setPortfolioFilter('DASHBOARDS')" data-filter="DASHBOARDS" class="filter-tab cursor-pointer">DASHBOARDS</button>
-          <button type="button" onclick="setPortfolioFilter('RESEARCH')" data-filter="RESEARCH" class="filter-tab cursor-pointer">RESEARCH</button>
-        </div>
-
-        <button type="button" onclick="openUploadProjectModal()" class="owner-only btn-gold-solid rounded-sm cursor-pointer">
-          + Upload Recent Project
-        </button>
-      </div>
-
-      <!-- Asymmetric Editorial Masonry Grid (1fr 1.65fr 1fr on desktop) -->
-      <div id="portfolioMasonryGrid" class="editorial-masonry-grid grid grid-cols-1 gap-6">
-        <!-- Populated dynamically via JS -->
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================================================================== -->
-  <!-- 5. PHOTO GALLERY SECTION (#gallery) — "Project & Defense Gallery"     -->
-  <!-- ===================================================================== -->
-  <section id="gallery" class="bg-bgSecondary py-20 sm:py-24 border-t border-borderColor/60">
+  <section id="gallery" class="bg-bgPrimary py-20 sm:py-24 border-t border-borderColor/60">
     <div class="max-w-6xl mx-auto px-5 sm:px-8">
       <div class="text-center max-w-xl mx-auto mb-10">
         <p class="text-[11px] font-semibold uppercase tracking-[2.5px] text-accentGold mb-2">
@@ -722,9 +672,9 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- 6. CERTIFICATES SECTION (#certificates) — "My Verified Certificates"  -->
+  <!-- 5. CERTIFICATES SECTION (#certificates) — "My Verified Certificates"  -->
   <!-- ===================================================================== -->
-  <section id="certificates" class="bg-bgPrimary py-20 sm:py-24 border-t border-borderColor/60">
+  <section id="certificates" class="bg-bgSecondary py-20 sm:py-24 border-t border-borderColor/60">
     <div class="max-w-6xl mx-auto px-5 sm:px-8">
       <div class="text-center max-w-xl mx-auto mb-14">
         <p class="text-[11px] font-semibold uppercase tracking-[2.5px] text-accentGold mb-2">
@@ -839,9 +789,9 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- 7. CONTACT SECTION (#contact) & FOOTER                                -->
+  <!-- 6. CONTACT SECTION (#contact) & FOOTER                                -->
   <!-- ===================================================================== -->
-  <section id="contact" class="bg-bgSecondary pt-20 sm:pt-24 pb-12 border-t border-borderColor/60">
+  <section id="contact" class="bg-bgPrimary pt-20 sm:pt-24 pb-12 border-t border-borderColor/60">
     <div class="max-w-5xl mx-auto px-5 sm:px-8">
       <div class="text-center max-w-xl mx-auto mb-12">
         <p class="text-[11px] font-semibold uppercase tracking-[2.5px] text-accentGold mb-2">
@@ -927,7 +877,7 @@
   </section>
 
   <!-- Copyright Footer with Subtle Owner Access Lock Button -->
-  <footer class="bg-bgPrimary border-t border-borderColor py-5">
+  <footer class="bg-bgSecondary border-t border-borderColor py-5">
     <div class="max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-3">
       <p class="text-[11px] font-medium text-textMuted">
         © 2026 Jhon Kennith S. Blancia | All Rights Reserved
@@ -1084,85 +1034,7 @@
     </div>
   </div>
 
-  <!-- 3. OWNER-ONLY: Upload Recent Project Modal -->
-  <div id="uploadProjectModal" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-bgCard border border-borderColor text-textPrimary rounded-sm max-w-lg w-full shadow-2xl overflow-hidden">
-      <div class="bg-bgSecondary px-6 py-4 flex items-center justify-between border-b border-borderColor">
-        <span class="text-xs font-bold text-accentGold uppercase tracking-wider">+ Upload Recent Project</span>
-        <button type="button" onclick="closeUploadProjectModal()" class="text-textMuted hover:text-textPrimary cursor-pointer">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
-      </div>
-
-      <form onsubmit="handleAddProject(event)" class="p-6 space-y-4">
-        <div>
-          <label class="block text-xs font-semibold text-textPrimary mb-1.5">Project Screenshot / Dashboard Preview</label>
-          <input type="file" id="newProjectImageInput" accept="image/*" class="w-full text-xs text-textMuted file:mr-3 file:py-2 file:px-4 file:rounded-sm file:border file:border-accentGold file:text-xs file:font-semibold file:bg-bgPrimary file:text-accentGold hover:file:bg-accentGold hover:file:text-white cursor-pointer" />
-        </div>
-
-        <div>
-          <label class="block text-xs font-semibold text-textPrimary mb-1.5">Project Title *</label>
-          <input type="text" id="newProjectTitle" required placeholder="e.g. St. Anthony's College Enrollment Analytics Dashboard" class="w-full px-3.5 py-2.5 rounded-sm bg-bgPrimary border border-borderColor text-xs text-textPrimary focus:outline-none focus:border-accentGold" />
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label class="block text-xs font-semibold text-textPrimary mb-1.5">Category *</label>
-            <select id="newProjectCategory" class="w-full px-3.5 py-2.5 rounded-sm bg-bgPrimary border border-borderColor text-xs text-textPrimary focus:outline-none focus:border-accentGold">
-              <option value="UI/UX DESIGN">UI/UX DESIGN</option>
-              <option value="DATA ANALYSIS">DATA ANALYSIS</option>
-              <option value="DASHBOARDS">DASHBOARDS</option>
-              <option value="RESEARCH">RESEARCH</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-textPrimary mb-1.5">Tools Used *</label>
-            <input type="text" id="newProjectTools" required placeholder="e.g. Figma, Python, Power BI, SQL" class="w-full px-3.5 py-2.5 rounded-sm bg-bgPrimary border border-borderColor text-xs text-textPrimary focus:outline-none focus:border-accentGold" />
-          </div>
-        </div>
-
-        <div>
-          <label class="block text-xs font-semibold text-textPrimary mb-1.5">Project URL (Optional)</label>
-          <input type="url" id="newProjectLink" placeholder="https://github.com/..." class="w-full px-3.5 py-2.5 rounded-sm bg-bgPrimary border border-borderColor text-xs text-textPrimary focus:outline-none focus:border-accentGold" />
-        </div>
-
-        <div>
-          <label class="block text-xs font-semibold text-textPrimary mb-1.5">Description *</label>
-          <textarea id="newProjectDesc" rows="3" required placeholder="Describe your UI/UX methodology, dataset findings, or dashboard KPIs..." class="w-full px-3.5 py-2.5 rounded-sm bg-bgPrimary border border-borderColor text-xs text-textPrimary focus:outline-none focus:border-accentGold resize-none"></textarea>
-        </div>
-
-        <div class="pt-2 flex items-center justify-end gap-3">
-          <button type="button" onclick="closeUploadProjectModal()" class="px-4 py-2 text-xs font-medium text-textMuted hover:text-textPrimary cursor-pointer">
-            Cancel
-          </button>
-          <button type="submit" class="btn-gold-solid rounded-sm cursor-pointer">
-            Save Project
-          </button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- 4. Portfolio Project Preview Modal (Public Viewable) -->
-  <div id="projectLightboxModal" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-bgCard border border-borderColor text-textPrimary rounded-sm max-w-2xl w-full shadow-2xl overflow-hidden">
-      <div class="bg-bgSecondary px-6 py-4 flex items-center justify-between border-b border-borderColor">
-        <span id="lightboxProjCategory" class="text-xs font-bold text-accentGold uppercase tracking-wider">UI/UX DESIGN</span>
-        <button type="button" onclick="closeProjectLightbox()" class="text-textMuted hover:text-textPrimary cursor-pointer">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
-      </div>
-      <div id="lightboxProjBody" class="p-6 space-y-4">
-        <!-- Populated dynamically -->
-      </div>
-    </div>
-  </div>
-
-  <!-- 5. Full-Screen Certificate Inspection Modal (Public Viewable; Scan Upload Owner-Only) -->
+  <!-- 3. Full-Screen Certificate Inspection Modal (Public Viewable; Scan Upload Owner-Only) -->
   <div id="certFullModal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
     <div class="bg-bgCard border border-borderColor text-textPrimary rounded-sm max-w-3xl w-full shadow-2xl overflow-hidden my-6">
       <div class="bg-bgSecondary px-6 py-4 flex flex-wrap items-center justify-between gap-3 border-b border-borderColor">
@@ -1185,7 +1057,7 @@
     </div>
   </div>
 
-  <!-- 6. Full-Screen Photo Gallery Lightbox Modal (Public Viewable; Edit/Delete Owner-Only) -->
+  <!-- 4. Full-Screen Photo Gallery Lightbox Modal (Public Viewable; Edit/Delete Owner-Only) -->
   <div id="galleryLightboxModal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
     <div class="bg-bgCard border border-borderColor text-textPrimary rounded-sm max-w-4xl w-full shadow-2xl overflow-hidden my-6">
       <div class="bg-bgSecondary px-5 sm:px-6 py-3.5 flex items-center justify-between border-b border-borderColor">
@@ -1231,7 +1103,7 @@
     </div>
   </div>
 
-  <!-- 7. Send Direct Message Modal (Public Visitor Feature) -->
+  <!-- 5. Send Direct Message Modal (Public Visitor Feature) -->
   <div id="sendMessageModal" class="fixed inset-0 z-50 hidden bg-black/65 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-bgCard border border-borderColor text-textPrimary rounded-sm max-w-md w-full shadow-2xl overflow-hidden">
       <div class="bg-bgSecondary px-6 py-4 flex items-center justify-between border-b border-borderColor">
@@ -1268,7 +1140,7 @@
     </div>
   </div>
 
-  <!-- 8. OWNER-ONLY: Edit Hero Self-Introduction Modal -->
+  <!-- 6. OWNER-ONLY: Edit Hero Self-Introduction Modal -->
   <div id="editBioModal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-bgCard border border-borderColor text-textPrimary rounded-sm max-w-lg w-full shadow-2xl overflow-hidden">
       <div class="bg-bgSecondary px-6 py-4 flex items-center justify-between border-b border-borderColor">
@@ -1321,7 +1193,6 @@
       "isDefaultPasskey": true,
       "avatarDataUrl": null,
       "customHeroBio": null,
-      "projects": null,
       "galleryPhotos": null,
       "certScans": null
     }
@@ -1444,7 +1315,6 @@
       LOCKOUT_UNTIL: 'jk_portfolio_lockout_until_v5',
       AVATAR: 'jk_portfolio_avatar_v3_clean',
       HERO_BIO: 'jk_portfolio_hero_bio_v5',
-      PROJECTS: 'jk_portfolio_projects_v5',
       CERT_SCANS: 'jk_portfolio_cert_scans_v5',
       GALLERY: 'jk_portfolio_gallery_v5',
     };
@@ -1490,7 +1360,6 @@
     // 3. APPLICATION STATE & STARTER CONTENT
     // =========================================================================
     let currentHeroSlide = 0;
-    let activeFilter = 'ALL';
     let activeCertModalId = null;
     let customCertScans = {};
     let galleryPhotos = [];
@@ -1525,58 +1394,6 @@
       },
     ];
 
-    // 4 Curated Starter UI/UX & Data Analyst Case Studies
-    const defaultProjects = [
-      {
-        id: 'proj-default-1',
-        title: 'SAC Academic & Enrollment Analytics Dashboard',
-        category: 'DASHBOARDS',
-        tools: 'Figma, Power BI, SQL',
-        slotType: 'left-top',
-        isSample: true,
-        link: '',
-        description: 'Interactive executive KPI dashboard tracking student enrollment trends, retention cohorts, and department performance metrics with clean visual hierarchy.',
-        visualTheme: 'dashboard',
-        imageDataUrl: null,
-      },
-      {
-        id: 'proj-default-2',
-        title: 'Antique Regional Socio-Economic & Tourism Insights',
-        category: 'DATA ANALYSIS',
-        tools: 'Python, Pandas, Tableau',
-        slotType: 'center-tall',
-        isSample: true,
-        link: '',
-        description: 'End-to-end exploratory data analysis and predictive trend modeling on municipal visitor arrivals and local commerce across San Jose de Buenavista, Antique.',
-        visualTheme: 'centerpiece',
-        imageDataUrl: null,
-      },
-      {
-        id: 'proj-default-3',
-        title: 'Student Portal Usability & Task-Flow Audit',
-        category: 'RESEARCH',
-        tools: 'Maze, User Interviews, Heuristic Audit',
-        slotType: 'right-top',
-        isSample: true,
-        link: '',
-        description: 'Quantitative time-on-task benchmarking and qualitative heuristic evaluation that reduced navigation friction across academic self-service workflows.',
-        visualTheme: 'research',
-        imageDataUrl: null,
-      },
-      {
-        id: 'proj-default-4',
-        title: 'FinTech & Personal Expense Mobile UI Kit',
-        category: 'UI/UX DESIGN',
-        tools: 'Figma, Auto-Layout, Design Tokens',
-        slotType: 'left-bottom',
-        isSample: true,
-        link: '',
-        description: 'Accessible mobile budgeting interface combining intuitive micro-interactions with clear spending breakdown charts and WCAG-compliant contrast.',
-        visualTheme: 'mobile',
-        imageDataUrl: null,
-      },
-    ];
-
     // 3 Starter Milestone Frames in Project & Defense Gallery
     const defaultGalleryPhotos = [
       {
@@ -1601,8 +1418,6 @@
         uploadedAt: 'St. Anthony’s College • San Jose, Antique',
       },
     ];
-
-    let projects = [];
 
     // 3 Verified 2025 St. Anthony's College Certificates
     const certificatesData = {
@@ -1717,13 +1532,11 @@
         }
       }
 
-      renderPortfolioGrid();
       renderGalleryGrid();
     }
 
     function lockPortfolioOwnerMode(notifyUser) {
       editingGalleryId = null;
-      closeUploadProjectModal();
       closeChangePasskeyModal();
       closeEditBioModal();
       setOwnerAuthenticatedState(false);
@@ -1923,7 +1736,7 @@
 
     /**
      * Generates a clean, self-contained index.html with the owner's uploaded transparent
-     * portrait, projects, gallery photos, and active SHA-256 passkey hash baked directly
+     * portrait, gallery photos, and active SHA-256 passkey hash baked directly
      * into the file—and locked in Public Read-Only Mode for Vercel/GitHub deployment.
      */
     function publishExportSecuredHtml() {
@@ -1945,7 +1758,6 @@
           headline: heroSlides[0].headline,
           bio: heroSlides[0].bio,
         },
-        projects: projects,
         galleryPhotos: galleryPhotos,
         certScans: customCertScans,
       };
@@ -1956,7 +1768,7 @@
         clonedBody.classList.remove('owner-authenticated');
       }
 
-      ['ownerAuthModal', 'changePasskeyModal', 'editBioModal', 'uploadProjectModal', 'projectLightboxModal', 'certFullModal', 'galleryLightboxModal', 'sendMessageModal', 'toastBanner'].forEach((id) => {
+      ['ownerAuthModal', 'changePasskeyModal', 'editBioModal', 'certFullModal', 'galleryLightboxModal', 'sendMessageModal', 'toastBanner'].forEach((id) => {
         const el = clonedDoc.querySelector('#' + id);
         if (el) el.classList.add('hidden');
       });
@@ -2032,22 +1844,7 @@
         }
       } catch (err) {}
 
-      // 3. Restore Projects
-      try {
-        const savedProjects = localStorage.getItem(STORAGE_KEYS.PROJECTS);
-        if (savedProjects) {
-          const parsed = JSON.parse(savedProjects);
-          projects = Array.isArray(parsed) && parsed.length > 0 ? parsed : [...defaultProjects];
-        } else if (Array.isArray(bakedState.projects) && bakedState.projects.length > 0) {
-          projects = bakedState.projects;
-        } else {
-          projects = [...defaultProjects];
-        }
-      } catch (err) {
-        projects = [...defaultProjects];
-      }
-
-      // 4. Restore Gallery Photos
+      // 3. Restore Gallery Photos
       try {
         const savedGallery = localStorage.getItem(STORAGE_KEYS.GALLERY);
         if (savedGallery) {
@@ -2062,7 +1859,7 @@
         galleryPhotos = [...defaultGalleryPhotos];
       }
 
-      // 5. Restore Certificate Scans
+      // 4. Restore Certificate Scans
       try {
         const savedScans = localStorage.getItem(STORAGE_KEYS.CERT_SCANS);
         if (savedScans) {
@@ -2072,7 +1869,7 @@
         }
       } catch (err) {}
 
-      // 6. Restore Active Tab Owner Session ONLY if sessionStorage has valid flag
+      // 5. Restore Active Tab Owner Session ONLY if sessionStorage has valid flag
       let hasActiveSession = false;
       try {
         hasActiveSession = sessionStorage.getItem(STORAGE_KEYS.OWNER_SESSION) === '1';
@@ -2448,224 +2245,58 @@
     }
 
     // =========================================================================
-    // 8. PORTFOLIO MASONRY GRID & OWNER-ONLY PROJECT UPLOADER
+    // 8. PHOTO GALLERY ENGINE (OWNER-ONLY UPLOAD/EDIT/DELETE, PUBLIC LIGHTBOX)
     // =========================================================================
-    function setPortfolioFilter(category) {
-      activeFilter = category;
-      document.querySelectorAll('.filter-tab').forEach((tab) => {
-        if (tab.dataset.filter === category) {
-          tab.classList.add('active');
-        } else {
-          tab.classList.remove('active');
-        }
-      });
-      renderPortfolioGrid();
+    function triggerGalleryUpload() {
+      if (!isOwnerAuthenticated()) return;
+      document.getElementById('galleryPhotoInput').click();
     }
 
-    function renderPortfolioGrid() {
-      const grid = document.getElementById('portfolioMasonryGrid');
-      if (!grid) return;
-
-      const filtered = activeFilter === 'ALL'
-        ? projects
-        : projects.filter((p) => p.category === activeFilter);
-
-      if (filtered.length === 0) {
-        grid.innerHTML = `
-          <div class="col-span-full bg-bgCard border border-borderColor rounded-sm p-12 text-center shadow-softCard">
-            <p class="text-sm font-medium text-textMuted mb-4">No projects in "${escapeHtml(activeFilter)}" yet.</p>
-            <button type="button" onclick="openUploadProjectModal()" class="owner-only btn-gold-outline cursor-pointer">+ Upload Project to ${escapeHtml(activeFilter)}</button>
-          </div>
-        `;
+    document.getElementById('galleryPhotoInput').addEventListener('change', (e) => {
+      if (!isOwnerAuthenticated()) {
+        e.target.value = '';
         return;
       }
-
-      if (activeFilter === 'ALL' && filtered.length >= 4) {
-        const leftTop = filtered.find((p) => p.slotType === 'left-top') || filtered[0];
-        const centerTall = filtered.find((p) => p.slotType === 'center-tall') || filtered[1];
-        const rightTop = filtered.find((p) => p.slotType === 'right-top') || filtered[2];
-        const leftBottom = filtered.find((p) => p.slotType === 'left-bottom') || filtered[3];
-
-        const coreIds = new Set([leftTop.id, centerTall.id, rightTop.id, leftBottom.id]);
-        const remaining = filtered.filter((p) => !coreIds.has(p.id));
-
-        const rightColBottomHtml = remaining.length > 0
-          ? renderPortfolioCardHtml(remaining[0], 'h-[250px]')
-          : `
-            <div onclick="openUploadProjectModal()" class="owner-only bg-bgCard border-2 border-dashed border-borderColor hover:border-accentGold h-[250px] rounded-sm p-6 flex flex-col items-center justify-center text-center shadow-softCard transition-all cursor-pointer group">
-              <div style="background-color: var(--accent-tint);" class="w-11 h-11 rounded-full flex items-center justify-center text-accentGold group-hover:bg-accentGold group-hover:text-white transition-colors mb-3">
-                <span class="text-xl font-bold">+</span>
-              </div>
-              <p class="text-xs font-bold text-textPrimary group-hover:text-accentGold">Add Next Case Study</p>
-              <p class="text-[11px] text-textMuted mt-1">Upload UI/UX or Data Analytics project</p>
-            </div>
-          `;
-
-        const extraItems = remaining.length > 1 ? remaining.slice(1) : [];
-
-        let html = `
-          <div class="flex flex-col gap-6">
-            ${renderPortfolioCardHtml(leftTop, 'h-[250px]')}
-            ${renderPortfolioCardHtml(leftBottom, 'h-[250px]')}
-          </div>
-
-          <div>
-            ${renderPortfolioCardHtml(centerTall, 'h-[340px] md:h-[524px]')}
-          </div>
-
-          <div class="flex flex-col gap-6">
-            ${renderPortfolioCardHtml(rightTop, 'h-[250px]')}
-            ${rightColBottomHtml}
-          </div>
-        `;
-
-        if (extraItems.length > 0) {
-          html += extraItems
-            .map((proj) => `<div>${renderPortfolioCardHtml(proj, 'h-[260px]')}</div>`)
-            .join('');
-        }
-
-        grid.innerHTML = html;
-      } else {
-        grid.innerHTML = filtered
-          .map((proj) => `<div>${renderPortfolioCardHtml(proj, 'h-[270px]')}</div>`)
-          .join('');
+      if (e.target.files && e.target.files.length > 0) {
+        processGalleryFiles(e.target.files);
+        e.target.value = '';
       }
-    }
+    });
 
-    function renderPortfolioCardHtml(proj, heightClass) {
-      return `
-        <div onclick="openProjectLightbox('${proj.id}')" class="bg-bgCard border border-borderColor relative ${heightClass} w-full rounded-sm overflow-hidden shadow-softCard hover:shadow-softHover hover:border-accentGold/60 transition-all cursor-pointer group">
-          ${
-            proj.imageDataUrl
-              ? `<img src="${proj.imageDataUrl}" alt="${escapeHtml(proj.title)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />`
-              : getProjectShowcaseArt(proj.visualTheme, proj.title, proj.tools)
-          }
-
-          <!-- Owner-Only Delete ('×') Button -->
-          ${
-            !proj.isSample
-              ? `<button type="button" onclick="event.stopPropagation(); deleteProject('${proj.id}')" aria-label="Delete project" title="Delete project" class="owner-only absolute top-3 right-3 z-20 w-8 h-8 rounded-full bg-black/75 hover:bg-red-600 text-white text-sm font-bold flex items-center justify-center opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity cursor-pointer">×</button>`
-              : ''
-          }
-
-          <div style="background: var(--overlay-grad);" class="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-5 flex flex-col justify-end">
-            <span class="text-[10px] font-bold uppercase tracking-[2px] text-accentGold">
-              ${escapeHtml(proj.category)}
-            </span>
-            <h3 class="text-sm sm:text-base font-bold text-textPrimary mt-1 leading-snug">
-              ${escapeHtml(proj.title)}
-            </h3>
-            <div class="flex items-center justify-between mt-3 pt-2.5 border-t border-borderColor">
-              <span class="text-[11px] text-accentGold font-semibold">Inspect Case Study →</span>
-              <span class="text-[10px] font-medium text-textMuted">${escapeHtml(proj.tools || 'Case Study')}</span>
-            </div>
-          </div>
-        </div>
-      `;
-    }
-
-    function getProjectShowcaseArt(theme, title, tools) {
-      if (theme === 'centerpiece') {
-        return `
-          <div class="w-full h-full bg-bgSecondary relative flex flex-col items-center justify-center p-7 text-center overflow-hidden">
-            <div class="absolute inset-4 border border-accentGold/30 pointer-events-none"></div>
-            <div class="w-16 h-16 rounded-full bg-bgCard border border-borderColor shadow-softCard flex items-center justify-center mb-4">
-              <span class="text-accentGold font-extrabold text-lg">JK<span class="text-textPrimary">.</span></span>
-            </div>
-            <span class="text-[10px] font-semibold uppercase tracking-[2.5px] text-accentGold mb-2">FEATURED CASE STUDY</span>
-            <p class="text-lg sm:text-xl font-extrabold tracking-tight text-textPrimary leading-snug max-w-[260px]">
-              ${escapeHtml(title)}
-            </p>
-            <div class="w-10 h-[2px] bg-accentGold my-4"></div>
-            <p class="text-[11px] text-textMuted max-w-[230px]">
-              ${escapeHtml(tools || 'Python • Pandas • Tableau')}
-            </p>
-          </div>
-        `;
-      }
-      if (theme === 'dashboard') {
-        return `
-          <div style="background-color: var(--art-surface);" class="w-full h-full relative p-6 flex flex-col justify-between overflow-hidden">
-            <div class="flex items-center justify-between">
-              <div class="flex items-center gap-1.5">
-                <span class="w-2.5 h-2.5 rounded-full bg-accentGold"></span>
-                <span class="w-2.5 h-2.5 rounded-full bg-borderColor"></span>
-                <span class="w-2.5 h-2.5 rounded-full bg-borderColor"></span>
-              </div>
-              <span class="text-[9px] font-bold uppercase tracking-widest text-accentGold bg-bgCard px-2.5 py-1 rounded-sm border border-borderColor">KPI DASHBOARD</span>
-            </div>
-            <div class="grid grid-cols-3 gap-2.5 my-3">
-              <div class="bg-bgCard border border-borderColor p-3 rounded-sm shadow-xs">
-                <div class="w-5 h-1.5 bg-accentGold rounded-full mb-2"></div>
-                <div class="w-full h-2 bg-bgSecondary rounded-full"></div>
-              </div>
-              <div class="bg-bgCard border border-borderColor p-3 rounded-sm shadow-xs">
-                <div class="w-5 h-1.5 bg-textPrimary/40 rounded-full mb-2"></div>
-                <div class="w-full h-2 bg-bgSecondary rounded-full"></div>
-              </div>
-              <div class="bg-bgCard border border-borderColor p-3 rounded-sm shadow-xs">
-                <div class="w-5 h-1.5 bg-accentGold rounded-full mb-2"></div>
-                <div class="w-full h-2 bg-bgSecondary rounded-full"></div>
-              </div>
-            </div>
-            <p class="text-xs font-bold text-textPrimary truncate">${escapeHtml(title)}</p>
-          </div>
-        `;
-      }
-      if (theme === 'research') {
-        return `
-          <div style="background-color: var(--art-surface);" class="w-full h-full relative p-6 flex flex-col justify-between overflow-hidden">
-            <div class="flex justify-between items-center">
-              <span class="text-[9px] font-bold uppercase tracking-widest text-textMuted">USABILITY RESEARCH</span>
-              <span class="w-6 h-6 rounded-full bg-bgCard border border-borderColor flex items-center justify-center text-accentGold text-xs font-bold">01</span>
-            </div>
-            <div class="flex items-center justify-center gap-3 my-2">
-              <div class="px-3 py-2 bg-bgCard border border-borderColor rounded-sm text-[10px] font-semibold text-textPrimary shadow-xs">Audit</div>
-              <span class="text-accentGold font-bold">→</span>
-              <div class="px-3 py-2 bg-bgCard border border-accentGold/60 rounded-sm text-[10px] font-semibold text-accentGold shadow-xs">Metrics</div>
-              <span class="text-accentGold font-bold">→</span>
-              <div class="px-3 py-2 bg-bgCard border border-borderColor rounded-sm text-[10px] font-semibold text-textPrimary shadow-xs">Redesign</div>
-            </div>
-            <p class="text-xs font-bold text-textPrimary truncate">${escapeHtml(title)}</p>
-          </div>
-        `;
-      }
-      return `
-        <div class="w-full h-full bg-bgSecondary relative p-6 flex flex-col justify-between overflow-hidden">
-          <div class="flex justify-between items-center">
-            <span class="text-[9px] font-bold uppercase tracking-widest text-accentGold">UI/UX PROTOTYPE</span>
-            <span class="text-[10px] font-medium text-textMuted">Figma System</span>
-          </div>
-          <div class="mx-auto w-36 bg-bgCard border border-borderColor rounded-t-md p-3 shadow-softCard">
-            <div class="w-8 h-1 bg-borderColor rounded-full mx-auto mb-2.5"></div>
-            <div class="space-y-1.5">
-              <div class="h-2 w-3/4 bg-bgSecondary rounded"></div>
-              <div class="h-2 w-1/2 bg-bgSecondary rounded"></div>
-              <div class="h-5 w-full bg-accentGold/20 border border-accentGold/40 rounded-xs mt-2"></div>
-            </div>
-          </div>
-          <p class="text-xs font-bold text-textPrimary truncate">${escapeHtml(title)}</p>
-        </div>
-      `;
-    }
-
-    function openUploadProjectModal() {
+    function handleGalleryDragOver(e) {
       if (!isOwnerAuthenticated()) return;
-      document.getElementById('uploadProjectModal').classList.remove('hidden');
+      e.preventDefault();
+      e.stopPropagation();
+      const zone = document.getElementById('galleryDropzoneCard');
+      if (zone) zone.classList.add('border-accentGold', 'bg-bgPrimary');
     }
 
-    function closeUploadProjectModal() {
-      document.getElementById('uploadProjectModal').classList.add('hidden');
+    function handleGalleryDragLeave(e) {
+      if (!isOwnerAuthenticated()) return;
+      e.preventDefault();
+      e.stopPropagation();
+      const zone = document.getElementById('galleryDropzoneCard');
+      if (zone) zone.classList.remove('border-accentGold', 'bg-bgPrimary');
     }
 
-    function compressProjectImage(file) {
+    function handleGalleryDrop(e) {
+      if (!isOwnerAuthenticated()) return;
+      e.preventDefault();
+      e.stopPropagation();
+      const zone = document.getElementById('galleryDropzoneCard');
+      if (zone) zone.classList.remove('border-accentGold', 'bg-bgPrimary');
+      if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+        processGalleryFiles(e.dataTransfer.files);
+      }
+    }
+
+    function compressGalleryImage(file) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onload = (ev) => {
           const img = new Image();
           img.onload = () => {
-            const maxDim = 1400;
+            const maxDim = 1200;
             let width = img.naturalWidth || img.width;
             let height = img.naturalHeight || img.height;
 
@@ -2683,7 +2314,7 @@
             ctx.fillRect(0, 0, width, height);
             ctx.drawImage(img, 0, 0, width, height);
 
-            resolve(canvas.toDataURL('image/jpeg', 0.85));
+            resolve(canvas.toDataURL('image/jpeg', 0.82));
           };
           img.onerror = reject;
           img.src = ev.target.result;
@@ -3424,8 +3055,6 @@
         closeOwnerAuthModal();
         closeChangePasskeyModal();
         closeEditBioModal();
-        closeUploadProjectModal();
-        closeProjectLightbox();
         closeCertModal();
         closeGalleryLightbox();
         closeSendMessageModal();
