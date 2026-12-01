@@ -807,6 +807,27 @@
 
       <!-- Click-to-Copy Contact Cards -->
       <div class="space-y-4 max-w-3xl mx-auto">
+        <!-- Academic & Personal Email Cards (Click to Copy) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <button type="button" onclick="copyContactValue('blanciajhon@sac.edu.ph', 'Academic Email')" class="bg-bgCard border border-borderColor hover:border-accentGold rounded-sm px-5 py-4 shadow-softCard hover:shadow-softHover flex items-center justify-center gap-3 transition-all group cursor-pointer">
+            <svg class="w-4 h-4 text-accentGold shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+            <span class="text-xs font-medium text-textPrimary group-hover:text-accentGold transition-colors truncate">
+              blanciajhon@sac.edu.ph
+            </span>
+          </button>
+
+          <button type="button" onclick="copyContactValue('blanciajhonkennith13@gmail.com', 'Personal Email')" class="bg-bgCard border border-borderColor hover:border-accentGold rounded-sm px-5 py-4 shadow-softCard hover:shadow-softHover flex items-center justify-center gap-3 transition-all group cursor-pointer">
+            <svg class="w-4 h-4 text-accentGold shrink-0" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+            <span class="text-xs font-medium text-textPrimary group-hover:text-accentGold transition-colors truncate">
+              blanciajhonkennith13@gmail.com
+            </span>
+          </button>
+        </div>
+
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <a href="https://www.facebook.com/neketh.kennith" target="_blank" rel="noopener noreferrer" class="bg-bgCard border border-borderColor hover:border-accentGold rounded-sm px-5 py-4 shadow-softCard hover:shadow-softHover flex items-center justify-center gap-3 transition-all group">
             <svg class="w-4 h-4 text-accentGold shrink-0 fill-current" viewBox="0 0 24 24">
@@ -1126,6 +1147,9 @@
       </div>
 
       <form onsubmit="handleSendMessageSubmit(event)" class="p-6 space-y-4">
+        <p class="text-[11px] text-textMuted leading-relaxed">
+          Direct recipients: <span class="text-textPrimary font-medium">blanciajhon@sac.edu.ph</span> &amp; <span class="text-textPrimary font-medium">blanciajhonkennith13@gmail.com</span>
+        </p>
         <div>
           <label class="block text-xs font-semibold text-textPrimary mb-1.5">Your Name *</label>
           <input type="text" id="visitorNameInput" required placeholder="e.g. Maria Clara" class="w-full px-3.5 py-2.5 rounded-sm bg-bgPrimary border border-borderColor text-xs text-textPrimary focus:outline-none focus:border-accentGold" />
