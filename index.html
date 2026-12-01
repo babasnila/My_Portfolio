@@ -502,14 +502,20 @@
         <!-- Right Column (Cols 9-12): Introduction Slider -->
         <div class="lg:col-span-4 flex flex-col justify-between h-full py-6 lg:py-12 z-20">
           <div id="heroSlideContent" class="space-y-4 animate-slide-reveal">
-            <p id="heroSlideEyebrow" class="text-[11px] font-semibold uppercase tracking-[2.5px] text-accentGold">
-              INTRODUCTION
+            <p id="heroSlideEyebrow" class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[2px] text-textMuted leading-relaxed">
+              4TH YEAR BS INFORMATION TECHNOLOGY · ST. ANTHONY'S COLLEGE
             </p>
-            <h2 id="heroSlideHeadline" class="text-2xl sm:text-[28px] font-bold leading-[1.28] text-textPrimary">
+            <div>
+              <span class="inline-flex items-center gap-2.5 bg-bgSecondary/90 border border-borderColor px-3.5 py-1.5 rounded-full shadow-xs">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#74C67A] shadow-[0_0_8px_rgba(116,198,122,0.8)] animate-pulse"></span>
+                <span class="text-xs font-semibold text-textPrimary tracking-wide">Open for OJT / Internship</span>
+              </span>
+            </div>
+            <h2 id="heroSlideHeadline" class="text-2xl sm:text-[28px] font-bold leading-[1.28] text-textPrimary pt-0.5">
               UI/UX Design &amp;<br />Data Analyst
             </h2>
             <p id="heroSlideBio" class="text-[13px] text-textMuted leading-[1.8]">
-              I’m Jhon Kennith S. Blancia, an Information Technology student specializing in UI/UX Design &amp; Data Analyst work at St. Anthony’s College, San Jose de Buenavista, Antique, Philippines—turning complex datasets and user needs into clear, intuitive digital experiences.
+              I’m Jhon Kennith S. Blancia, a 4th Year BS Information Technology student at St. Anthony’s College, San Jose de Buenavista, Antique, specializing in UI/UX Design, Data Analytics, and Web/System Development—actively seeking OJT / Internship opportunities to turn user research and data insights into clean, functional digital products.
             </p>
             <div class="pt-2">
               <a href="#services" class="inline-flex items-center gap-1.5 text-xs font-semibold text-accentGold hover:text-accentHover transition-colors">
@@ -951,6 +957,10 @@
     </div>
 
     <div class="flex flex-wrap items-center gap-2">
+      <button type="button" onclick="openEditBioModal()" class="bg-bgSecondary hover:border-accentGold border border-borderColor text-textPrimary text-[11px] font-semibold px-3 py-1.5 rounded-sm cursor-pointer">
+        Edit Bio
+      </button>
+
       <button type="button" onclick="openChangePasskeyModal()" class="bg-bgSecondary hover:border-accentGold border border-borderColor text-textPrimary text-[11px] font-semibold px-3 py-1.5 rounded-sm cursor-pointer">
         Change Passkey
       </button>
@@ -1258,6 +1268,50 @@
     </div>
   </div>
 
+  <!-- 8. OWNER-ONLY: Edit Hero Self-Introduction Modal -->
+  <div id="editBioModal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-bgCard border border-borderColor text-textPrimary rounded-sm max-w-lg w-full shadow-2xl overflow-hidden">
+      <div class="bg-bgSecondary px-6 py-4 flex items-center justify-between border-b border-borderColor">
+        <span class="text-xs font-bold text-accentGold uppercase tracking-wider">Edit Hero Self-Introduction</span>
+        <button type="button" onclick="closeEditBioModal()" class="text-textMuted hover:text-textPrimary cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form onsubmit="handleEditBioSubmit(event)" class="p-6 space-y-4">
+        <p class="text-xs text-textMuted leading-relaxed">
+          Customize your primary Hero headline and self-introduction summary. Click <strong class="text-textPrimary">Publish / Export Secured HTML</strong> afterward to embed this text permanently for public visitors.
+        </p>
+
+        <div>
+          <label for="editBioHeadlineInput" class="block text-xs font-semibold text-textPrimary mb-1.5">Primary Headline *</label>
+          <input type="text" id="editBioHeadlineInput" required placeholder="e.g. UI/UX Design & Data Analyst" class="w-full px-3.5 py-2.5 rounded-sm bg-bgPrimary border border-borderColor text-xs text-textPrimary focus:outline-none focus:border-accentGold" />
+        </div>
+
+        <div>
+          <label for="editBioTextInput" class="block text-xs font-semibold text-textPrimary mb-1.5">Self-Introduction Summary *</label>
+          <textarea id="editBioTextInput" rows="4" required placeholder="Introduce your 4th Year BSIT background, UI/UX & Data Analytics skills, and OJT / Internship goals..." class="w-full px-3.5 py-2.5 rounded-sm bg-bgPrimary border border-borderColor text-xs text-textPrimary focus:outline-none focus:border-accentGold resize-none"></textarea>
+        </div>
+
+        <div class="pt-2 flex items-center justify-between gap-3">
+          <button type="button" onclick="resetHeroBioDefault()" class="text-xs font-medium text-textMuted hover:text-accentGold cursor-pointer">
+            Reset Default
+          </button>
+          <div class="flex items-center gap-3">
+            <button type="button" onclick="closeEditBioModal()" class="px-4 py-2 text-xs font-medium text-textMuted hover:text-textPrimary cursor-pointer">
+              Cancel
+            </button>
+            <button type="submit" class="btn-gold-solid rounded-sm cursor-pointer">
+              Save Introduction
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- ===================================================================== -->
   <!-- BAKED-IN PUBLISHED STATE (UPDATED AUTOMATICALLY ON EXPORT FOR VERCEL) -->
   <!-- ===================================================================== -->
@@ -1266,6 +1320,7 @@
       "ownerHashHex": "",
       "isDefaultPasskey": true,
       "avatarDataUrl": null,
+      "customHeroBio": null,
       "projects": null,
       "galleryPhotos": null,
       "certScans": null
@@ -1388,6 +1443,7 @@
       FAILED_ATTEMPTS: 'jk_portfolio_failed_attempts_v5',
       LOCKOUT_UNTIL: 'jk_portfolio_lockout_until_v5',
       AVATAR: 'jk_portfolio_avatar_v3_clean',
+      HERO_BIO: 'jk_portfolio_hero_bio_v5',
       PROJECTS: 'jk_portfolio_projects_v5',
       CERT_SCANS: 'jk_portfolio_cert_scans_v5',
       GALLERY: 'jk_portfolio_gallery_v5',
@@ -1444,20 +1500,26 @@
     let lockoutCountdownTimer = null;
     let hasCustomPasskey = false;
 
+    const DEFAULT_PRIMARY_HERO = {
+      eyebrow: "4TH YEAR BS INFORMATION TECHNOLOGY · ST. ANTHONY'S COLLEGE",
+      headline: 'UI/UX Design &amp;<br />Data Analyst',
+      bio: 'I’m Jhon Kennith S. Blancia, a 4th Year BS Information Technology student at St. Anthony’s College, San Jose de Buenavista, Antique, specializing in UI/UX Design, Data Analytics, and Web/System Development—actively seeking OJT / Internship opportunities to turn user research and data insights into clean, functional digital products.',
+    };
+
     // 3 Hero Introduction Slides
     const heroSlides = [
       {
-        eyebrow: 'INTRODUCTION',
-        headline: 'UI/UX Design &amp;<br />Data Analyst',
-        bio: 'I’m Jhon Kennith S. Blancia, an Information Technology student specializing in UI/UX Design & Data Analyst work at St. Anthony’s College, San Jose de Buenavista, Antique, Philippines—turning complex datasets and user needs into clear, intuitive digital experiences.',
+        eyebrow: DEFAULT_PRIMARY_HERO.eyebrow,
+        headline: DEFAULT_PRIMARY_HERO.headline,
+        bio: DEFAULT_PRIMARY_HERO.bio,
       },
       {
-        eyebrow: 'UI/UX DESIGN',
+        eyebrow: "4TH YEAR BS INFORMATION TECHNOLOGY · ST. ANTHONY'S COLLEGE",
         headline: 'User-Centered<br />Interface Design',
         bio: 'Designing clean wireframes, interactive Figma prototypes, and accessible component systems backed by structured usability testing and visual hierarchy.',
       },
       {
-        eyebrow: 'DATA ANALYTICS',
+        eyebrow: "4TH YEAR BS INFORMATION TECHNOLOGY · ST. ANTHONY'S COLLEGE",
         headline: 'Insight-Driven<br />Data Analytics',
         bio: 'Transforming raw datasets into accurate statistical summaries, executive KPI dashboards, and actionable visual stories that empower confident decisions.',
       },
@@ -1663,6 +1725,7 @@
       editingGalleryId = null;
       closeUploadProjectModal();
       closeChangePasskeyModal();
+      closeEditBioModal();
       setOwnerAuthenticatedState(false);
       if (notifyUser) {
         showToast('Portfolio locked to Public Read-Only Mode.');
@@ -1878,6 +1941,10 @@
         ownerHashHex: isDefault ? '' : currentHashHex,
         isDefaultPasskey: isDefault,
         avatarDataUrl: currentAvatar,
+        customHeroBio: {
+          headline: heroSlides[0].headline,
+          bio: heroSlides[0].bio,
+        },
         projects: projects,
         galleryPhotos: galleryPhotos,
         certScans: customCertScans,
@@ -1889,7 +1956,7 @@
         clonedBody.classList.remove('owner-authenticated');
       }
 
-      ['ownerAuthModal', 'changePasskeyModal', 'uploadProjectModal', 'projectLightboxModal', 'certFullModal', 'galleryLightboxModal', 'sendMessageModal', 'toastBanner'].forEach((id) => {
+      ['ownerAuthModal', 'changePasskeyModal', 'editBioModal', 'uploadProjectModal', 'projectLightboxModal', 'certFullModal', 'galleryLightboxModal', 'sendMessageModal', 'toastBanner'].forEach((id) => {
         const el = clonedDoc.querySelector('#' + id);
         if (el) el.classList.add('hidden');
       });
@@ -1946,6 +2013,22 @@
 
         if (resolvedAvatar) {
           applyHeroCutout(resolvedAvatar);
+        }
+      } catch (err) {}
+
+      // 2b. Restore Custom Hero Bio (if saved in localStorage or baked state)
+      try {
+        const savedBioRaw = localStorage.getItem(STORAGE_KEYS.HERO_BIO);
+        const resolvedBio = savedBioRaw
+          ? JSON.parse(savedBioRaw)
+          : (bakedState.customHeroBio && typeof bakedState.customHeroBio === 'object')
+          ? bakedState.customHeroBio
+          : null;
+
+        if (resolvedBio && resolvedBio.headline && resolvedBio.bio) {
+          heroSlides[0].headline = resolvedBio.headline;
+          heroSlides[0].bio = resolvedBio.bio;
+          updateHeroSlideUI();
         }
       } catch (err) {}
 
@@ -2293,6 +2376,60 @@
     function nextHeroSlide() {
       currentHeroSlide = (currentHeroSlide + 1) % heroSlides.length;
       updateHeroSlideUI();
+    }
+
+    function openEditBioModal() {
+      if (!isOwnerAuthenticated()) return;
+      const plainHeadline = heroSlides[0].headline
+        .replace(/<br\s*\/?>/gi, ' ')
+        .replace(/&amp;/g, '&')
+        .replace(/\s+/g, ' ')
+        .trim();
+      document.getElementById('editBioHeadlineInput').value = plainHeadline;
+      document.getElementById('editBioTextInput').value = heroSlides[0].bio;
+      document.getElementById('editBioModal').classList.remove('hidden');
+    }
+
+    function closeEditBioModal() {
+      document.getElementById('editBioModal').classList.add('hidden');
+    }
+
+    function handleEditBioSubmit(e) {
+      e.preventDefault();
+      if (!isOwnerAuthenticated()) return;
+
+      const rawHeadline = document.getElementById('editBioHeadlineInput').value.trim();
+      const rawBio = document.getElementById('editBioTextInput').value.trim();
+      if (!rawHeadline || !rawBio) return;
+
+      const formattedHeadline = escapeHtml(rawHeadline).replace(/\s+&amp;\s+/, ' &amp;<br />');
+      heroSlides[0].headline = formattedHeadline;
+      heroSlides[0].bio = rawBio;
+      currentHeroSlide = 0;
+      updateHeroSlideUI();
+
+      try {
+        localStorage.setItem(
+          STORAGE_KEYS.HERO_BIO,
+          JSON.stringify({ headline: formattedHeadline, bio: rawBio })
+        );
+      } catch (err) {}
+
+      closeEditBioModal();
+      showToast('Self-introduction updated! Export HTML to publish live.');
+    }
+
+    function resetHeroBioDefault() {
+      if (!isOwnerAuthenticated()) return;
+      heroSlides[0].headline = DEFAULT_PRIMARY_HERO.headline;
+      heroSlides[0].bio = DEFAULT_PRIMARY_HERO.bio;
+      currentHeroSlide = 0;
+      updateHeroSlideUI();
+      try {
+        localStorage.removeItem(STORAGE_KEYS.HERO_BIO);
+      } catch (err) {}
+      closeEditBioModal();
+      showToast('Restored default self-introduction.');
     }
 
     function toggleTheme() {
@@ -3286,6 +3423,7 @@
       if (e.key === 'Escape') {
         closeOwnerAuthModal();
         closeChangePasskeyModal();
+        closeEditBioModal();
         closeUploadProjectModal();
         closeProjectLightbox();
         closeCertModal();
