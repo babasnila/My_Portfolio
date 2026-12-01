@@ -272,7 +272,6 @@
 <body class="antialiased selection:bg-accentGold selection:text-white">
 
   <!-- Owner-Only Hidden File Inputs -->
-  <input type="file" id="profilePhotoInput" accept="image/*" class="hidden owner-only" />
   <input type="file" id="certScanInput" accept="image/*" class="hidden owner-only" />
   <input type="file" id="galleryPhotoInput" accept="image/jpeg,image/png,image/webp,image/*" multiple class="hidden owner-only" />
 
@@ -378,20 +377,6 @@
   <section id="home" class="relative bg-bgPrimary pt-8 sm:pt-12 pb-0 overflow-hidden">
     <div class="max-w-6xl mx-auto px-5 sm:px-8">
 
-      <!-- OWNER-ONLY Photo Upload & Reset Controls (Hidden for Public Visitors) -->
-      <div class="owner-only flex flex-wrap items-center justify-end gap-2.5 mb-4">
-        <button type="button" onclick="triggerProfileUpload()" class="bg-bgCard border border-borderColor hover:border-accentGold text-textPrimary text-[11px] font-medium px-4 py-2 rounded-full shadow-softCard inline-flex items-center gap-2 cursor-pointer">
-          <svg class="w-3.5 h-3.5 text-accentGold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
-          </svg>
-          <span>Change Profile Photo (Auto Removes White BG)</span>
-        </button>
-
-        <button type="button" id="resetPortraitBtn" onclick="resetProfilePortrait()" class="hidden bg-bgCard border border-borderColor hover:border-red-400 text-textMuted hover:text-red-500 text-[11px] font-medium px-3.5 py-2 rounded-full shadow-softCard cursor-pointer" title="Restore Default Portrait">
-          Reset Photo
-        </button>
-      </div>
-
       <!-- 3-Column Asymmetric Jekyll-Style Hero Layout -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-4 items-center min-h-[480px] sm:min-h-[530px]">
 
@@ -427,14 +412,14 @@
           <!-- Circular Theme-Aware Backdrop -->
           <div class="w-[300px] h-[300px] sm:w-[375px] sm:h-[375px] rounded-full bg-heroCircle absolute top-4 sm:top-6 left-1/2 -translate-x-1/2 pointer-events-none transition-colors duration-300"></div>
 
-          <!-- Portrait Cutout Container (Clicking only triggers upload when owner-authenticated) -->
-          <div id="heroPortraitSlot" onclick="handlePortraitSlotClick()" class="relative z-10 w-[285px] sm:w-[355px] h-full flex items-end justify-center group">
+          <!-- Permanent Portrait Cutout Container -->
+          <div id="heroPortraitSlot" class="relative z-10 w-[285px] sm:w-[355px] h-full flex items-end justify-center">
 
-            <!-- Clean Processed PNG Cutout (Strictly mix-blend-mode: normal; background: transparent) -->
-            <img id="heroCutoutImg" src="" alt="Jhon Kennith S. Blancia" class="hidden w-full h-full object-contain object-bottom select-none" />
+            <!-- Permanent Transparent PNG Cutout -->
+            <img id="heroCutoutImg" src="profile-removebg-preview_3.png" alt="Jhon Kennith S. Blancia" onerror="handlePermanentPortraitFallback()" class="w-full h-full object-contain object-bottom select-none" />
 
-            <!-- Default Tailored-Suit Studio Portrait Vector Illustration -->
-            <svg id="heroPlaceholderSvg" viewBox="0 0 420 530" class="w-full h-full object-contain object-bottom" xmlns="http://www.w3.org/2000/svg">
+            <!-- Fallback Tailored-Suit Studio Portrait Vector Illustration (Shown only if image file is unavailable) -->
+            <svg id="heroPlaceholderSvg" viewBox="0 0 420 530" class="hidden w-full h-full object-contain object-bottom" xmlns="http://www.w3.org/2000/svg">
               <defs>
                 <linearGradient id="suitJacketGrad" x1="0" y1="0" x2="1" y2="1">
                   <stop offset="0%" stop-color="#27272B" />
@@ -480,11 +465,6 @@
               <!-- White Pocket Square -->
               <polygon points="274,412 308,418 304,426 272,420" fill="#FFFFFF" opacity="0.92" />
             </svg>
-
-            <!-- Owner-Only Hover Prompt Badge (Never shown to public visitors) -->
-            <div class="owner-only bg-bgCard border border-borderColor opacity-0 group-hover:opacity-100 transition-opacity absolute bottom-8 text-textPrimary text-[11px] font-medium px-4 py-2 rounded-full shadow-softHover pointer-events-none whitespace-nowrap">
-              Click to load <span class="text-accentGold font-semibold">profile.jpg</span> (Auto Removes White BG)
-            </div>
           </div>
         </div>
 
@@ -1527,7 +1507,6 @@
       const footerBtn = document.getElementById('footerOwnerAccessBtn');
       const footerLabel = document.getElementById('footerOwnerAccessLabel');
       const footerLockIcon = document.getElementById('footerLockIcon');
-      const portraitSlot = document.getElementById('heroPortraitSlot');
 
       if (authenticated) {
         document.body.classList.add('owner-authenticated');
@@ -1540,10 +1519,6 @@
         if (footerLockIcon) {
           footerLockIcon.innerHTML = '<rect x="5" y="11" width="14" height="10" rx="2" /><path stroke-linecap="round" stroke-linejoin="round" d="M8 11V7a4 4 0 017.5-1.9" />';
         }
-        if (portraitSlot) {
-          portraitSlot.classList.add('cursor-pointer');
-          portraitSlot.setAttribute('title', 'Owner Mode: Click to upload profile.jpg (auto removes white background)');
-        }
         resetInactivityTimer();
       } else {
         document.body.classList.remove('owner-authenticated');
@@ -1555,10 +1530,6 @@
         if (footerLabel) footerLabel.textContent = 'Owner Access';
         if (footerLockIcon) {
           footerLockIcon.innerHTML = '<rect x="5" y="11" width="14" height="10" rx="2" /><path stroke-linecap="round" stroke-linejoin="round" d="M8 11V7a4 4 0 018 0v4" />';
-        }
-        if (portraitSlot) {
-          portraitSlot.classList.remove('cursor-pointer');
-          portraitSlot.removeAttribute('title');
         }
         if (inactivityTimer) {
           clearTimeout(inactivityTimer);
@@ -1776,18 +1747,13 @@
     function publishExportSecuredHtml() {
       if (!isOwnerAuthenticated()) return;
 
-      const cutoutImg = document.getElementById('heroCutoutImg');
-      const currentAvatar = !cutoutImg.classList.contains('hidden') && cutoutImg.src
-        ? cutoutImg.src
-        : null;
-
       const currentHashHex = getActiveOwnerHashHex();
       const isDefault = currentHashHex === getDefaultOwnerHashHex();
 
       const bakedPayload = {
         ownerHashHex: isDefault ? '' : currentHashHex,
         isDefaultPasskey: isDefault,
-        avatarDataUrl: currentAvatar,
+        avatarDataUrl: null,
         customHeroBio: {
           headline: heroSlides[0].headline,
           bio: heroSlides[0].bio,
@@ -1848,21 +1814,7 @@
       const activeHash = getActiveOwnerHashHex();
       hasCustomPasskey = activeHash !== getDefaultOwnerHashHex();
 
-      // 2. Restore Clean Transparent Avatar
-      try {
-        const savedAvatar = localStorage.getItem(STORAGE_KEYS.AVATAR);
-        const resolvedAvatar = (savedAvatar && savedAvatar.startsWith('data:image/png;base64,'))
-          ? savedAvatar
-          : (bakedState.avatarDataUrl && bakedState.avatarDataUrl.startsWith('data:image/png;base64,'))
-          ? bakedState.avatarDataUrl
-          : null;
-
-        if (resolvedAvatar) {
-          applyHeroCutout(resolvedAvatar);
-        }
-      } catch (err) {}
-
-      // 2b. Restore Custom Hero Bio (if saved in localStorage or baked state)
+      // 2. Restore Custom Hero Bio (if saved in localStorage or baked state)
       try {
         const savedBioRaw = localStorage.getItem(STORAGE_KEYS.HERO_BIO);
         const resolvedBio = savedBioRaw
@@ -1914,273 +1866,29 @@
     });
 
     // =========================================================================
-    // 6. CORRUPTION-FREE PERIMETER-SEEDED BFS WHITE BACKGROUND REMOVAL ENGINE
+    // 6. PERMANENT PROFILE PORTRAIT FALLBACK HANDLER
     // =========================================================================
-    function handlePortraitSlotClick() {
-      if (!isOwnerAuthenticated()) return;
-      triggerProfileUpload();
-    }
+    function handlePermanentPortraitFallback() {
+      const cutoutImg = document.getElementById('heroCutoutImg');
+      const placeholderSvg = document.getElementById('heroPlaceholderSvg');
+      if (!cutoutImg) return;
 
-    function triggerProfileUpload() {
-      if (!isOwnerAuthenticated()) return;
-      document.getElementById('profilePhotoInput').click();
-    }
-
-    document.getElementById('profilePhotoInput').addEventListener('change', (e) => {
-      if (!isOwnerAuthenticated()) {
-        e.target.value = '';
+      if (!cutoutImg.dataset.triedAlt) {
+        cutoutImg.dataset.triedAlt = '1';
+        cutoutImg.src = 'profile-removebg-preview_2.png';
         return;
       }
-      const file = e.target.files[0];
-      if (!file) return;
 
-      const reader = new FileReader();
-      reader.onload = function (ev) {
-        const img = new Image();
-        img.onload = function () {
-          try {
-            const cleanPngDataUrl = removeWhiteBackgroundClean(img);
-            applyHeroCutout(cleanPngDataUrl);
-            try {
-              localStorage.setItem(STORAGE_KEYS.AVATAR, cleanPngDataUrl);
-            } catch (quotaErr) {}
-            showToast('White background removed cleanly! Suit and collar preserved.');
-          } catch (procErr) {
-            showToast('Could not process image. Please try a standard JPG or PNG.');
-          }
-        };
-        img.src = ev.target.result;
-      };
-      reader.readAsDataURL(file);
-      e.target.value = '';
-    });
-
-    /**
-     * Perimeter-Seeded Breadth-First Search (BFS) White Background Removal:
-     * - Seeds ONLY from top (y = 0), left (x = 0), and right (x = width - 1) outer borders.
-     * - Enforces strict brightness floor (r>=205 && g>=205 && b>=205), low saturation (<=28),
-     *   and corner white Euclidean distance (<=55), keeping dark suit fabric & enclosed white collar intact.
-     * - Applies 1.5px anti-aliased edge feathering & white-halo decontamination only to boundary pixels.
-     */
-    function removeWhiteBackgroundClean(img) {
-      const maxDim = 900;
-      let width = img.naturalWidth || img.width;
-      let height = img.naturalHeight || img.height;
-
-      if (width > maxDim || height > maxDim) {
-        const scale = maxDim / Math.max(width, height);
-        width = Math.round(width * scale);
-        height = Math.round(height * scale);
+      if (cutoutImg.dataset.triedAlt === '1') {
+        cutoutImg.dataset.triedAlt = '2';
+        cutoutImg.src = 'profile-removebg-preview.png';
+        return;
       }
 
-      const canvas = document.createElement('canvas');
-      canvas.width = width;
-      canvas.height = height;
-      const ctx = canvas.getContext('2d', { willReadFrequently: true });
-      ctx.drawImage(img, 0, 0, width, height);
-
-      const imageData = ctx.getImageData(0, 0, width, height);
-      const data = imageData.data;
-      const totalPixels = width * height;
-
-      let sumR = 0, sumG = 0, sumB = 0, count = 0;
-      const cornerSize = Math.min(8, Math.floor(width / 10), Math.floor(height / 10));
-      for (let y = 0; y < cornerSize; y++) {
-        for (let x = 0; x < cornerSize; x++) {
-          const idxTL = (y * width + x) * 4;
-          sumR += data[idxTL];
-          sumG += data[idxTL + 1];
-          sumB += data[idxTL + 2];
-          count++;
-
-          const rx = width - 1 - x;
-          const idxTR = (y * width + rx) * 4;
-          sumR += data[idxTR];
-          sumG += data[idxTR + 1];
-          sumB += data[idxTR + 2];
-          count++;
-        }
-      }
-
-      const bgR = count > 0 ? sumR / count : 250;
-      const bgG = count > 0 ? sumG / count : 250;
-      const bgB = count > 0 ? sumB / count : 250;
-
-      function isRemovableWhiteBg(pixelIndex) {
-        const p = pixelIndex * 4;
-        const r = data[p];
-        const g = data[p + 1];
-        const b = data[p + 2];
-
-        if (r < 205 || g < 205 || b < 205) return false;
-
-        const maxCh = Math.max(r, g, b);
-        const minCh = Math.min(r, g, b);
-        if ((maxCh - minCh) > 28) return false;
-
-        const dist = Math.hypot(r - bgR, g - bgG, b - bgB);
-        return dist <= 55;
-      }
-
-      const visited = new Uint8Array(totalPixels);
-      const isBg = new Uint8Array(totalPixels);
-      const queue = new Int32Array(totalPixels);
-      let head = 0;
-      let tail = 0;
-
-      // Top border (y = 0)
-      for (let x = 0; x < width; x++) {
-        const idx = x;
-        if (!visited[idx] && isRemovableWhiteBg(idx)) {
-          visited[idx] = 1;
-          isBg[idx] = 1;
-          queue[tail++] = idx;
-        }
-      }
-
-      // Left (x = 0) and Right (x = width - 1) borders only
-      for (let y = 1; y < height; y++) {
-        const leftIdx = y * width;
-        if (!visited[leftIdx] && isRemovableWhiteBg(leftIdx)) {
-          visited[leftIdx] = 1;
-          isBg[leftIdx] = 1;
-          queue[tail++] = leftIdx;
-        }
-
-        const rightIdx = y * width + (width - 1);
-        if (!visited[rightIdx] && isRemovableWhiteBg(rightIdx)) {
-          visited[rightIdx] = 1;
-          isBg[rightIdx] = 1;
-          queue[tail++] = rightIdx;
-        }
-      }
-
-      while (head < tail) {
-        const curr = queue[head++];
-        const cx = curr % width;
-        const cy = (curr - cx) / width;
-
-        if (cx > 0) {
-          const n = curr - 1;
-          if (!visited[n] && isRemovableWhiteBg(n)) {
-            visited[n] = 1;
-            isBg[n] = 1;
-            queue[tail++] = n;
-          }
-        }
-        if (cx < width - 1) {
-          const n = curr + 1;
-          if (!visited[n] && isRemovableWhiteBg(n)) {
-            visited[n] = 1;
-            isBg[n] = 1;
-            queue[tail++] = n;
-          }
-        }
-        if (cy > 0) {
-          const n = curr - width;
-          if (!visited[n] && isRemovableWhiteBg(n)) {
-            visited[n] = 1;
-            isBg[n] = 1;
-            queue[tail++] = n;
-          }
-        }
-        if (cy < height - 1) {
-          const n = curr + width;
-          if (!visited[n] && isRemovableWhiteBg(n)) {
-            visited[n] = 1;
-            isBg[n] = 1;
-            queue[tail++] = n;
-          }
-        }
-      }
-
-      // Gentle 1.5px anti-aliased edge feathering & white-halo decontamination
-      for (let y = 0; y < height; y++) {
-        for (let x = 0; x < width; x++) {
-          const idx = y * width + x;
-          const p = idx * 4;
-
-          if (isBg[idx] === 1) {
-            data[p + 3] = 0;
-            continue;
-          }
-
-          let bgNeighbors = 0;
-          let sumFgR = 0, sumFgG = 0, sumFgB = 0, fgCount = 0;
-
-          for (let dy = -1; dy <= 1; dy++) {
-            for (let dx = -1; dx <= 1; dx++) {
-              if (dx === 0 && dy === 0) continue;
-              const nx = x + dx;
-              const ny = y + dy;
-              if (nx >= 0 && nx < width && ny >= 0 && ny < height) {
-                const nIdx = ny * width + nx;
-                if (isBg[nIdx] === 1) {
-                  bgNeighbors++;
-                } else {
-                  const np = nIdx * 4;
-                  sumFgR += data[np];
-                  sumFgG += data[np + 1];
-                  sumFgB += data[np + 2];
-                  fgCount++;
-                }
-              }
-            }
-          }
-
-          if (bgNeighbors > 0) {
-            const alphaScale = Math.max(0.28, 1 - (bgNeighbors / 8) * 0.72);
-            data[p + 3] = Math.round(data[p + 3] * alphaScale);
-
-            if (fgCount > 0) {
-              const innerR = sumFgR / fgCount;
-              const innerG = sumFgG / fgCount;
-              const innerB = sumFgB / fgCount;
-              const dehaloBlend = 0.45;
-              data[p] = Math.round(data[p] * (1 - dehaloBlend) + innerR * dehaloBlend);
-              data[p + 1] = Math.round(data[p + 1] * (1 - dehaloBlend) + innerG * dehaloBlend);
-              data[p + 2] = Math.round(data[p + 2] * (1 - dehaloBlend) + innerB * dehaloBlend);
-            }
-          }
-        }
-      }
-
-      ctx.putImageData(imageData, 0, 0);
-      return canvas.toDataURL('image/png');
-    }
-
-    function applyHeroCutout(dataUrl) {
-      const cutoutImg = document.getElementById('heroCutoutImg');
-      const placeholderSvg = document.getElementById('heroPlaceholderSvg');
-      const resetBtn = document.getElementById('resetPortraitBtn');
-
-      cutoutImg.src = dataUrl;
-      cutoutImg.classList.remove('hidden');
-      placeholderSvg.classList.add('hidden');
-      if (resetBtn) {
-        resetBtn.classList.remove('hidden');
-      }
-    }
-
-    function resetProfilePortrait() {
-      if (!isOwnerAuthenticated()) return;
-
-      const cutoutImg = document.getElementById('heroCutoutImg');
-      const placeholderSvg = document.getElementById('heroPlaceholderSvg');
-      const resetBtn = document.getElementById('resetPortraitBtn');
-
-      cutoutImg.src = '';
       cutoutImg.classList.add('hidden');
-      placeholderSvg.classList.remove('hidden');
-      if (resetBtn) {
-        resetBtn.classList.add('hidden');
+      if (placeholderSvg) {
+        placeholderSvg.classList.remove('hidden');
       }
-
-      try {
-        localStorage.removeItem(STORAGE_KEYS.AVATAR);
-      } catch (err) {}
-
-      showToast('Restored default studio portrait.');
     }
 
     // =========================================================================
