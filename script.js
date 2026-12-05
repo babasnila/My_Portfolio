@@ -1,20 +1,21 @@
-﻿const year = document.getElementById("year");
+const year = document.getElementById("year");
 if (year) year.textContent = new Date().getFullYear();
 
 const themeToggle = document.getElementById("theme-toggle");
 const themeIcon = document.querySelector(".theme-icon");
 function applyTheme(theme) {
   document.body.classList.toggle("dark", theme === "dark");
+  document.documentElement.setAttribute("data-theme", theme);
   if (themeToggle) themeToggle.setAttribute("aria-label", theme === "dark" ? "Switch to light theme" : "Switch to dark theme");
   if (themeIcon) themeIcon.textContent = theme === "dark" ? "☼" : "◐";
 }
 let savedTheme = "light";
-try { savedTheme = localStorage.getItem("portfolio-theme") || "light"; } catch (error) {}
+try { savedTheme = localStorage.getItem("jk_portfolio_theme") || localStorage.getItem("portfolio-theme") || "light"; } catch (error) {}
 applyTheme(savedTheme);
 if (themeToggle) themeToggle.addEventListener("click", () => {
   const nextTheme = document.body.classList.contains("dark") ? "light" : "dark";
   applyTheme(nextTheme);
-  try { localStorage.setItem("portfolio-theme", nextTheme); } catch (error) {}
+  try { localStorage.setItem("portfolio-theme", nextTheme); localStorage.setItem("jk_portfolio_theme", nextTheme); } catch (error) {}
 });
 
 const menuToggle = document.getElementById("menu-toggle");

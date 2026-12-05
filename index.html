@@ -268,6 +268,10 @@
       animation: slideReveal 0.34s ease forwards;
     }
   </style>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body class="antialiased selection:bg-accentGold selection:text-white">
 
@@ -278,344 +282,26 @@
   <!-- ===================================================================== -->
   <!-- 1. STICKY HEADER NAVIGATION                                           -->
   <!-- ===================================================================== -->
-  <header style="background-color: var(--header-bg); backdrop-filter: blur(12px);" class="sticky top-0 z-40 border-b border-borderColor">
-    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
-      <!-- Left: JK. Monogram -->
-      <a href="#home" class="text-2xl sm:text-[26px] font-extrabold tracking-tight text-textPrimary">
-        JK<span class="text-accentGold">.</span>
-      </a>
-
-      <!-- Center: Navigation Links -->
-      <nav class="hidden md:flex items-center gap-7 text-[13px] font-medium text-textPrimary">
-        <a href="#home" class="hover:text-accentGold transition-colors">Home</a>
-        <a href="#services" class="hover:text-accentGold transition-colors">Services</a>
-        <a href="#gallery" class="hover:text-accentGold transition-colors">Project</a>
-        <a href="#certificates" class="hover:text-accentGold transition-colors">Certificates</a>
-        <a href="#contact" class="hover:text-accentGold transition-colors">Contact</a>
-      </nav>
-
-      <!-- Right: Light/Dark Switch + Divider + Social Icons -->
-      <div class="hidden md:flex items-center gap-5">
-        <button type="button" onclick="toggleTheme()" aria-label="Switch between Light Mode and Dark Mode" class="theme-pill-switch" title="Switch Light / Dark Mode">
-          <span class="theme-pill-thumb"></span>
-          <span class="theme-pill-label" data-target="light">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
-              <circle cx="12" cy="12" r="4" />
-              <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41" />
-            </svg>
-            <span>Light</span>
-          </span>
-          <span class="theme-pill-label" data-target="dark">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
-            </svg>
-            <span>Dark</span>
-          </span>
-        </button>
-
-        <span class="h-4 w-[1px] bg-borderColor"></span>
-
-        <div class="flex items-center gap-4 text-textMuted">
-          <a href="https://www.facebook.com/neketh.kennith" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="hover:text-accentGold transition-colors">
-            <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
-              <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z" />
-            </svg>
-          </a>
-          <a href="https://www.instagram.com/k_net.blnc/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="hover:text-accentGold transition-colors">
-            <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
-              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
-            </svg>
-          </a>
-          <a href="#contact" aria-label="LinkedIn" class="hover:text-accentGold transition-colors">
-            <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24">
-              <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
-            </svg>
-          </a>
-        </div>
-      </div>
-
-      <!-- Mobile Controls -->
-      <div class="flex md:hidden items-center gap-2.5">
-        <button type="button" onclick="toggleTheme()" aria-label="Switch Theme" class="theme-pill-switch scale-90 origin-right">
-          <span class="theme-pill-thumb"></span>
-          <span class="theme-pill-label !min-w-[56px] !px-2" data-target="light">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
-              <circle cx="12" cy="12" r="4" />
-              <path stroke-linecap="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41" />
-            </svg>
-            <span>Light</span>
-          </span>
-          <span class="theme-pill-label !min-w-[56px] !px-2" data-target="dark">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
-            </svg>
-            <span>Dark</span>
-          </span>
-        </button>
-
-        <button onclick="toggleMobileMenu()" aria-label="Toggle Navigation Drawer" class="bg-bgCard border border-borderColor p-2.5 rounded-sm text-textPrimary hover:text-accentGold shadow-softCard">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-          </svg>
-        </button>
-      </div>
-    </div>
-
-    <!-- Mobile Navigation Drawer -->
-    <div id="mobileMenu" class="hidden md:hidden bg-bgSecondary border-b border-borderColor px-6 py-4 space-y-3 text-xs font-semibold uppercase tracking-wider">
-      <a href="#home" onclick="toggleMobileMenu()" class="block py-1.5 text-textPrimary hover:text-accentGold">Home</a>
-      <a href="#services" onclick="toggleMobileMenu()" class="block py-1.5 text-textPrimary hover:text-accentGold">Services</a>
-      <a href="#gallery" onclick="toggleMobileMenu()" class="block py-1.5 text-textPrimary hover:text-accentGold">Project</a>
-      <a href="#certificates" onclick="toggleMobileMenu()" class="block py-1.5 text-textPrimary hover:text-accentGold">Certificates</a>
-      <a href="#contact" onclick="toggleMobileMenu()" class="block py-1.5 text-textPrimary hover:text-accentGold">Contact</a>
-    </div>
-  </header>
+  <header class="site-header"><div class="shell nav">
+    <a class="brand" href="#home" aria-label="Jhon Kennith Blancia home"><span class="brand-mark">JK</span><span><b>Jhon Kennith</b><small>UI/UX · Data Analytics</small></span></a>
+    <nav class="nav-links" id="nav-links" aria-label="Main navigation"><a href="#home">Home</a><a href="#projects">Projects</a><a href="#about">About</a><a href="#certificates">Certificates</a><a href="#contact">Contact</a></nav>
+    <div class="nav-actions"><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch theme"><span class="theme-icon">◐</span></button><a class="nav-contact" href="#contact">Let’s talk <span>↗</span></a><button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-label="Open menu"><span></span><span></span></button></div>
+  </div></header>
 
   <!-- ===================================================================== -->
   <!-- 2. HERO SECTION (#home)                                               -->
   <!-- ===================================================================== -->
-  <section id="home" class="relative bg-bgPrimary pt-8 sm:pt-12 pb-0 overflow-hidden">
-    <div class="max-w-6xl mx-auto px-5 sm:px-8">
-
-      <!-- 3-Column Asymmetric Jekyll-Style Hero Layout -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-4 items-center min-h-[480px] sm:min-h-[530px]">
-
-        <!-- Left Column (Cols 1-3): Stacked Name, Divider, Socials, Gold CTA -->
-        <div class="lg:col-span-3 flex flex-col items-start justify-center z-20 pb-4 lg:pb-12">
-          <h1 class="text-4xl sm:text-[46px] font-extrabold leading-[1.1] tracking-tight text-textPrimary">
-            <span class="block">Jhon</span>
-            <span class="block">Kennith<span class="text-accentGold">.</span></span>
-          </h1>
-
-          <!-- Short Gold Horizontal Accent Rule -->
-          <div class="w-8 h-[2px] bg-accentGold my-6"></div>
-
-          <!-- Social Links -->
-          <div class="text-[11px] font-medium text-textMuted leading-relaxed mb-7 flex flex-wrap items-center gap-x-1.5 gap-y-1">
-            <a href="https://www.facebook.com/neketh.kennith" target="_blank" rel="noopener noreferrer" class="hover:text-accentGold transition-colors">Facebook</a>
-            <span class="text-borderColor">|</span>
-            <a href="https://www.instagram.com/k_net.blnc/" target="_blank" rel="noopener noreferrer" class="hover:text-accentGold transition-colors">Instagram</a>
-            <span class="text-borderColor">|</span>
-            <a href="#contact" class="hover:text-accentGold transition-colors">LinkedIn</a>
-            <span class="text-borderColor">|</span>
-            <a href="#contact" class="hover:text-accentGold transition-colors">Dribbble</a>
-          </div>
-
-          <!-- Gold-Outlined CTA Button -->
-          <a href="#contact" class="btn-gold-outline">
-            CONTACT ME
-          </a>
-        </div>
-
-        <!-- Center Column (Cols 4-8): Circular Backdrop + Bottom-Anchored Portrait Cutout -->
-        <div class="lg:col-span-5 relative flex items-end justify-center self-end h-[390px] sm:h-[470px] lg:h-[510px]">
-          <!-- Circular Theme-Aware Backdrop -->
-          <div class="w-[300px] h-[300px] sm:w-[375px] sm:h-[375px] rounded-full bg-heroCircle absolute top-4 sm:top-6 left-1/2 -translate-x-1/2 pointer-events-none transition-colors duration-300"></div>
-
-          <!-- Permanent Portrait Cutout Container -->
-          <div id="heroPortraitSlot" class="relative z-10 w-[285px] sm:w-[355px] h-full flex items-end justify-center">
-
-            <!-- Permanent Transparent PNG Cutout -->
-            <img id="heroCutoutImg" src="images/profile-white.png" alt="Jhon Kennith S. Blancia" onerror="handlePermanentPortraitFallback()" class="w-full h-full object-contain object-bottom select-none" />
-
-            <!-- Fallback Tailored-Suit Studio Portrait Vector Illustration (Shown only if image file is unavailable) -->
-            <svg id="heroPlaceholderSvg" viewBox="0 0 420 530" class="hidden w-full h-full object-contain object-bottom" xmlns="http://www.w3.org/2000/svg">
-              <defs>
-                <linearGradient id="suitJacketGrad" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#27272B" />
-                  <stop offset="100%" stop-color="#161619" />
-                </linearGradient>
-                <linearGradient id="portraitSkinGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#E3B390" />
-                  <stop offset="100%" stop-color="#CC9672" />
-                </linearGradient>
-              </defs>
-              <!-- Neck -->
-              <path d="M178 242 L242 242 L248 318 L172 318 Z" fill="url(#portraitSkinGrad)" />
-              <path d="M180 245 Q210 264 240 245 L240 262 Q210 278 180 262 Z" fill="#B57E5C" opacity="0.45" />
-              <!-- Ears -->
-              <ellipse cx="144" cy="186" rx="10" ry="19" fill="#D49E7A" />
-              <ellipse cx="276" cy="186" rx="10" ry="19" fill="#D49E7A" />
-              <!-- Face -->
-              <path d="M146 150 C146 102, 274 102, 274 150 C274 208, 248 250, 210 250 C172 250, 146 208, 146 150 Z" fill="url(#portraitSkinGrad)" />
-              <!-- Hair -->
-              <path d="M144 158 C140 112, 165 82, 210 82 C255 82, 280 112, 276 158 C272 132, 258 116, 232 114 C205 112, 175 120, 144 158 Z" fill="#18181B" />
-              <!-- Brows & Eyes -->
-              <path d="M168 164 Q183 159 196 164" stroke="#1F1F23" stroke-width="4" stroke-linecap="round" fill="none" />
-              <path d="M224 164 Q237 159 252 164" stroke="#1F1F23" stroke-width="4" stroke-linecap="round" fill="none" />
-              <circle cx="183" cy="176" r="4.5" fill="#1C1C20" />
-              <circle cx="237" cy="176" r="4.5" fill="#1C1C20" />
-              <!-- Nose & Smile -->
-              <path d="M210 175 L206 198 L215 200" stroke="#B57E5C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" />
-              <path d="M192 217 Q210 229 228 217" stroke="#9C5E46" stroke-width="3.2" stroke-linecap="round" fill="none" />
-              <!-- Crisp White Dress Shirt -->
-              <path d="M150 310 L270 310 L285 530 L135 530 Z" fill="#FFFFFF" />
-              <!-- Shirt Collar -->
-              <polygon points="174,296 210,334 184,352 162,315" fill="#F4F3EF" stroke="#DCD9D0" stroke-width="1.5" />
-              <polygon points="246,296 210,334 236,352 258,315" fill="#F4F3EF" stroke="#DCD9D0" stroke-width="1.5" />
-              <!-- Black Silk Tie -->
-              <polygon points="199,330 221,330 217,349 203,349" fill="#1A1A1E" />
-              <polygon points="203,349 217,349 225,530 195,530" fill="#131316" />
-              <!-- Tailored Black Suit Jacket -->
-              <path d="M62 365 C75 322, 130 304, 166 298 L210 465 L145 530 L42 530 Z" fill="url(#suitJacketGrad)" />
-              <path d="M358 365 C345 322, 290 304, 254 298 L210 465 L275 530 L378 530 Z" fill="url(#suitJacketGrad)" />
-              <!-- Suit Lapels -->
-              <polygon points="166,298 186,304 210,465 162,402" fill="#2F2F35" />
-              <polygon points="254,298 234,304 210,465 258,402" fill="#2F2F35" />
-              <!-- White Pocket Square -->
-              <polygon points="274,412 308,418 304,426 272,420" fill="#FFFFFF" opacity="0.92" />
-            </svg>
-          </div>
-        </div>
-
-        <!-- Right Column (Cols 9-12): Introduction Slider -->
-        <div class="lg:col-span-4 flex flex-col justify-between h-full py-6 lg:py-12 z-20">
-          <div id="heroSlideContent" class="space-y-4 animate-slide-reveal">
-            <p id="heroSlideEyebrow" class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[2px] text-textMuted leading-relaxed">
-              4TH YEAR BS INFORMATION TECHNOLOGY ? ST. ANTHONY'S COLLEGE
-            </p>
-            <div>
-              <span class="inline-flex items-center gap-2.5 bg-bgSecondary/90 border border-borderColor px-3.5 py-1.5 rounded-full shadow-xs">
-                <span class="w-2.5 h-2.5 rounded-full bg-[#74C67A] shadow-[0_0_8px_rgba(116,198,122,0.8)] animate-pulse"></span>
-                <span class="text-xs font-semibold text-textPrimary tracking-wide">Open for OJT / Internship</span>
-              </span>
-            </div>
-            <h2 id="heroSlideHeadline" class="text-2xl sm:text-[28px] font-bold leading-[1.28] text-textPrimary pt-0.5">
-              UI/UX Design &amp;<br />Data Analyst
-            </h2>
-            <p id="heroSlideBio" class="text-[13px] text-textMuted leading-[1.8]">
-              I?m Jhon Kennith S. Blancia, a 4th Year BS Information Technology student at St. Anthony?s College, San Jose de Buenavista, Antique, specializing in UI/UX Design, Data Analytics, and Web/System Development?actively seeking OJT / Internship opportunities to turn user research and data insights into clean, functional digital products.
-            </p>
-            <div class="pt-2">
-              <a href="#services" class="inline-flex items-center gap-1.5 text-xs font-semibold text-accentGold hover:text-accentHover transition-colors">
-                <span>Learn more</span>
-                <span>?</span>
-              </a>
-            </div>
-          </div>
-
-          <!-- Interactive Slide Controls: ? 1 ? -->
-          <div class="flex items-center justify-end gap-4 pt-8 lg:pt-12 text-xs font-semibold select-none">
-            <button type="button" onclick="prevHeroSlide()" aria-label="Previous introduction slide" class="text-textMuted hover:text-accentGold transition-colors p-1.5 cursor-pointer">
-              ?
-            </button>
-            <span id="heroSlideCounter" class="text-textPrimary font-bold">1</span>
-            <button type="button" onclick="nextHeroSlide()" aria-label="Next introduction slide" class="text-textMuted hover:text-accentGold transition-colors p-1.5 cursor-pointer">
-              ?
-            </button>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================================================================== -->
-  <!-- 3. SERVICES SECTION (#services) ? "What I Am Great At"                -->
-  <!-- ===================================================================== -->
-  <section id="services" class="bg-bgSecondary py-20 sm:py-24 border-t border-borderColor/60">
-    <div class="max-w-6xl mx-auto px-5 sm:px-8">
-      <div class="text-center max-w-xl mx-auto mb-14">
-        <p class="text-[11px] font-semibold uppercase tracking-[2.5px] text-accentGold mb-2">
-          SERVICES
-        </p>
-        <h2 class="text-3xl sm:text-[34px] font-bold text-textPrimary tracking-tight">
-          What I Am Great At
-        </h2>
-        <p class="text-xs sm:text-[13px] text-textMuted leading-relaxed mt-3">
-          Bridging human-centered UI/UX product design with analytical data modeling, interactive dashboards, and evidence-backed user research.
-        </p>
-      </div>
-
-      <!-- 4 Service Cards -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        <!-- Card 1: UI/UX Design -->
-        <div class="bg-bgCard border border-borderColor rounded-sm p-8 text-center shadow-softCard hover:shadow-softHover hover:border-accentGold/60 transition-all group">
-          <div style="background-color: var(--accent-tint);" class="w-14 h-14 rounded-full mx-auto mb-5 flex items-center justify-center text-accentGold group-hover:bg-accentGold group-hover:text-white transition-colors">
-            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l7-7 3 3-7 7-3-3z" />
-              <path stroke-linecap="round" stroke-linejoin="round" d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z" />
-              <path stroke-linecap="round" stroke-linejoin="round" d="M2 2l7.586 7.586" />
-              <circle cx="11" cy="11" r="2" />
-            </svg>
-          </div>
-          <h3 class="text-base font-bold text-textPrimary mb-2">UI/UX Design</h3>
-          <p class="text-xs text-textMuted leading-relaxed">
-            Wireframing, interactive prototyping, design systems, and user-centered web &amp; mobile interfaces
-          </p>
-        </div>
-
-        <!-- Card 2: Data Analysis -->
-        <div class="bg-bgCard border border-borderColor rounded-sm p-8 text-center shadow-softCard hover:shadow-softHover hover:border-accentGold/60 transition-all group">
-          <div style="background-color: var(--accent-tint);" class="w-14 h-14 rounded-full mx-auto mb-5 flex items-center justify-center text-accentGold group-hover:bg-accentGold group-hover:text-white transition-colors">
-            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 19h16" />
-              <rect x="6" y="10" width="3" height="6" rx="0.5" />
-              <rect x="10.5" y="6" width="3" height="10" rx="0.5" />
-              <rect x="15" y="12" width="3" height="4" rx="0.5" />
-            </svg>
-          </div>
-          <h3 class="text-base font-bold text-textPrimary mb-2">Data Analysis</h3>
-          <p class="text-xs text-textMuted leading-relaxed">
-            Data cleaning, exploratory data analysis, trend discovery, and actionable reporting
-          </p>
-        </div>
-
-        <!-- Card 3: Data Visualization -->
-        <div class="bg-bgCard border border-borderColor rounded-sm p-8 text-center shadow-softCard hover:shadow-softHover hover:border-accentGold/60 transition-all group">
-          <div style="background-color: var(--accent-tint);" class="w-14 h-14 rounded-full mx-auto mb-5 flex items-center justify-center text-accentGold group-hover:bg-accentGold group-hover:text-white transition-colors">
-            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M3 17l5-5 4 4 8-9" />
-              <polyline points="15 7 20 7 20 12" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-          </div>
-          <h3 class="text-base font-bold text-textPrimary mb-2">Data Visualization</h3>
-          <p class="text-xs text-textMuted leading-relaxed">
-            Interactive KPI dashboards, visual storytelling, and clear executive charts
-          </p>
-        </div>
-
-        <!-- Card 4: User & Data Research -->
-        <div class="bg-bgCard border border-borderColor rounded-sm p-8 text-center shadow-softCard hover:shadow-softHover hover:border-accentGold/60 transition-all group">
-          <div style="background-color: var(--accent-tint);" class="w-14 h-14 rounded-full mx-auto mb-5 flex items-center justify-center text-accentGold group-hover:bg-accentGold group-hover:text-white transition-colors">
-            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-              <circle cx="11" cy="11" r="7" />
-              <line x1="20" y1="20" x2="16.2" y2="16.2" stroke-linecap="round" />
-            </svg>
-          </div>
-          <h3 class="text-base font-bold text-textPrimary mb-2">User &amp; Data Research</h3>
-          <p class="text-xs text-textMuted leading-relaxed">
-            Usability testing, user journey mapping, survey analytics, and requirement validation
-          </p>
-        </div>
-      </div>
-
-      <!-- 4-Column Metrics Strip -->
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 mt-14 pt-2 text-center">
-        <div>
-          <p class="text-3xl sm:text-4xl font-bold text-accentGold tracking-tight">3+</p>
-          <p class="text-xs font-medium text-textMuted mt-2">Verified ITE Seminars</p>
-        </div>
-        <div>
-          <p class="text-3xl sm:text-4xl font-bold text-accentGold tracking-tight">2</p>
-          <p class="text-xs font-medium text-textMuted mt-2">Core Disciplines</p>
-        </div>
-        <div>
-          <p class="text-3xl sm:text-4xl font-bold text-accentGold tracking-tight">100%</p>
-          <p class="text-xs font-medium text-textMuted mt-2">User &amp; Data Driven</p>
-        </div>
-        <div>
-          <p class="text-3xl sm:text-4xl font-bold text-accentGold tracking-tight">2025</p>
-          <p class="text-xs font-medium text-textMuted mt-2">Active Portfolio</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================================================================== -->
-  <!-- 4. PHOTO GALLERY SECTION (#gallery) ? "Project & Defense Gallery"     -->
-  <!-- ===================================================================== -->
-  <section id="gallery" class="bg-bgPrimary py-20 sm:py-24 border-t border-borderColor/60">
+  <section id="home" class="hero section-grid"><div class="shell hero-layout">
+    <div class="hero-copy reveal"><p class="eyebrow"><span class="eyebrow-dot"></span><span id="heroSlideEyebrow">4th year BS Information Technology · St. Anthony’s College</span></p>
+      <h1>Jhon Kennith<br /><em>Blancia.</em></h1><div id="heroSlideContent"><h2 id="heroSlideHeadline" class="hero-role">UI/UX Designer &amp; Data Analyst</h2><p id="heroSlideBio" class="hero-lead">I’m a fourth-year Information Technology student at St. Anthony’s College in San Jose de Buenavista, Antique. I turn user needs and data into clear, useful digital products, and I’m open to OJT and internship opportunities.</p></div>
+      <div class="hero-actions"><a class="button button-solid" href="#projects">View projects <span>↗</span></a><a class="button button-quiet" href="#contact">Get in touch</a></div><div class="hero-meta"><span><i></i>Open for OJT / Internship</span><span>San Jose, Antique</span></div><span id="heroSlideCounter" hidden>1</span>
+    </div><div class="hero-portrait reveal reveal-late"><div class="portrait-grid" aria-hidden="true"></div><div class="portrait-accent" aria-hidden="true"></div><div class="portrait-frame" id="heroPortraitSlot"><img id="heroCutoutImg" src="images/profile-white.png" alt="Portrait of Jhon Kennith S. Blancia" onerror="handlePermanentPortraitFallback()" /><div id="heroPlaceholderSvg" class="photo-placeholder hidden" aria-hidden="true">JK<small>Portrait unavailable</small></div></div><span class="portrait-label label-top">ST. ANTHONY’S COLLEGE<br />BS INFORMATION TECHNOLOGY</span><span class="portrait-label label-bottom">DESIGN · DATA · DEVELOPMENT</span><span class="portrait-index">01 / 04</span></div>
+  </div><div class="shell hero-bottom"><span>PORTFOLIO · 2026</span><a href="#services">Explore my work <span>↓</span></a></div></section>  <section id="services" class="expertise-section"><div class="shell section-wrap"><div class="section-heading reveal"><div><p class="eyebrow">TOOLKIT &amp; STRENGTHS</p><h2>Good work starts with <em>good questions.</em></h2></div><p class="section-note">Design, research, and analytical skills for building thoughtful digital experiences.</p></div><div class="stack-list reveal"><span>UI/UX Design</span><span>Figma Prototyping</span><span>User Research</span><span>Data Analysis</span><span>Data Visualization</span><span>Dashboard Design</span><span>Web Development</span><span>System Development</span></div></div></section>  <section id="projects" class="work-section"><div class="shell section-wrap"><div class="section-heading reveal"><div><p class="eyebrow">SELECTED PROJECTS</p><h2>Work built around <em>real needs.</em></h2></div><p class="section-note">Academic projects exploring useful tools for people, communities, and public services.</p></div><div class="projects-grid">
+    <article class="project-card reveal"><div class="project-art art-clinic"><div class="clinic-dashboard"><header>ClinicSys <span>● Online</span></header><aside><i></i><i></i><i></i></aside><div class="clinic-widget"><small>SUPPLY PRIORITY</small><strong>Clinic dashboard</strong><span></span><span></span><span></span></div></div><span class="art-number">04</span><span class="art-caption">ClinicSys</span></div><div class="project-info"><div><p class="project-kicker">2026 · CAPSTONE</p><h3>ClinicSys</h3><p>AI-assisted decision support, RFID check-in, and medical supply prioritization for public school clinics.</p></div><button class="case-open" type="button" data-project="clinic">View project <span>↗</span></button></div></article>
+    <article class="project-card reveal reveal-late"><div class="project-art art-tri"><div class="route-lines"></div><div class="driver-card"><b>Driver registry</b><span>QR ID · San Jose</span><strong>✓</strong><small>Trips and violations</small></div><span class="qr-tile">▦</span><span class="art-number">03</span><span class="art-caption">Tri-Ligtas</span></div><div class="project-info"><div><p class="project-kicker">2026 · SYSTEM ANALYSIS</p><h3>Tri-Ligtas</h3><p>A tricycle driver registry and violation logging concept with QR identity checks and complaint reporting.</p></div><button class="case-open" type="button" data-project="tri">View project <span>↗</span></button></div></article>
+    <article class="project-card reveal"><div class="project-art art-blood"><span class="blood-symbol">+</span><div class="blood-panel"><b>Community blood drive</b><span>Nearby donors</span><i></i><i></i><small>DONOR MATCH · AVAILABLE</small></div><span class="art-number">02</span><span class="art-caption">Give together</span></div><div class="project-info"><div><p class="project-kicker">2025 · COMMUNITY APP</p><h3>Blood Donation Community App</h3><p>A mobile community platform for connecting blood donors with people who need support.</p></div><button class="case-open" type="button" data-project="blood">View project <span>↗</span></button></div></article>
+    <article class="project-card reveal reveal-late"><div class="project-art art-invest"><div class="mock-phone phone-invest"><b>INVESTRACTURE</b><span class="mock-line"></span><span class="mock-chip">Explore ventures</span><span class="mock-line short"></span><span class="mock-line"></span></div><div class="mock-phone phone-two"><b>Partnerships</b><span class="mock-avatar-row"><i></i><i></i><i></i></span><span class="mock-line"></span><span class="mock-chip">Connect</span></div><span class="art-number">01</span><span class="art-caption">Build together</span></div><div class="project-info"><div><p class="project-kicker">2024 · MOBILE CONCEPT</p><h3>Investracture</h3><p>A mobile application concept connecting entrepreneurs with potential investors and business partners.</p></div><button class="case-open" type="button" data-project="invest">View project <span>↗</span></button></div></article>
+  </div></div></section>  <section id="gallery" class="bg-bgPrimary py-20 sm:py-24 border-t border-borderColor/60">
     <div class="max-w-6xl mx-auto px-5 sm:px-8">
       <div class="text-center max-w-xl mx-auto mb-10">
         <p class="text-[11px] font-semibold uppercase tracking-[2.5px] text-accentGold mb-2">
@@ -771,7 +457,11 @@
   <!-- ===================================================================== -->
   <!-- 6. CONTACT SECTION (#contact) & FOOTER                                -->
   <!-- ===================================================================== -->
-  <section id="contact" class="bg-bgPrimary pt-20 sm:pt-24 pb-12 border-t border-borderColor/60">
+  <section id="about" class="about-section"><div class="shell closing-grid section-wrap">
+    <div class="closing-col reveal"><p class="eyebrow">ABOUT</p><h2 class="closing-title">Curious by nature.<br /><em>Thoughtful by design.</em></h2><p>I’m Jhon Kennith S. Blancia, an Information Technology student focused on UI/UX design, data analytics, and web and system development.</p><div class="about-stamp"><b>JK</b><span>ST. ANTHONY’S COLLEGE<br />SAN JOSE, ANTIQUE</span></div></div>
+    <div class="closing-col reveal reveal-late"><p class="eyebrow">ACADEMIC EXPERIENCE</p><div class="experience-list"><article><span>2026</span><div><b>BS Information Technology</b><small>Fourth-year student · St. Anthony’s College</small></div></article><article><span>2026</span><div><b>ClinicSys Capstone</b><small>AI-assisted school clinic decision support</small></div></article><article><span>2024–25</span><div><b>Community and systems projects</b><small>Investment, blood donation, and local transport concepts</small></div></article></div></div>
+    <div class="closing-col closing-contact reveal"><p class="eyebrow">CONTACT</p><h3>Let’s build<br />something useful.</h3><a href="mailto:blanciajhonkennith13@gmail.com">Email me <span>↗</span></a><a href="https://www.instagram.com/k_net.blnc/" target="_blank" rel="noopener noreferrer">Instagram <span>↗</span></a><button type="button" onclick="openSendMessageModal()">Send a message <span>↗</span></button></div>
+  </div></section>  <section id="contact" class="bg-bgPrimary pt-20 sm:pt-24 pb-12 border-t border-borderColor/60">
     <div class="max-w-5xl mx-auto px-5 sm:px-8">
       <div class="text-center max-w-xl mx-auto mb-12">
         <p class="text-[11px] font-semibold uppercase tracking-[2.5px] text-accentGold mb-2">
@@ -2803,5 +2493,6 @@
       }
     });
   </script>
+  <div class="case-modal" id="case-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="modal-backdrop" data-close-modal></div><div class="modal-card"><button class="modal-close" type="button" aria-label="Close project details" data-close-modal>×</button><p class="eyebrow" id="modal-kicker"></p><h2 id="modal-title"></h2><p id="modal-description"></p></div></div><script src="script.js"></script>
 </body>
 </html>
