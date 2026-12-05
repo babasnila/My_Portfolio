@@ -1560,27 +1560,12 @@
     // =========================================================================
     function handlePermanentPortraitFallback() {
       const cutoutImg = document.getElementById('heroCutoutImg');
-      const placeholderSvg = document.getElementById('heroPlaceholderSvg');
+      const placeholder = document.getElementById('heroPlaceholderSvg');
       if (!cutoutImg) return;
-
-      if (!cutoutImg.dataset.triedAlt) {
-        cutoutImg.dataset.triedAlt = '1';
-        cutoutImg.src = 'profile.jpg';
-        return;
-      }
-
-      if (cutoutImg.dataset.triedAlt === '1') {
-        cutoutImg.dataset.triedAlt = '2';
-        cutoutImg.src = 'images/profile-white.png';
-        return;
-      }
-
+      cutoutImg.onerror = null;
       cutoutImg.classList.add('hidden');
-      if (placeholderSvg) {
-        placeholderSvg.classList.remove('hidden');
-      }
+      if (placeholder) placeholder.classList.remove('hidden');
     }
-
     // =========================================================================
     // 7. HERO SLIDER & THEME TOGGLE
     // =========================================================================
