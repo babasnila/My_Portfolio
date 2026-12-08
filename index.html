@@ -450,7 +450,52 @@
           </div>
         </article>
 
-      </div>
+        <!-- Certificate: Career Readiness Workshop (November 14, 2025) -->
+        <article onclick="openCertModal('cert-career-readiness')" class="bg-bgCard border border-borderColor rounded-sm overflow-hidden shadow-softCard hover:shadow-softHover hover:border-accentGold/60 transition-all cursor-pointer flex flex-col justify-between group">
+          <div>
+            <div class="relative aspect-[16/11] bg-white border-b border-borderColor overflow-hidden">
+              <span class="absolute top-3 left-3 z-20 bg-accentGold text-white text-[10px] font-semibold px-2.5 py-1 rounded-sm shadow">November 14, 2025</span>
+              <div id="certThumb-cert-career-readiness" class="w-full h-full"></div>
+            </div>
+            <div class="p-6">
+              <p class="text-[10px] font-semibold uppercase tracking-widest text-textMuted mb-1">ITE Seminar ? St. Anthony?s College</p>
+              <h3 class="text-base font-bold text-textPrimary leading-snug group-hover:text-accentGold transition-colors">Career Readiness Workshop: Crafting Professional Application Letters and Resume for Future IT Professional</h3>
+              <p class="text-xs text-textMuted leading-relaxed mt-3">Certificate of Participation issued to <strong class="text-textPrimary">Jhon Kennith Blancia</strong> at St. Anthony?s College Audio Visual Room, San Jose, Antique. Signed by Odette Mae E. Santos, LPT (ITE 101 Instructor) and Ana Margarita D. Sitchon, MIT (Dean, Information Technology Department).</p>
+            </div>
+          </div>
+          <div class="px-6 pb-6"><span class="inline-flex items-center gap-1.5 text-xs font-semibold text-accentGold group-hover:translate-x-1 transition-transform"><span>Inspect Full Certificate</span><span>?</span></span></div>
+        </article>
+
+        <!-- Placeholder Certificate 2: replace these details when ready -->
+        <article onclick="openCertModal('cert-placeholder-2')" class="bg-bgCard border border-borderColor rounded-sm overflow-hidden shadow-softCard hover:shadow-softHover hover:border-accentGold/60 transition-all cursor-pointer flex flex-col justify-between group">
+          <div>
+            <div class="relative aspect-[16/11] bg-white border-b border-borderColor overflow-hidden">
+              <span class="absolute top-3 left-3 z-20 bg-accentGold text-white text-[10px] font-semibold px-2.5 py-1 rounded-sm shadow">Add certificate date</span>
+              <div id="certThumb-cert-placeholder-2" class="w-full h-full"></div>
+            </div>
+            <div class="p-6">
+              <p class="text-[10px] font-semibold uppercase tracking-widest text-textMuted mb-1">Additional Certificate</p>
+              <h3 class="text-base font-bold text-textPrimary leading-snug group-hover:text-accentGold transition-colors">Add certificate title</h3>
+              <p class="text-xs text-textMuted leading-relaxed mt-3">Replace this placeholder with the certificate issuer and details.</p>
+            </div>
+          </div>
+          <div class="px-6 pb-6"><span class="inline-flex items-center gap-1.5 text-xs font-semibold text-accentGold group-hover:translate-x-1 transition-transform"><span>Inspect Full Certificate</span><span>?</span></span></div>
+        </article>
+        <!-- Placeholder Certificate 3: replace these details when ready -->
+        <article onclick="openCertModal('cert-placeholder-3')" class="bg-bgCard border border-borderColor rounded-sm overflow-hidden shadow-softCard hover:shadow-softHover hover:border-accentGold/60 transition-all cursor-pointer flex flex-col justify-between group">
+          <div>
+            <div class="relative aspect-[16/11] bg-white border-b border-borderColor overflow-hidden">
+              <span class="absolute top-3 left-3 z-20 bg-accentGold text-white text-[10px] font-semibold px-2.5 py-1 rounded-sm shadow">Add certificate date</span>
+              <div id="certThumb-cert-placeholder-3" class="w-full h-full"></div>
+            </div>
+            <div class="p-6">
+              <p class="text-[10px] font-semibold uppercase tracking-widest text-textMuted mb-1">Additional Certificate</p>
+              <h3 class="text-base font-bold text-textPrimary leading-snug group-hover:text-accentGold transition-colors">Add certificate title</h3>
+              <p class="text-xs text-textMuted leading-relaxed mt-3">Replace this placeholder with the certificate issuer and details.</p>
+            </div>
+          </div>
+          <div class="px-6 pb-6"><span class="inline-flex items-center gap-1.5 text-xs font-semibold text-accentGold group-hover:translate-x-1 transition-transform"><span>Inspect Full Certificate</span><span>?</span></span></div>
+        </article>      </div>
     </div>
   </section>
 
@@ -1166,6 +1211,26 @@
           { name: 'ODETTE MAE E. SANTOS, LPT', role: 'ITE 101 Instructor' },
           { name: 'ANA MARGARITA D. SITCHON, MIT', role: 'Dean, Information Technology Department' },
         ],
+      },
+      'cert-career-readiness': {
+        id: 'cert-career-readiness', dateBadge: 'November 14, 2025', fullDate: '14th day of November, 2025',
+        title: 'Career Readiness Workshop: Crafting Professional Application Letters and Resume for Future IT Professional',
+        recipient: 'JHON KENNITH BLANCIA', venue: "St. Anthony's College Audio Visual Room", location: 'San Jose, Antique',
+        style: 'crimson-gold', image: 'images/career-readiness-workshop.png',
+        signatories: [
+          { name: 'ODETTE MAE E. SANTOS, LPT', role: 'ITE 101 Instructor' },
+          { name: 'ANA MARGARITA D. SITCHON, MIT', role: 'Dean, Information Technology Department' },
+        ],
+      },
+      'cert-placeholder-2': {
+        id: 'cert-placeholder-2', dateBadge: 'Add certificate date', fullDate: 'Add the certificate date',
+        title: 'Add certificate title', recipient: 'Jhon Kennith S. Blancia', venue: 'Add issuing organization or venue',
+        location: 'Add location', style: 'wave-blue', signatories: [],
+      },
+      'cert-placeholder-3': {
+        id: 'cert-placeholder-3', dateBadge: 'Add certificate date', fullDate: 'Add the certificate date',
+        title: 'Add certificate title', recipient: 'Jhon Kennith S. Blancia', venue: 'Add issuing organization or venue',
+        location: 'Add location', style: 'geometric-blue', signatories: [],
       },
     };
 
@@ -2236,10 +2301,12 @@
         const container = document.getElementById(`certThumb-${certId}`);
         if (!container) return;
 
-        if (customCertScans[certId]) {
-          container.innerHTML = `<img src="${customCertScans[certId]}" alt="${escapeHtml(certificatesData[certId].title)}" class="w-full h-full object-cover" />`;
+        const cert = certificatesData[certId];
+        if (customCertScans[certId] || cert.image) {
+          const imageSrc = customCertScans[certId] || cert.image;
+          container.innerHTML = `<img src="${imageSrc}" alt="${escapeHtml(cert.title)}" class="w-full h-full object-cover" />`;
         } else {
-          container.innerHTML = buildCertificateDocumentHtml(certificatesData[certId], true);
+          container.innerHTML = buildCertificateDocumentHtml(cert, true);
         }
       });
     }
@@ -2334,10 +2401,11 @@
       activeCertModalId = certId;
 
       const body = document.getElementById('certFullModalBody');
-      if (customCertScans[certId]) {
+      if (customCertScans[certId] || cert.image) {
+        const imageSrc = customCertScans[certId] || cert.image;
         body.innerHTML = `
           <div class="bg-white border border-borderColor rounded-sm overflow-hidden shadow-lg">
-            <img src="${customCertScans[certId]}" alt="${escapeHtml(cert.title)}" class="w-full h-auto object-contain" />
+            <img src="${imageSrc}" alt="${escapeHtml(cert.title)}" class="w-full h-auto object-contain" />
           </div>
         `;
       } else {
